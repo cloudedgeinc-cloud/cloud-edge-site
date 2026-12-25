@@ -1,2 +1,9 @@
 # cloud-edge-site
-CLOUD EDGE 公式サイト（cloud-edge.tokyo）
+
+株式会社 CLOUD EDGE 公式サイト（https://cloud-edge.tokyo）。
+投資信託教育 初級編の入口を訴求するランディングページ。GitHub Pages で配信。
+
+- `index.html` … ページ本体（CSS / JS 同梱）。申込フォーム・アンケート送信先・動画 URL は末尾の `CONFIG` で設定
+- `img/` … 画像（背景写真・イラスト・OGP・ファビコン）
+- `video/digest.mp4` … 初級編 1 分ダイジェスト
+- `CNAME` … 独自ドメイン設定（GitHub Pages）
