@@ -8,7 +8,11 @@
 <meta name="description" content="投資と投機の違いから、自分の老後の不足額の出し方、月いくらを何年続ければ届くのかまで。60 分で「自分で選び取れる」ようになる、はじめての人のための投資信託教育 初級編。動画・オンライン・会場で受講できます。">
 <link rel="canonical" href="https://cloud-edge.tokyo/">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
-<link rel="apple-touch-icon" href="img/favicon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="CLOUD EDGE【公式】">
+<meta name="application-name" content="CLOUD EDGE【公式】">
+<link rel="manifest" href="site.webmanifest">
+<meta name="theme-color" content="#d81b23">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CLOUD EDGE 投資信託教育">
 <meta property="og:title" content="投資信託教育 初級編｜貯金だけで老後は守れますか？">
@@ -618,7 +622,7 @@ const CONFIG = {
   applyFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfQEF-NhFzIGysOUatSmNg-U2l3UuQTX_r8TbI0PMDJfPnBww/viewform",
   surveyAction: "https://script.google.com/macros/s/AKfycbwaaKhQRqsiBaQ5v6HZe7n1StCT4OxRBpHEYEaQ8n1ey7JCfrMONVSdDYhzqG2D8F7f/exec",
   surveyEntries: { q1: "q1", q2: "q2", q3: "q3", email: "email", name: "name", source: "source", ref: "ref", ua: "ua" },
-  labUrl: "",   // SANDBOX LAB の飛び先（差し替えはここだけ）
+  labUrl: "https://claude.ai/artifact/XaWekgeXit3Gep6CZfhfX3",   // SANDBOX LAB の飛び先（差し替えはここだけ）
   videos: { beginnerDigest: "video/digest.mp4", corporate: "https://youtu.be/5z_CN-GTN3Q" }   // YouTube の URL か mp4 の URL。入れるとサムネイルが動画に置き換わる
 };
 for (const a of document.querySelectorAll("[data-lab]")) { if (CONFIG.labUrl) a.href = CONFIG.labUrl; else a.remove(); }
