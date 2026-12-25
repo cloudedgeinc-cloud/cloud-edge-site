@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&family=Shippori+Mincho:wght@600;800&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
 <style>
 /* 初級編の資料と同じ顔：白いパネル／赤グラデ（Point 帯）／金グラデ／写真を背景にした章扉。1 カラム・最大幅 1120px */
 :root{--white:#ffffff;--paper:#fbf7f6;--ink:#1f1a1a;--mute:#6b6b6b;--line:#ece4e3;--red:#d81b23;--red-d:#9e1218;--red-l:#ee3a42;--gold:#c7a22e;--gold-d:#a8861a;--gold-l:#e4c966;
@@ -72,7 +72,7 @@ img{max-width:100%;display:block}a{color:inherit}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(158,18,24,.35),rgba(158,18,24,.15) 40%,rgba(120,10,14,.55))}
 .hero .wrap{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
 .panel{background:var(--grad-white);border-radius:6px;padding:48px 52px;box-shadow:0 30px 60px rgba(60,0,0,.35);position:relative}
-.panel::after{content:"";position:absolute;right:0;bottom:0;width:0;height:0;border-style:solid;border-width:0 0 56px 56px;border-color:transparent transparent var(--gold) transparent}
+.panel::after{content:"";position:absolute;right:0;bottom:0;width:72px;height:72px;background:url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 56 56%27><defs><linearGradient id=%27g%27 x1=%270%27 y1=%271%27 x2=%271%27 y2=%270%27><stop offset=%270%27 stop-color=%27%23a8861a%27/><stop offset=%27.55%27 stop-color=%27%23c7a22e%27/><stop offset=%271%27 stop-color=%27%23e4c966%27/></linearGradient></defs><polygon points=%2756,0 56,56 0,56%27 fill=%27url(%23g)%27/><g transform=%27translate(26,24) scale(.3)%27 fill=%27%23fff%27><polygon points=%2762,2 8,58 36,54%27/><polygon points=%2744,46 84,38 30,98%27/></g></svg>") no-repeat;background-size:72px 72px;border-bottom-right-radius:6px}
 .eyebrow{font-family:var(--min);font-weight:600;font-size:14px;letter-spacing:.14em;color:var(--red);margin-bottom:14px}
 .h1{font-size:clamp(30px,4.2vw,46px);font-weight:900;letter-spacing:.02em;line-height:1.28}
 .h1 em{font-style:normal;background:var(--grad-red);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -198,7 +198,7 @@ img{max-width:100%;display:block}a{color:inherit}
 .chapters{margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .chap{position:relative;border-radius:8px;padding:26px 22px 22px;background:var(--grad-white);border:1px solid var(--line);box-shadow:0 16px 36px rgba(120,20,20,.08);display:grid;gap:12px;align-content:start;overflow:hidden;transition:transform .2s}
 .chap:hover{transform:translateY(-4px)}
-.chap::after{content:"";position:absolute;right:0;bottom:0;border-style:solid;border-width:0 0 40px 40px;border-color:transparent transparent var(--gold) transparent}
+.chap::after{content:"";position:absolute;right:0;bottom:0;width:52px;height:52px;background:url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 56 56%27><defs><linearGradient id=%27g%27 x1=%270%27 y1=%271%27 x2=%271%27 y2=%270%27><stop offset=%270%27 stop-color=%27%23a8861a%27/><stop offset=%27.55%27 stop-color=%27%23c7a22e%27/><stop offset=%271%27 stop-color=%27%23e4c966%27/></linearGradient></defs><polygon points=%2756,0 56,56 0,56%27 fill=%27url(%23g)%27/><g transform=%27translate(26,24) scale(.3)%27 fill=%27%23fff%27><polygon points=%2762,2 8,58 36,54%27/><polygon points=%2744,46 84,38 30,98%27/></g></svg>") no-repeat;background-size:52px 52px}
 .chap .ico{height:88px;display:grid;place-items:start}
 .chap .ico img{height:88px;width:auto;object-fit:contain}
 .chap .n{font-family:var(--min);font-size:12px;letter-spacing:.3em;color:var(--gold-d);font-weight:600}
@@ -292,7 +292,7 @@ img{max-width:100%;display:block}a{color:inherit}
     <div class="sec-h">
       <div class="ch">HOW TO JOIN</div>
       <h2>受講スタイルは 3 つ</h2>
-      <p>内容はどれも同じ初級編です。まずは動画で、続きはライブで質問を、という受け方もできます。</p>
+      <p>内容はどれも同じ初級編です。まずは動画で、あらためてライブで、という受け方もできます。</p>
     </div>
     <div class="plans">
       <div class="plan rec">
@@ -305,29 +305,27 @@ img{max-width:100%;display:block}a{color:inherit}
           <li>開始から 4 時間、何度でも見返せる</li>
           <li>竹田 陽一 本人が登壇した収録</li>
         </ul>
-        <a class="btn btn-red" href="#apply">視聴を申し込む</a>
+        <a class="btn btn-red" href="#apply">動画視聴を申し込む</a>
       </div>
       <div class="plan">
         <h3>オンライン（Zoom）</h3>
         <div class="price num">5000<small>円（税込）</small></div>
         <ul>
-          <li>毎月 17 日 20:00 開始（約 60 分＋質疑）</li>
-          <li>その場で質問できる</li>
+          <li>毎月 17 日 20:00 開始（約 90 分）</li>
           <li>申込者以外は参加できないクローズドな回</li>
           <li>全国の講師が開催する回もあります</li>
         </ul>
-        <a class="btn btn-ghost" href="#apply">日程を確認して申し込む</a>
+        <a class="btn btn-ghost" href="#survey">開催案内を受け取る</a>
       </div>
       <div class="plan">
         <h3>会場（東京）</h3>
         <div class="price num">5000<small>円（税込）</small></div>
         <ul>
-          <li>毎月 17 日 20:00 開始・19:50 集合</li>
+          <li>毎月 17 日 20:00 開始・19:50 集合（約 90 分）</li>
           <li>定員 20 名の少人数</li>
-          <li>終了後にその場で個別相談ができる</li>
           <li>会場は申込後にご案内</li>
         </ul>
-        <a class="btn btn-ghost" href="#apply">日程を確認して申し込む</a>
+        <a class="btn btn-ghost" href="#survey">開催案内を受け取る</a>
       </div>
     </div>
     <div class="bonus"><span>受講特典</span><b>個別カウンセリング（3000 円相当）が無料</b><span>受講後のアンケートにお答えいただいた方は、ご希望で講師との個別カウンセリングを受けられます。</span></div>
@@ -337,37 +335,57 @@ img{max-width:100%;display:block}a{color:inherit}
 <!-- ===== 法人・経営者の方へ ===== -->
 <style>
 .corp{background:var(--paper)}
-.corp .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:center}
-.corp .ill{display:flex;align-items:flex-end;gap:18px}
-.corp .ill img.b{height:200px;width:auto}
-.corp .ill img.p{height:230px;width:auto}
-.corp ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.corp .top{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;margin-bottom:34px}
+.corp .top .sec-h{margin-bottom:0}
+.corp .ill{display:flex;align-items:flex-end;gap:14px}
+.corp .ill img.b{height:150px;width:auto}
+.corp .ill img.p{height:170px;width:auto}
+.corp .grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.corp ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
 .corp li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:15px}
 .corp li i{width:28px;height:28px;border-radius:50%;background:var(--grad-gold);color:#fff;display:grid;place-items:center;font-style:normal;font-family:var(--disp);font-weight:900;font-size:13px}
-.corp .vframe{margin-top:24px;max-width:560px}
-.corp .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
-@media (max-width:860px){.corp .grid{grid-template-columns:1fr}.corp .ill{justify-content:center}}
+.corp .vframe{margin:0;max-width:none}
+.corp .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.lab{display:grid;grid-template-columns:1fr auto;gap:16px 24px;align-items:center;margin-top:18px;padding:18px 22px;border-radius:16px;color:#fff;text-decoration:none;background:linear-gradient(120deg,#0E2A2A 0%,#0A4A48 55%,#0A7A76 100%);box-shadow:0 10px 24px rgba(10,74,72,.22);transition:transform .15s,box-shadow .15s}
+.lab:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(10,74,72,.3)}
+.lab .k{font-family:var(--disp);font-size:11px;letter-spacing:.14em;color:#E9C56A;font-weight:700}
+.lab .t{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:26px;line-height:1.1;letter-spacing:.02em;margin:4px 0 6px}
+.lab .t small{display:inline-block;white-space:nowrap;font-family:var(--disp);font-size:12px;font-weight:500;letter-spacing:.08em;opacity:.85;margin-left:8px}
+.lab .d{font-size:13px;line-height:1.7;color:rgba(255,255,255,.88);margin:0}
+.lab .d b{color:#E9C56A;font-weight:700}
+.lab .go{white-space:nowrap;font-family:var(--disp);font-weight:700;font-size:14px;padding:11px 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);color:#fff;justify-self:end}
+@media (max-width:860px){.corp .top{grid-template-columns:1fr}.corp .ill{justify-content:center;order:-1}.corp .grid{grid-template-columns:1fr;gap:28px}.corp .grid>div:last-child{order:-1}.lab{grid-template-columns:1fr}.lab .go{justify-self:start}}
 </style>
 <section class="sec corp" id="corp">
   <div class="wrap">
+    <div class="top">
+      <div class="sec-h"><div class="ch">FOR COMPANIES</div><h2>法人・経営者の方へ</h2><p>社員の「お金の不安」は、仕事の集中力に直結します。福利厚生としての金融教育を、動画と講師派遣でご提供します。</p></div>
+      <div class="ill"><img class="b" src="img/building_red.png" alt=""><img class="p" src="img/people_pair2.png" alt=""></div>
+    </div>
     <div class="grid">
       <div>
-        <div class="ill"><img class="b" src="img/building_red.png" alt=""><img class="p" src="img/people_pair2.png" alt=""></div>
-      </div>
-      <div>
-        <div class="sec-h" style="margin-bottom:0"><div class="ch">FOR COMPANIES</div><h2>法人・経営者の方へ</h2><p>社員の「お金の不安」は、仕事の集中力に直結します。福利厚生としての金融教育を、動画と講師派遣でご提供します。</p></div>
         <ul>
           <li><i>1</i><span>全社員向けの初級編を、動画または講師派遣で実施</span></li>
           <li><i>2</i><span>経営者向けには、法人のお金の置き方・役員の資産形成まで</span></li>
           <li><i>3</i><span>受講後のアンケートで、社員ごとの関心に合わせたフォロー</span></li>
         </ul>
+        <div class="btns"><a class="btn btn-gold" href="https://claude.ai/artifact/WcTmjUUf5RQiPCuEuBYjVu" target="_blank" rel="noopener">法人向けページを見る →</a><a class="btn btn-ghost" href="mailto:cloudedge.inc@gmail.com?subject=法人向け金融教育の相談">法人向けの相談をする</a></div>
+        <p style="margin:10px 0 0;font-size:13px;color:var(--mute)">職域の金融経済教育の詳細・導入の流れは法人向けページへ　ご相談は cloudedge.inc@gmail.com</p>
+        <a class="lab" data-lab href="#" target="_blank" rel="noopener">
+          <div>
+            <div class="k">経営者向けプロジェクト</div>
+            <div class="t">SANDBOX LAB<small>by CLOUD EDGE</small></div>
+            <p class="d">AIを使った、新しいマーケティング手法の開発。本業 <b>×</b> あなたらしさ <b>×</b> AI で、同業者にまねできないアイデアを見つけます。</p>
+          </div>
+          <span class="go">SANDBOX LAB を見る →</span>
+        </a>
+      </div>
+      <div>
         <div class="vframe" data-video="corporate">
           <img src="img/poster_corp.jpg" alt="法人向け動画のサムネイル">
           <span class="soon">法人向け 解説動画</span>
           <span class="play" aria-hidden="true"><i></i></span>
         </div>
-        <div class="btns"><a class="btn btn-gold" href="https://claude.ai/artifact/WcTmjUUf5RQiPCuEuBYjVu" target="_blank" rel="noopener">法人向けページを見る →</a><a class="btn btn-ghost" href="mailto:cloudedge.inc@gmail.com?subject=法人向け金融教育の相談">法人向けの相談をする</a></div>
-        <p style="margin:8px 0 0;font-size:13px;color:var(--mute)">職域の金融経済教育の詳細・導入の流れは法人向けページへ　ご相談は cloudedge.inc@gmail.com</p>
       </div>
     </div>
   </div>
@@ -476,7 +494,12 @@ img{max-width:100%;display:block}a{color:inherit}
 .apply{background:#fff;position:relative;overflow:hidden}
 .apply::before{content:"";position:absolute;inset:0;background:url(img/road.jpg) center/cover no-repeat;opacity:.12}
 .apply .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
-.cta-box{background:var(--grad-red);color:#fff;border-radius:6px;padding:40px 36px;display:grid;gap:14px;align-content:center;box-shadow:0 24px 50px rgba(216,27,35,.3);position:sticky;top:88px}
+.cta-box{background:var(--grad-red);color:#fff;border-radius:6px;padding:40px 36px;display:grid;gap:14px;align-content:start;box-shadow:0 24px 50px rgba(216,27,35,.3);align-self:stretch}
+.courses{display:grid;gap:10px;margin:6px 0 4px}
+.course{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:14px 16px;border-radius:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35)}
+.course b{font-size:15px;font-weight:700;line-height:1.3}.course b small{display:block;font-size:11.5px;font-weight:500;opacity:.85;margin-top:2px}
+.course .yen{font-family:var(--disp);font-weight:900;font-size:22px;line-height:1;white-space:nowrap}.course .yen small{font-size:11px;font-weight:700;margin-left:2px;opacity:.9}
+.cta-box .cflow{display:grid;gap:6px;margin:4px 0 0;padding:0;list-style:none;font-size:13px;opacity:.95}.cta-box .cflow li{display:grid;grid-template-columns:20px 1fr;gap:8px;align-items:start}.cta-box .cflow i{width:20px;height:20px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;font-style:normal;font-family:var(--disp);font-weight:900;font-size:11px}
 .cta-box .ch{font-family:var(--min);letter-spacing:.3em;font-size:13px;opacity:.9}
 .cta-box h2{font-size:clamp(24px,3vw,32px);font-weight:900;color:#fff}
 .cta-box p{margin:0;font-size:15px;opacity:.95}
@@ -505,10 +528,20 @@ img{max-width:100%;display:block}a{color:inherit}
   <div class="wrap">
     <div class="cta-box">
       <div class="ch">APPLY</div>
-      <h2>初級編を受講する</h2>
-      <p>動画視聴（3000 円）、オンライン・会場（5000 円）のお申込みはこちらから。フォームで希望の日時を選んで送信してください。</p>
+      <h2>初級編を受講する<span style="display:block;font-size:15px;font-weight:700;opacity:.9;margin-top:6px">動画視聴のお申込み</span></h2>
+      <p>フォームで講座と希望の視聴日時を選んで送信してください。3 つの講座はどれも同じフォームから申し込めます。</p>
+      <div class="courses">
+        <div class="course"><b>投資信託教育 初級編<small>はじめての方へ　60 分</small></b><span class="yen num">3000<small>円</small></span></div>
+        <div class="course"><b>投資信託教育 中級編<small>初級編を受けた方へ　資産配分と商品選び</small></b><span class="yen num">3000<small>円</small></span></div>
+        <div class="course"><b>金融教育家育成セミナー<small>講師を目指す方へ</small></b><span class="yen num">3000<small>円</small></span></div>
+      </div>
+      <ul class="cflow">
+        <li><i>1</i><span>フォームで講座と視聴開始の日時を選ぶ（毎日受付・1 時間単位）</span></li>
+        <li><i>2</i><span>送信後に振込先をメールでご案内</span></li>
+        <li><i>3</i><span>開始 1 時間前に視聴 URL が届く　開始から 4 時間 何度でも</span></li>
+      </ul>
       <a class="btn" id="formlink" href="#" target="_blank" rel="noopener">申込フォームを開く</a>
-      <small>※ 送信後に振込先をご案内します。視聴 URL は開始 1 時間前にメールで届きます。</small>
+      <small>※ 価格はすべて税込。オンライン・会場での受講をご希望の方は 右のアンケートで「オンライン」「会場」を選んでください。開催案内をお送りします。</small>
     </div>
     <div class="survey">
       <h2>まずは 30 秒アンケート</h2>
@@ -585,8 +618,10 @@ const CONFIG = {
   applyFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfQEF-NhFzIGysOUatSmNg-U2l3UuQTX_r8TbI0PMDJfPnBww/viewform",
   surveyAction: "https://script.google.com/macros/s/AKfycbwaaKhQRqsiBaQ5v6HZe7n1StCT4OxRBpHEYEaQ8n1ey7JCfrMONVSdDYhzqG2D8F7f/exec",
   surveyEntries: { q1: "q1", q2: "q2", q3: "q3", email: "email", name: "name", source: "source", ref: "ref", ua: "ua" },
+  labUrl: "",   // SANDBOX LAB の飛び先（差し替えはここだけ）
   videos: { beginnerDigest: "video/digest.mp4", corporate: "https://youtu.be/5z_CN-GTN3Q" }   // YouTube の URL か mp4 の URL。入れるとサムネイルが動画に置き換わる
 };
+for (const a of document.querySelectorAll("[data-lab]")) { if (CONFIG.labUrl) a.href = CONFIG.labUrl; else a.remove(); }
 for (const f of document.querySelectorAll(".vframe[data-video]")) {
   const url = CONFIG.videos[f.dataset.video]; if (!url) continue;
   const yt = url.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
