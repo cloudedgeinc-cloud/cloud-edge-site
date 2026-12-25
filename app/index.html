@@ -13,7 +13,7 @@
 <script>
   // ホーム画面のアイコンから開いたとき（?home=1）は、そのままアプリへ
   (function () {
-    var APP = 'https://script.google.com/macros/s/AKfycbzbVl6QBRXrl2jCe7OFRMOZPpFPAEx2pI9RWK5BUimCbhkD6p5Yr1pe1o1V-UrHA5Bd/exec';
+    var APP = '/app/main.html';
     var q = new URLSearchParams(location.search);
     var home = q.get('home') === '1';
     q.delete('home');
