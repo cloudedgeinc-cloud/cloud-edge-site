@@ -339,59 +339,73 @@ img{max-width:100%;display:block}a{color:inherit}
 <!-- ===== 法人・経営者の方へ ===== -->
 <style>
 .corp{background:var(--paper)}
-.corp .top{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:end;margin-bottom:34px}
-.corp .top .sec-h{margin-bottom:0}
-.corp .ill{display:flex;align-items:flex-end;gap:14px}
-.corp .ill img.b{height:150px;width:auto}
-.corp .ill img.p{height:170px;width:auto}
-.corp .grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.corp{background:linear-gradient(180deg,#f3f7f5 0%,#fbfcfb 60%,#fff 100%);position:relative;overflow:hidden}
+.corp::before{content:"";position:absolute;right:-160px;top:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,122,118,.10),rgba(10,122,118,0));pointer-events:none}
+.corp .wrap{position:relative}
+.corp .sec-h .ch{color:#0A7A76}
+.corp-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:stretch;margin-top:8px}
+.corp .under{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:end;margin-top:4px}
+.corp-card{background:linear-gradient(160deg,#fff 0%,#f6faf8 100%);border:1px solid #dfe9e4;border-radius:10px;padding:34px 34px 30px;box-shadow:0 20px 44px rgba(10,74,72,.10);display:grid;gap:18px;align-content:space-between}
+.corp-card h3{font-size:22px;font-weight:900;line-height:1.35;margin:0}
+.corp-card h3 span{display:block;font-size:12px;letter-spacing:.2em;color:#0A7A76;font-family:var(--min);font-weight:600;margin-bottom:8px}
 .corp ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
-.corp li{display:grid;grid-template-columns:28px 1fr;gap:10px;align-items:start;font-size:15px}
-.corp li i{width:28px;height:28px;border-radius:50%;background:var(--grad-gold);color:#fff;display:grid;place-items:center;font-style:normal;font-family:var(--disp);font-weight:900;font-size:13px}
-.corp .vframe{margin:0;max-width:none}
-.corp .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.lab{display:grid;grid-template-columns:1fr auto;gap:16px 24px;align-items:center;margin-top:18px;padding:18px 22px;border-radius:16px;color:#fff;text-decoration:none;background:linear-gradient(120deg,#0E2A2A 0%,#0A4A48 55%,#0A7A76 100%);box-shadow:0 10px 24px rgba(10,74,72,.22);transition:transform .15s,box-shadow .15s}
-.lab:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(10,74,72,.3)}
+.corp li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;font-size:15px}
+.corp li i{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#0A4A48,#0A7A76 70%,#2a9d98);color:#fff;display:grid;place-items:center;font-style:normal;font-family:var(--disp);font-weight:900;font-size:13px}
+.corp .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.btn-moss{background:linear-gradient(90deg,#0A4A48 0%,#0A7A76 60%,#2a9d98 100%);color:#fff;box-shadow:0 8px 20px rgba(10,74,72,.28)}
+.corp .btn-ghost{border-color:#0A7A76;color:#0A4A48}
+.corp .note{margin:0;font-size:13px;color:var(--mute)}
+.corp-side{display:flex;flex-direction:column;gap:14px}
+.corp-side .vframe{margin:0;max-width:none;border-radius:10px;box-shadow:0 20px 44px rgba(10,74,72,.18)}
+.corp-side .vcap{font-size:13px;color:var(--mute);display:grid;gap:4px;line-height:1.6}
+.corp-side .vcap b{color:#0A4A48;font-size:13px}
+.corp .ill{display:flex;align-items:flex-end;gap:10px}
+.corp .ill img.b{height:124px;width:auto}
+.corp .ill img.p{height:142px;width:auto}
+.lab{display:grid;grid-template-columns:auto 1fr auto;gap:18px 32px;align-items:center;margin-top:28px;padding:22px 28px;border-radius:14px;color:#fff;text-decoration:none;background:linear-gradient(110deg,#0E2A2A 0%,#0A4A48 50%,#0A7A76 100%);box-shadow:0 14px 32px rgba(10,74,72,.26);transition:transform .15s,box-shadow .15s}
+.lab:hover{transform:translateY(-1px);box-shadow:0 18px 38px rgba(10,74,72,.34)}
 .lab .k{font-family:var(--disp);font-size:11px;letter-spacing:.14em;color:#E9C56A;font-weight:700}
-.lab .t{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:26px;line-height:1.1;letter-spacing:.02em;margin:4px 0 6px}
-.lab .t small{display:inline-block;white-space:nowrap;font-family:var(--disp);font-size:12px;font-weight:500;letter-spacing:.08em;opacity:.85;margin-left:8px}
-.lab .d{font-size:13px;line-height:1.7;color:rgba(255,255,255,.88);margin:0}
+.lab .t{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:30px;line-height:1.05;letter-spacing:.02em;margin:4px 0 0;white-space:nowrap}
+.lab .t small{display:block;font-family:var(--disp);font-size:11px;font-weight:500;letter-spacing:.1em;opacity:.85;margin-top:4px}
+.lab .d{font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.9);margin:0;border-left:1px solid rgba(255,255,255,.25);padding-left:28px}
 .lab .d b{color:#E9C56A;font-weight:700}
-.lab .go{white-space:nowrap;font-family:var(--disp);font-weight:700;font-size:14px;padding:11px 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);color:#fff;justify-self:end}
-@media (max-width:860px){.corp .top{grid-template-columns:1fr}.corp .ill{justify-content:center;order:-1}.corp .grid{grid-template-columns:1fr;gap:28px}.corp .grid>div:last-child{order:-1}.lab{grid-template-columns:1fr}.lab .go{justify-self:start}}
+.lab .go{white-space:nowrap;font-family:var(--disp);font-weight:700;font-size:14px;padding:11px 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);color:#fff}
+@media (max-width:860px){.corp-grid{grid-template-columns:1fr;gap:22px}.corp-card{padding:26px 22px}.corp .under{grid-template-columns:1fr;justify-items:center;text-align:center}.corp .ill img.b{height:120px}.corp .ill img.p{height:136px}.lab{grid-template-columns:1fr;gap:14px;padding:22px}.lab .d{border-left:0;padding-left:0}.lab .t{white-space:normal}}
 </style>
 <section class="sec corp" id="corp">
   <div class="wrap">
-    <div class="top">
-      <div class="sec-h"><div class="ch">FOR COMPANIES</div><h2>法人・経営者の方へ</h2><p>社員の「お金の不安」は、仕事の集中力に直結します。福利厚生としての金融教育を、動画と講師派遣でご提供します。</p></div>
-      <div class="ill"><img class="b" src="img/building_red.png" alt=""><img class="p" src="img/people_pair2.png" alt=""></div>
-    </div>
-    <div class="grid">
-      <div>
+    <div class="sec-h"><div class="ch">FOR COMPANIES</div><h2>法人・経営者の方へ</h2><p>社員の「お金の不安」は、仕事の集中力に直結します。福利厚生としての金融教育を、動画と講師派遣でご提供します。</p></div>
+    <div class="corp-grid">
+      <div class="corp-card">
+        <h3><span>WORKPLACE FINANCIAL EDUCATION</span>職域の金融教育を、御社の福利厚生に</h3>
         <ul>
           <li><i>1</i><span>全社員向けの初級編を、動画または講師派遣で実施</span></li>
           <li><i>2</i><span>経営者向けには、法人のお金の置き方・役員の資産形成まで</span></li>
           <li><i>3</i><span>受講後のアンケートで、社員ごとの関心に合わせたフォロー</span></li>
         </ul>
-        <div class="btns"><a class="btn btn-gold" href="https://claude.ai/artifact/WcTmjUUf5RQiPCuEuBYjVu" target="_blank" rel="noopener">法人向けページを見る →</a><a class="btn btn-ghost" href="mailto:cloudedge.inc@gmail.com?subject=法人向け金融教育の相談">法人向けの相談をする</a></div>
-        <p style="margin:10px 0 0;font-size:13px;color:var(--mute)">職域の金融経済教育の詳細・導入の流れは法人向けページへ　ご相談は cloudedge.inc@gmail.com</p>
-        <a class="lab" data-lab href="#" target="_blank" rel="noopener">
-          <div>
-            <div class="k">経営者向けプロジェクト</div>
-            <div class="t">SANDBOX LAB<small>by CLOUD EDGE</small></div>
-            <p class="d">AIを使った、新しいマーケティング手法の開発。本業 <b>×</b> あなたらしさ <b>×</b> AI で、同業者にまねできないアイデアを見つけます。</p>
-          </div>
-          <span class="go">SANDBOX LAB を見る →</span>
-        </a>
+        <div class="btns"><a class="btn btn-moss" href="https://claude.ai/artifact/WcTmjUUf5RQiPCuEuBYjVu" target="_blank" rel="noopener">法人向けページを見る →</a><a class="btn btn-ghost" href="mailto:cloudedge.inc@gmail.com?subject=法人向け金融教育の相談">法人向けの相談をする</a></div>
+        <p class="note">職域の金融経済教育の詳細・導入の流れは法人向けページへ　ご相談は cloudedge.inc@gmail.com</p>
       </div>
-      <div>
+      <div class="corp-side">
         <div class="vframe" data-video="corporate">
           <img src="img/poster_corp.jpg" alt="法人向け動画のサムネイル">
           <span class="soon">法人向け 解説動画</span>
           <span class="play" aria-hidden="true"><i></i></span>
         </div>
+        <div class="under">
+          <div class="vcap"><b>法人向け 解説動画</b><span>この国の流れと制度の変化<br>なぜいま職域の金融教育なのか</span></div>
+          <div class="ill"><img class="b" src="img/building_green.png" alt=""><img class="p" src="img/people_pair_green.png" alt=""></div>
+        </div>
       </div>
     </div>
+    <a class="lab" data-lab href="#" target="_blank" rel="noopener">
+      <div>
+        <div class="k">経営者向けプロジェクト</div>
+        <div class="t">SANDBOX LAB<small>by CLOUD EDGE</small></div>
+      </div>
+      <p class="d">AIを使った、新しいマーケティング手法の開発。本業 <b>×</b> あなたらしさ <b>×</b> AI で、同業者にまねできないアイデアを見つけます。</p>
+      <span class="go">SANDBOX LAB を見る →</span>
+    </a>
   </div>
 </section>
 
