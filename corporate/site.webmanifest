@@ -1,0 +1,14 @@
+{
+  "name": "CLOUD EDGE 法人向け 職域の金融経済教育",
+  "short_name": "CLOUD EDGE 法人",
+  "id": "/corporate/",
+  "start_url": "/corporate/",
+  "scope": "/corporate/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#0cbab5",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
