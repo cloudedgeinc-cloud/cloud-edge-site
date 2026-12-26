@@ -636,7 +636,7 @@ const CONFIG = {
   applyFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLSfQEF-NhFzIGysOUatSmNg-U2l3UuQTX_r8TbI0PMDJfPnBww/viewform",
   surveyAction: "https://script.google.com/macros/s/AKfycbwaaKhQRqsiBaQ5v6HZe7n1StCT4OxRBpHEYEaQ8n1ey7JCfrMONVSdDYhzqG2D8F7f/exec",
   surveyEntries: { q1: "q1", q2: "q2", q3: "q3", email: "email", name: "name", source: "source", ref: "ref", ua: "ua" },
-  labUrl: "https://claude.ai/artifact/XaWekgeXit3Gep6CZfhfX3",   // SANDBOX LAB の飛び先（差し替えはここだけ）
+  labUrl: "lab/",   // SANDBOX LAB の飛び先（差し替えはここだけ）
   videos: { beginnerDigest: "video/digest.mp4", corporate: "https://youtu.be/5z_CN-GTN3Q" }   // YouTube の URL か mp4 の URL。入れるとサムネイルが動画に置き換わる
 };
 for (const a of document.querySelectorAll("[data-lab]")) { if (CONFIG.labUrl) a.href = CONFIG.labUrl; else a.remove(); }
