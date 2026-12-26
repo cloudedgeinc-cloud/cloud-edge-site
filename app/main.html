@@ -518,8 +518,9 @@ const xpOf=()=>{let x=0;
  for(const k in QZ){const b=S.best[k]||0;x+=b*PERQ;if(b>=QZ[k].pass)x+=QZ[k].xp}
  if(S.lic)x+=LIC;x+=((S.study||[]).length+(+S.studyInit||0))*STUDY;x+=(+S.scXp||0);return x};
 const isDone=id=>id==='contract'?(!!S.done.contract||(S.direct===0&&!!S.upline)):TASKS[id]?!!S.done[id]:QZ[id]?(S.best[id]||0)>=QZ[id].pass:(S.best[id]||0)>=PASS;
-const GATE=()=>{const g=PATH.findIndex(p=>p[1]==='contract');return g>=0&&!isDone('contract')?g:-1};
-const isOpen=i=>{const g=GATE();if(g>=0&&i>g)return false;return i===0||isDone(PATH[i-1][1])};
+const GATE=()=>{if(typeof isOwner==='function'&&isOwner())return -1;const g=PATH.findIndex(p=>p[1]==='contract');return g>=0&&!isDone('contract')?g:-1};
+var OWNER='竹田陽一';var isOwner=()=>{try{return String(S.name||'').replace(/[\s　]/g,'')===OWNER&&!!S.owner}catch(e){return false}};
+const isOpen=i=>{if(isOwner())return true;const g=GATE();if(g>=0&&i>g)return false;return i===0||isDone(PATH[i-1][1])};
 const stageItems=s=>PATH.map((p,i)=>[p[1],i]).filter((_,i)=>PATH[i][0]===s);
 const stageOpen=s=>isOpen(PATH.findIndex(p=>p[0]===s));
 const stageDone=s=>stageItems(s).every(([id])=>isDone(id));
@@ -534,7 +535,7 @@ const itemSub=id=>id==='contract'&&S.direct===0&&!S.done.contract?(S.upline?'上
 
 /* ===== 画面 ===== */
 let lastLv=null;
-const isAdm=()=>{try{return !!localStorage.getItem('aqAdminKey')}catch(e){return false}};
+const isAdm=()=>{if(isOwner())return true;try{return !!localStorage.getItem('aqAdminKey')}catch(e){return false}};
 function header(){const L=levelOf(xpOf());return `<div class="top">${MARK}<b>講師育成プログラム</b>${isAdm()?'<button class="tag" data-adm="1" style="border:0;background:linear-gradient(90deg,#0e3f3c,#0b6b66);color:#fff;margin-right:6px">管理</button>':''}<span class="lv tag">Lv.${L}</span><button data-go="vMe" aria-label="わたし" style="display:flex">${avatar(34)}</button></div>`}
 function hero(){
  return `<div class="hero"><svg viewBox="0 0 400 210" aria-hidden="true"><defs>
@@ -722,7 +723,9 @@ function welcome(){
  <p class="small" style="margin-top:10px">講師登録とこれまでの歩みの記録から始めて 初級編の完コピ 動画とボイスを一つずつ学び 理解度チェックで経験値を貯めていきます 中級編の完コピ認定で修了し その先は実践の実績でレベルが上がっていきます</p>
  <div class="card"><h3>お名前</h3><p class="small">認定コードは この名前で発行されます 竹田に伝える名前と同じにしてください</p><input type="text" id="wName" maxlength="20" placeholder="例 山田太郎" style="margin-top:8px"><p class="er" id="wEr"></p></div></div>`,`<button class="main" id="wOk">はじめる</button>`,null,true);
  $('oX').style.visibility='hidden';
- const ok=()=>{const v=$('wName').value.trim();if(!v){$('wEr').textContent='お名前を入れてください';return}S.name=v;save();checkin()};
+ const ok=()=>{const v=$('wName').value.trim();if(!v){$('wEr').textContent='お名前を入れてください';return}
+  if(v.replace(/[\s　]/g,'')===OWNER){S.name=OWNER;S.owner=1;S.checkin=true;save();closeO();render();toast('管理者モードで開きました すべての項目を自由に行き来できます');setTimeout(adminOpen,600);return}
+  S.name=v;save();checkin()};
  $('wOk').onclick=ok;$('wName').onkeydown=e=>{if(e.key==='Enter')ok()};
 }
 
@@ -1182,7 +1185,7 @@ function adminView(k,d,tab){
  const LB={mendan:'面談済み',beg_copy:'初級 認定',mid_copy:'中級 認定',contract:'契約済み'};d.cal=d.cal||[];d.kan=d.kan||[];
  const days=a=>{const t=Date.parse(String(a).replace(/\//g,'-').replace(' ','T'));return isNaN(t)?null:Math.floor((Date.now()-t)/864e5)};
  const ago=a=>{const x=days(a);return x==null?'':x<=0?'今日':x===1?'昨日':x+'日前'};
- const smBtn=p=>`<button class="sub" data-sm="1" data-n="${esc(p.n)}" data-m="${esc(p.m)}" data-on="${p.sm?0:1}" style="min-height:38px;padding:4px 10px;font-size:12px;width:auto;flex:none;${p.sm?'background:linear-gradient(150deg,#f8ebc0,#e3c06a);border-color:#c9a23a':''}">${p.sm?'✓ SM':'SMに'}</button>`;
+ const smBtn=p=>`<button class="sub" data-sm="1" data-n="${esc(p.n)}" data-m="${esc(p.m)}" data-on="${p.sm?0:1}" style="min-height:38px;padding:4px 10px;font-size:12px;width:auto;flex:none;${p.sm?'background:linear-gradient(150deg,#f8ebc0,#e3c06a);border-color:#c9a23a':''}">${p.sm?'✓ Statesman':'Statesmanに'}</button>`;
  const calBtn=p=>`<button class="sub" data-cl="1" data-n="${esc(p.n)}" data-m="${esc(p.m)}" data-on="${p.cal?0:1}" style="min-height:38px;padding:4px 10px;font-size:12px;width:auto;flex:none;${p.cal?'background:linear-gradient(150deg,#e6f5f2,#c9ebe5);border-color:#8fd0c4':''}">${p.cal?'✓ 予定':'予定可に'}</button>`;
  const dirBtn=p=>`<button class="sub" data-dr="1" data-n="${esc(p.n)}" data-m="${esc(p.m)}" data-on="${p.dir?0:1}" style="min-height:38px;padding:4px 12px;font-size:13px;width:auto;flex:none;${p.dir?'background:linear-gradient(150deg,#fff6e3,#f6e3b4);border-color:#e3c77a':''}">${p.dir?'✓ 直':'直にする'}</button>`;
  const btn=(p,id)=>{const v=(p.st||{})[id];return `<button class="sub" data-ck="${id}" data-n="${esc(p.n)}" data-m="${esc(p.m)}" data-on="${v?0:1}" style="min-height:40px;padding:6px 10px;font-size:13px;width:auto;${v?'background:linear-gradient(150deg,#e8f6ef,#cfeee0);border-color:#9fd6bc':''}">${v?'✓ ':''}${LB[id]}${v?' '+esc(v):''}</button>`};
@@ -1290,6 +1293,7 @@ function scRank(list,by,full){
 }
 function renderScore(){
  const el=$('vScore');if(!el)return;
+ if(isOwner()){renderOwnerScore(el);return}
  if(!SC){el.innerHTML=header()+`<div class="pad"><h1>成績表</h1><p class="small" style="margin-top:8px">${esc(scErr||'読み込んでいます…')}</p>${scErr?'<button class="sub" id="scRe" style="margin-top:12px">もう一度読み込む</button>':''}</div>`;
   if($('scRe'))$('scRe').onclick=()=>{scErr='';renderScore();scLoad(renderScore)};
   if(!scErr&&!scBusy)scLoad(renderScore);return}
@@ -1320,6 +1324,23 @@ function renderScore(){
  $('scRe2').onclick=()=>{toast('読み込んでいます');scLoad(renderScore)};
  el.querySelectorAll('[data-scdel]').forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='もう一度押すと取消';return}b.disabled=true;
   GS().withSuccessHandler(r=>{if(r&&r.ok){SC=r;S.scXp=r.xp;save1();render();toast('取り消しました')}}).withFailureHandler(()=>{toast('取り消せませんでした');b.disabled=false}).aqScoreDel(S.name,(S.prof||{}).mail,b.dataset.scdel)});
+}
+var OSC=null,oscTab='m',oscBusy=false;
+function renderOwnerScore(el){
+ const k=(()=>{try{return localStorage.getItem('aqAdminKey')||''}catch(e){return ''}})();
+ if(!k){el.innerHTML=header()+`<div class="pad"><h1>成績表（管理者）</h1><p class="small" style="margin-top:8px">全員の成績を見るには 管理画面の合言葉を一度入れてください</p><button class="main" id="oscK" style="margin-top:12px">合言葉を入れる</button></div>`;$('oscK').onclick=adminOpen;return}
+ if(!OSC){el.innerHTML=header()+`<div class="pad"><h1>成績表（管理者）</h1><p class="small" style="margin-top:8px">読み込んでいます…</p></div>`;
+  if(!oscBusy&&GS()){oscBusy=true;GS().withSuccessHandler(d=>{oscBusy=false;OSC=d;renderScore()}).withFailureHandler(()=>{oscBusy=false;el.querySelector('.small').textContent='読み込めませんでした 合言葉か通信を確かめてください'}).aqAdminScore(k)}return}
+ const d=OSC,list=oscTab==='m'?d.sum:(d.ysum||[]),tot=list.filter(r=>r.lead).reduce((a,r)=>({c:a.c+r.cnt,a:a.a+r.amt}),{c:0,a:0});
+ el.innerHTML=header()+`<div class="pad"><h1>成績表（管理者）</h1><p class="small">全員のチーム実績です 契約者名まで見られるのは竹田だけです</p>
+ <div class="gcard" style="margin-top:14px"><span class="tag">${oscTab==='m'?+d.mo.slice(5)+'月':d.mo.slice(0,4)+'年'}</span><div style="font-size:40px;font-weight:900;margin-top:8px">${tot.c}<span style="font-size:18px">件</span></div><p class="small">全体の契約総額 ${man(tot.a)}（直の代理店のチームの合計）</p></div>
+ <div class="seg" style="grid-template-columns:1fr 1fr;margin-top:14px"><button aria-pressed="${oscTab==='m'}" data-ot="m">今月</button><button aria-pressed="${oscTab==='y'}" data-ot="y">年間</button></div>
+ <div class="card"><h3>直の代理店のチーム</h3>${scRank(list.filter(r=>r.lead),'cnt',true)}</div>
+ <div class="card"><h3>全員（チーム実績順）</h3>${scRank(list,'cnt',true)}</div>
+ <div class="card"><h3>最近の報告</h3>${(d.list||[]).map(r=>`<div class="row"><span style="font-size:13px">${+r.mo.slice(5)}月 ${esc(r.n)} → ${esc(r.who||'（名前なし）')}<div class="small">${esc(r.prod)} ${r.prod==='アップストリーム'?'一括':esc(r.pay)+' '+r.yrs+'年'}</div></span><b>${man(r.tot)}</b></div>`).join('')||'<p class="small">まだありません</p>'}</div>
+ <p class="small" style="margin:8px 0 0;text-align:center"><button class="sub" id="oscR" style="width:auto;min-height:36px;padding:2px 14px;font-size:12px">最新にする</button></p></div>`;
+ el.querySelectorAll('[data-ot]').forEach(b=>b.onclick=()=>{oscTab=b.dataset.ot;renderScore()});
+ $('oscR').onclick=()=>{OSC=null;renderScore()};
 }
 function scCalc(f){const k=f.cur==='ドル'?150:1;return f.prod==='アップストリーム'?Math.round((+f.lump||0)*1000000):Math.round((+f.per||0)*(SC_PAYN[f.pay]||12)*(+f.yrs||0)*k)}
 function scForm(f){
