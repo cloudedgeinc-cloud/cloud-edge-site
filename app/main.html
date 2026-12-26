@@ -516,7 +516,7 @@ const xpOf=()=>{let x=0;
  for(const k in TASKS)if(S.done[k])x+=TASKS[k].xp;
  for(const k in MEDIA){if(S.watched[k])x+=WATCH;const b=S.best[k]||0;x+=b*PERQ;if(b===5)x+=PERFECT}
  for(const k in QZ){const b=S.best[k]||0;x+=b*PERQ;if(b>=QZ[k].pass)x+=QZ[k].xp}
- if(S.lic)x+=LIC;x+=((S.study||[]).length+(+S.studyInit||0))*STUDY;x+=(+S.scXp||0);return x};
+ if(S.lic)x+=LIC;x+=((S.study||[]).length+(+S.studyInit||0))*STUDY;x+=(+S.scXp||0);if(typeof isOwner==='function'&&isOwner())x=Math.max(x,need(99));return x};
 const isDone=id=>id==='contract'?(!!S.done.contract||(S.direct===0&&!!S.upline)):TASKS[id]?!!S.done[id]:QZ[id]?(S.best[id]||0)>=QZ[id].pass:(S.best[id]||0)>=PASS;
 const GATE=()=>{if(typeof isOwner==='function'&&isOwner())return -1;const g=PATH.findIndex(p=>p[1]==='contract');return g>=0&&!isDone('contract')?g:-1};
 var OWNER='竹田陽一';var isOwner=()=>{try{return String(S.name||'').replace(/[\s　]/g,'')===OWNER&&!!S.owner}catch(e){return false}};
@@ -558,7 +558,7 @@ function renderHome(){
  let q;
  if(n<0)q=`<span class="tag">修了</span><h2>ラーニングプログラム修了</h2><p class="small">実践の実績を積み上げていきましょう</p><button class="main gold" data-go="vPract">実践へ</button>`;
  else{const [s,id]=PATH[n];const ctw=id==='contract'&&(S.sent||{}).contract;q=`<span class="tag">${STAGES[s][0]}  つぎの一歩</span><h2>${esc(itemTitle(id))}</h2><p class="small">${ctw?'署名ずみ '+esc(S.sent.contract)+'  確定待ち（Adobeのメールの確認と 竹田の署名）':esc(itemSub(id))}</p>
-  <div style="margin-top:14px"><div class="small" style="display:flex;justify-content:space-between"><span>Lv.${L} ${titleOf(L)}</span><span>あと ${hi-x} XP</span></div><div class="bar g"><i style="width:${Math.min(100,(x-lo)/(hi-lo)*100)}%"></i></div></div>
+  <div style="margin-top:14px"><div class="small" style="display:flex;justify-content:space-between"><span>Lv.${L} ${titleOf(L)}</span><span>${L>=99?'最高レベル':'あと '+(hi-x)+' XP'}</span></div><div class="bar g"><i style="width:${L>=99?100:Math.min(100,(x-lo)/(hi-lo)*100)}%"></i></div></div>
   <button class="main" data-open="${id}">はじめる</button>`}
  const cleared=PATH.filter(p=>isDone(p[1])).length;
  $('vHome').innerHTML=header()+`<div style="margin-top:12px">${hero()}</div><div class="quest">${q}</div>${calCard()}${applyCard()}
@@ -631,8 +631,11 @@ function renderMe(){
  <div class="card"><h3>資格ボーナス</h3><p class="small">証券外務員二種に合格したら記録してください 一気に経験値が入ります</p><div id="licBox" style="margin-top:10px">${S.lic?`<span class="tag">合格を記録ずみ  ${esc(S.lic)}</span>`:`<button class="sub" id="licBtn">合格を記録する</button>`}</div></div>
  <div class="card"><h3>経験値のルール</h3>${r.map(a=>`<div class="row"><span>${a[0]}</span><b>${a[1]}</b></div>`).join('')}<p class="small" style="margin-top:8px">テストは5問中${PASS}問以上で合格し 次がひらきます 何度でも挑戦でき 最高点が記録されます 認定の項目は 竹田が発行する認定コードで記録します</p></div>
  <div class="card"><h3>なまえ</h3><p class="small">認定コードは この名前で発行されます</p><div style="display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px"><input type="text" id="nmIn" value="${esc(S.name)}" maxlength="20"><button class="main" id="nmOk" style="width:auto;min-height:52px">保存</button></div></div>
+ ${isOwner()?`<div class="card" style="border-color:#e3cf8a"><span class="tag" style="background:linear-gradient(150deg,#f3dc8a,#c9a23a);color:#3b2d06">管理者モード デモ</span><h3 style="margin-top:8px">デモの切り替え</h3><p class="small">すべての章と項目がひらいています 各項目を押すと 完了と未完了を切り替えられます 台帳には送られません</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><button class="main gold" id="dmAll" style="min-height:44px">全部を完了にする</button><button class="sub" id="dmNone" style="min-height:44px">全部を未完了に戻す</button></div></div>`:''}
  <div class="card"><h3>記録を消す</h3><p class="small">この端末に記録された進み具合を消します 元に戻せません</p><button class="sub" id="resetBtn" style="margin-top:8px;color:#a23b3b">記録を消す</button></div><p class="small" style="margin-top:16px;text-align:center">ナレーション VOICEVOX:青山龍星</p><p style="margin-top:18px;text-align:center"><button id="admLink" style="background:none;border:0;color:var(--muted,#7a8a8a);font-size:12px;text-decoration:underline">管理者の方はこちら</button></p></div>`;
  $('admLink').onclick=adminOpen;
+ if($('dmAll'))$('dmAll').onclick=()=>{for(const k in TASKS)if(!S.done[k])S.done[k]=today()+' デモ';for(const k in MEDIA){S.watched[k]=1;S.best[k]=5}for(const k in QZ)S.best[k]=QZ[k].n;save();render();toast('全部を完了にしました')};
+ if($('dmNone'))$('dmNone').onclick=()=>{S.done={};S.best={};S.watched={};save();render();toast('全部を未完了に戻しました')};
 }
 function render(){
  const L=levelOf(xpOf());
@@ -724,7 +727,7 @@ function welcome(){
  <div class="card"><h3>お名前</h3><p class="small">認定コードは この名前で発行されます 竹田に伝える名前と同じにしてください</p><input type="text" id="wName" maxlength="20" placeholder="例 山田太郎" style="margin-top:8px"><p class="er" id="wEr"></p></div></div>`,`<button class="main" id="wOk">はじめる</button>`,null,true);
  $('oX').style.visibility='hidden';
  const ok=()=>{const v=$('wName').value.trim();if(!v){$('wEr').textContent='お名前を入れてください';return}
-  if(v.replace(/[\s　]/g,'')===OWNER){S.name=OWNER;S.owner=1;S.checkin=true;save();closeO();render();toast('管理者モードで開きました すべての項目を自由に行き来できます');setTimeout(adminOpen,600);return}
+  if(v.replace(/[\s　]/g,'')===OWNER){S.name=OWNER;S.owner=1;S.checkin=true;save();closeO();lastLv=null;render();toast('管理者モードで開きました すべての項目を自由に行き来できます');setTimeout(adminOpen,600);return}
   S.name=v;save();checkin()};
  $('wOk').onclick=ok;$('wName').onkeydown=e=>{if(e.key==='Enter')ok()};
 }
@@ -732,6 +735,13 @@ function welcome(){
 /* 課題 */
 function openTask(id){
  const t=TASKS[id],done=S.done[id];
+ if(isOwner()&&!openTask.real){
+  over(t.t,`<span class="tag" style="background:linear-gradient(150deg,#f3dc8a,#c9a23a);color:#3b2d06">デモ</span><h2 style="margin-top:8px">${esc(t.t)}</h2><p class="small" style="margin-top:4px">いまは ${done?'完了':'未完了'} です  +${t.xp} XP</p><p class="small" style="margin-top:8px">管理者モードでは チェックを自由に付けたり外したりできます 台帳には送られません</p>`,
+   `<button class="main gold" id="dmT">${done?'未完了に戻す':'完了にする'}</button>${done?'':'<button class="sub" id="dmR">講師が見る画面をひらく</button>'}<button class="sub" id="oC">とじる</button>`);
+  $('oC').onclick=closeO;
+  $('dmT').onclick=()=>{if(done)delete S.done[id];else S.done[id]=today()+' デモ';save();closeO();render();toast(done?'未完了に戻しました':'完了にしました')};
+  if($('dmR'))$('dmR').onclick=()=>{closeO();setTimeout(()=>{openTask.real=1;try{openTask(id)}finally{openTask.real=0}},250)};
+  return}
  if(done){over(t.t,`<span class="tag m">記録ずみ</span><h2 style="margin-top:8px">${esc(t.t)}</h2><p class="small">${S.done[id]!==true?esc(S.done[id]):''}  +${t.xp} XP</p>`,`<button class="sub" id="oC">とじる</button>`);$('oC').onclick=closeO;return}
  if(t.reg){openReg();return}
  if(t.contract){openContract();return}
