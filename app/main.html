@@ -48,8 +48,8 @@ button:disabled{cursor:default}
 .top{display:flex;align-items:center;gap:10px;padding:16px 20px 0}
 .top b{font-size:14px;letter-spacing:.06em;color:var(--deep)}.top .lv{margin-left:auto}
 .mark{height:30px;width:auto;flex:none}
-nav{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:#fff;padding-bottom:env(safe-area-inset-bottom)}
-nav button{min-height:62px;padding:8px 2px;font-size:12px;color:var(--mute);display:grid;justify-items:center;align-content:center;gap:3px}
+nav{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);background:#fff;padding-bottom:env(safe-area-inset-bottom)}
+nav button{min-height:62px;padding:8px 1px;font-size:11px;color:var(--mute);display:grid;justify-items:center;align-content:center;gap:3px}
 nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav [aria-current=page]{color:var(--green);font-weight:700}
 </style>
@@ -58,12 +58,14 @@ nav [aria-current=page]{color:var(--green);font-weight:700}
 <div class="view" id="vLearn"></div>
 <div class="view" id="vPract"></div>
 <div class="view" id="vRep"></div>
+<div class="view" id="vScore"></div>
 <div class="view" id="vMe"></div>
 <nav id="nav" aria-label="メニュー">
  <button data-v="vHome" aria-current="page"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg>ホーム</button>
  <button data-v="vLearn"><svg viewBox="0 0 24 24"><path d="M4 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4z"/><path d="M20 5h-5a3 3 0 0 0-3 3"/><path d="M20 5v13h-6"/></svg>学ぶ</button>
  <button data-v="vPract"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.8z"/></svg>実践</button>
  <button data-v="vRep"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>報告</button>
+ <button data-v="vScore"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>成績</button>
  <button data-v="vMe"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>わたし</button>
 </nav>
 <div id="over"></div>
@@ -514,7 +516,7 @@ const xpOf=()=>{let x=0;
  for(const k in TASKS)if(S.done[k])x+=TASKS[k].xp;
  for(const k in MEDIA){if(S.watched[k])x+=WATCH;const b=S.best[k]||0;x+=b*PERQ;if(b===5)x+=PERFECT}
  for(const k in QZ){const b=S.best[k]||0;x+=b*PERQ;if(b>=QZ[k].pass)x+=QZ[k].xp}
- if(S.lic)x+=LIC;x+=((S.study||[]).length+(+S.studyInit||0))*STUDY;return x};
+ if(S.lic)x+=LIC;x+=((S.study||[]).length+(+S.studyInit||0))*STUDY;x+=(+S.scXp||0);return x};
 const isDone=id=>id==='contract'?(!!S.done.contract||(S.direct===0&&!!S.upline)):TASKS[id]?!!S.done[id]:QZ[id]?(S.best[id]||0)>=QZ[id].pass:(S.best[id]||0)>=PASS;
 const GATE=()=>{const g=PATH.findIndex(p=>p[1]==='contract');return g>=0&&!isDone('contract')?g:-1};
 const isOpen=i=>{const g=GATE();if(g>=0&&i>g)return false;return i===0||isDone(PATH[i-1][1])};
@@ -618,7 +620,7 @@ function renderRep(){
 }
 function renderMe(){
  const x=xpOf(),L=levelOf(x),P=S.prof||{};
- const r=[['講師登録','+300'],['初級編 中級編 育成セミナーの受講','各+300'],['初級編 中級編の理解度テスト 合格','各+1500'],['竹田との講師面談','+500'],['16日の勉強会に参加','毎月+200'],['初級編の資料購入','+200'],['初級編の完コピ','+1000'],['動画やボイスを視聴','各+100'],['テスト 1問正解','+20'],['全問正解ボーナス','+50'],['中級編の資料購入','+300'],['中級編の完コピ認定','+1500'],['プログラム修了','+500'],['リアルセミナー初開催','+1500'],['初めてのご契約','+2000'],['月のご契約 3件突破','+3000'],['月のご契約 5件突破','+5000'],['月のご契約 10件突破','+10000'],['証券外務員二種 合格','+10000']];
+ const r=[['講師登録','+300'],['初級編 中級編 育成セミナーの受講','各+300'],['初級編 中級編の理解度テスト 合格','各+1500'],['竹田との講師面談','+500'],['16日の勉強会に参加','毎月+200'],['初級編の資料購入','+200'],['初級編の完コピ','+1000'],['動画やボイスを視聴','各+100'],['テスト 1問正解','+20'],['全問正解ボーナス','+50'],['中級編の資料購入','+300'],['中級編の完コピ認定','+1500'],['プログラム修了','+500'],['リアルセミナー初開催','+1500'],['初めてのご契約','+2000'],['月のご契約 3件突破','+3000'],['月のご契約 5件突破','+5000'],['月のご契約 10件突破','+10000'],['証券外務員二種 合格','+10000'],['契約の報告（本人／傘下）','+500／+200']];
  $('vMe').innerHTML=header()+`<div class="pad"><h1>わたし</h1>
  <div class="gcard" style="margin-top:14px"><div style="display:flex;gap:16px;align-items:center">${avatar(84)}<div><span class="tag">${titleOf(L)}</span><div style="font-size:24px;font-weight:900;margin-top:6px;line-height:1.3">${esc(who())}</div>${P.upper?`<div class="small">上位 ${esc(P.upper)}</div>`:''}</div></div>
  <div style="height:12px"></div>
@@ -634,7 +636,7 @@ function renderMe(){
 function render(){
  const L=levelOf(xpOf());
  if(lastLv!==null&&L>lastLv)setTimeout(()=>levelUp(L),200);
- lastLv=L;renderHome();renderLearn();renderPract();renderRep();renderMe();
+ lastLv=L;renderHome();renderLearn();renderPract();renderRep();renderScore();renderMe();
 }
 function toast(t){let e=$('toast');if(!e){e=document.createElement('div');e.id='toast';e.className='toast';document.querySelector('.app').appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2000)}
 const O=()=>$('over');
@@ -938,7 +940,7 @@ async function checkHash(){
 function goView(v){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('on',x.id===v));document.querySelectorAll('#nav button').forEach(b=>b.toggleAttribute('aria-current',b.dataset.v===v));if(b2(v))b2(v).scrollTop=0}
 const b2=v=>$(v);
 document.addEventListener('click',e=>{const ap=e.target.closest&&e.target.closest('[data-apply]');if(ap){e.preventDefault();openApply(ap.dataset.apply||'');return}
- const nb=e.target.closest('#nav button');if(nb){goView(nb.dataset.v);return}
+ const nb=e.target.closest('#nav button');if(nb){goView(nb.dataset.v);if(nb.dataset.v==='vScore')scLoad(renderScore);return}
  if(e.target.closest('[data-adm]')){adminOpen();return}
  if(e.target.closest('[data-cal]')){openCal('cal');loadEvents(()=>{if(O().querySelector('[data-ct]')&&O().querySelector('[data-ct="cal"][aria-pressed="true"]'))openCal('cal')});return}
  const op=e.target.closest('[data-open]');if(op&&!op.disabled){const id=op.dataset.open;TASKS[id]?openTask(id):QZ[id]?quizIntro(id):openMedia(id);return}
@@ -1180,6 +1182,7 @@ function adminView(k,d,tab){
  const LB={mendan:'面談済み',beg_copy:'初級 認定',mid_copy:'中級 認定',contract:'契約済み'};d.cal=d.cal||[];d.kan=d.kan||[];
  const days=a=>{const t=Date.parse(String(a).replace(/\//g,'-').replace(' ','T'));return isNaN(t)?null:Math.floor((Date.now()-t)/864e5)};
  const ago=a=>{const x=days(a);return x==null?'':x<=0?'今日':x===1?'昨日':x+'日前'};
+ const smBtn=p=>`<button class="sub" data-sm="1" data-n="${esc(p.n)}" data-m="${esc(p.m)}" data-on="${p.sm?0:1}" style="min-height:38px;padding:4px 10px;font-size:12px;width:auto;flex:none;${p.sm?'background:linear-gradient(150deg,#f8ebc0,#e3c06a);border-color:#c9a23a':''}">${p.sm?'✓ SM':'SMに'}</button>`;
  const calBtn=p=>`<button class="sub" data-cl="1" data-n="${esc(p.n)}" data-m="${esc(p.m)}" data-on="${p.cal?0:1}" style="min-height:38px;padding:4px 10px;font-size:12px;width:auto;flex:none;${p.cal?'background:linear-gradient(150deg,#e6f5f2,#c9ebe5);border-color:#8fd0c4':''}">${p.cal?'✓ 予定':'予定可に'}</button>`;
  const dirBtn=p=>`<button class="sub" data-dr="1" data-n="${esc(p.n)}" data-m="${esc(p.m)}" data-on="${p.dir?0:1}" style="min-height:38px;padding:4px 12px;font-size:13px;width:auto;flex:none;${p.dir?'background:linear-gradient(150deg,#fff6e3,#f6e3b4);border-color:#e3c77a':''}">${p.dir?'✓ 直':'直にする'}</button>`;
  const btn=(p,id)=>{const v=(p.st||{})[id];return `<button class="sub" data-ck="${id}" data-n="${esc(p.n)}" data-m="${esc(p.m)}" data-on="${v?0:1}" style="min-height:40px;padding:6px 10px;font-size:13px;width:auto;${v?'background:linear-gradient(150deg,#e8f6ef,#cfeee0);border-color:#9fd6bc':''}">${v?'✓ ':''}${LB[id]}${v?' '+esc(v):''}</button>`};
@@ -1205,7 +1208,7 @@ function adminView(k,d,tab){
   <div style="display:grid;grid-template-columns:repeat(${STAGES.length},1fr);gap:3px;margin-top:8px">${STAGES.map((_,i)=>`<i style="height:8px;border-radius:4px;background:${i<si?'linear-gradient(90deg,#0b6b66,#00a3a6)':i===si?'linear-gradient(90deg,#c9a24a,#f0d48a)':'#e3eaea'}"></i>`).join('')}</div>
   <p style="margin-top:8px;font-size:14px">いま：${esc(p.now)}</p>${p.tests?`<p class="small">${esc(p.tests)}</p>`:''}
   <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${dirBtn(p)}${CERT.filter(id=>id!=='contract'||p.dir).map(id=>btn(p,id)).join('')}</div></div>`}).join('')||'<p class="small" style="margin-top:12px">まだアプリを使った人はいません</p>';
- const kanH=`<details class="toc" style="margin-top:12px"><summary>直の代理店を選ぶ（講師管理の全員 ${d.kan.length}人）</summary><p class="small" style="margin:4px 0 6px">竹田と直接契約する代理店に「直」をつけてください その人のアプリで 契約の署名が必須になります 「予定可」をつけた人は みんなのカレンダーに予定を申請できます</p>${d.kan.map(x=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)"><span style="font-size:14px">${esc(x.n)}${!x.dir&&(x.up||x.up0)?` <span class="small">上位 ${esc(x.up||x.up0)}</span>`:''}${x.ct?` <span class="small" style="color:var(--green)">契約 ${esc(x.ct)}</span>`:x.dir?' <span class="small" style="color:#a23b3b">契約まだ</span>':''}</span><span style="display:flex;gap:6px">${calBtn(x)}${dirBtn(x)}</span></div>`).join('')}</details>`;
+ const kanH=`<details class="toc" style="margin-top:12px"><summary>直の代理店を選ぶ（講師管理の全員 ${d.kan.length}人）</summary><p class="small" style="margin:4px 0 6px">竹田と直接契約する代理店に「直」をつけてください その人のアプリで 契約の署名が必須になります 「予定可」をつけた人は みんなのカレンダーに予定を申請できます</p>${d.kan.map(x=>`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)"><span style="font-size:14px">${esc(x.n)}${!x.dir&&(x.up||x.up0)?` <span class="small">上位 ${esc(x.up||x.up0)}</span>`:''}${x.ct?` <span class="small" style="color:var(--green)">契約 ${esc(x.ct)}</span>`:x.dir?' <span class="small" style="color:#a23b3b">契約まだ</span>':''}</span><span style="display:flex;gap:6px">${smBtn(x)}${calBtn(x)}${dirBtn(x)}</span></div>`).join('')}</details>`;
  const voiceH=d.voice.map(v=>`<div class="card" style="${v.done?'opacity:.6':''}"><div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(v.n||'名前なし')}</b><span class="small">${esc(v.at)}</span></div>${v.w?`<p class="small">${esc(v.w)} のときに</p>`:''}<p style="margin-top:8px;font-size:15px;white-space:pre-wrap">${esc(v.t)}</p><button class="sub" data-vc="${v.sr}" data-on="${v.done?0:1}" style="min-height:38px;margin-top:10px;font-size:13px">${v.done?'✓ 対応済み '+esc(v.done):'対応済みにする'}</button></div>`).join('')||'<p class="small" style="margin-top:12px">まだ声は届いていません</p>';
  const td0=ymd(new Date(Date.now()-864e5)),evUp=d.cal.filter(e=>e.st==='公開'&&e.d>=td0).sort(evSort);
  const evLine=e=>{const dd=pd(e.d);return `<b style="color:var(--gt)">${dd?`${dd.getMonth()+1}/${dd.getDate()}（${WD[dd.getDay()]}）`:esc(e.d)}</b> <span class="small">${esc(evTime(e))}</span>${e.k?` <span class="tag" style="background:var(--mint);color:var(--green)">${esc(e.k)}</span>`:''}<h3 style="margin-top:4px">${esc(e.t)}</h3>${e.p?`<p class="small">場所 ${esc(e.p)}</p>`:''}${e.to?`<p class="small">対象 ${esc(e.to)}</p>`:''}${e.memo?`<p style="font-size:14px;margin-top:4px;white-space:pre-wrap">${esc(e.memo)}</p>`:''}`};
@@ -1218,10 +1221,12 @@ function adminView(k,d,tab){
  <textarea id="aM" rows="2" placeholder="説明（なくても可）" style="width:100%;margin-top:8px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;font-size:16px">${esc(ed.memo||'')}</textarea><p class="er" id="aEr2"></p>
  <button class="main" id="aEv" style="margin-top:6px">${ed.sr?'直した内容で保存':'カレンダーに追加'}</button>${ed.sr?'<button class="sub" id="aEvX" style="margin-top:6px">直すのをやめる</button>':''}</div>
  <h3 style="margin-top:16px">載っている予定 ${evUp.length}件</h3>${evUp.map(e=>`<div class="card" style="margin-top:8px">${evLine(e)}<div style="display:flex;gap:6px;margin-top:8px"><button class="sub" data-ee="${e.sr}" style="min-height:38px;font-size:13px;width:auto;padding:4px 14px">直す</button><button class="sub" data-es="削除" data-sr="${e.sr}" style="min-height:38px;font-size:13px;width:auto;padding:4px 14px;color:#a23b3b">消す</button></div></div>`).join('')||'<p class="small" style="margin-top:6px">まだありません</p>'}`;
- const T=[['sum','全体'],['req','確認 '+pend.length],['ppl','講師 '+N],['cal','予定'+(evReq.length?' '+evReq.length:'')],['voice','声 '+(vNew||'')]];
- over('管理',`<div class="seg" style="grid-template-columns:repeat(5,1fr)">${T.map(([id,l])=>`<button aria-pressed="${tab===id}" data-tab="${id}" style="font-size:12px;padding:0 2px">${l}</button>`).join('')}</div>
-  <div>${tab==='sum'?sum:tab==='req'?reqH:tab==='ppl'?kanH+pplH:tab==='cal'?calH:voiceH}</div>`,`<button class="sub" id="aRf">最新にする</button>`);
+ const T=[['sum','全体'],['req','確認 '+pend.length],['ppl','講師 '+N],['cal','予定'+(evReq.length?' '+evReq.length:'')],['sc','成績'],['voice','声 '+(vNew||'')]];
+ const scH=d.sc?`<p class="small" style="margin-top:12px">${+d.sc.mo.slice(5)}月の成績（全員） 契約者名まで見られるのは竹田だけです</p>${scRank(d.sc.sum,true)}<h3 style="margin-top:16px">最近の報告</h3>${d.sc.list.map(r=>`<div class="row"><span style="font-size:13px">${+r.mo.slice(5)}月 ${esc(r.n)} → ${esc(r.who||'（名前なし）')}<div class="small">${esc(r.prod)} ${r.own==='傘下'?'傘下'+(r.sub?'（'+esc(r.sub)+'）':''):'本人'}</div></span><b>${man(r.tot)}</b></div>`).join('')||'<p class="small">まだありません</p>'}`:'<p class="small" style="margin-top:12px">読み込んでいます…</p>';
+ over('管理',`<div class="seg" style="grid-template-columns:repeat(6,1fr)">${T.map(([id,l])=>`<button aria-pressed="${tab===id}" data-tab="${id}" style="font-size:12px;padding:0 2px">${l}</button>`).join('')}</div>
+  <div>${tab==='sum'?sum:tab==='req'?reqH:tab==='ppl'?kanH+pplH:tab==='cal'?calH:tab==='sc'?scH:voiceH}</div>`,`<button class="sub" id="aRf">最新にする</button>`);
  O().querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>adminView(k,d,b.dataset.tab));
+ if(tab==='sc'&&!d.sc)GS().withSuccessHandler(x=>{d.sc=x;adminView(k,d,'sc')}).withFailureHandler(()=>toast('成績を読み込めませんでした')).aqAdminScore(k);
  $('aRf').onclick=()=>adminLoad(k);
  const after=(r,msg)=>{if(!r||!r.ok){toast(r&&r.msg||'記録できませんでした');return}toast(msg);GS().withSuccessHandler(d2=>adminView(k,d2,tab)).aqAdmin(k)};
  O().querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{
@@ -1230,7 +1235,8 @@ function adminView(k,d,tab){
   GS().withSuccessHandler(r=>after(r,on?'記録しました':'取り消しました')).withFailureHandler(()=>{toast('記録できませんでした');b.disabled=false}).aqAdminCheck(k,b.dataset.n,b.dataset.m,b.dataset.ck,on);
  });
  O().querySelectorAll('[data-dec]').forEach(b=>b.onclick=()=>{b.disabled=true;GS().withSuccessHandler(r=>after(r,b.dataset.dec?'面談日時を確定しました 本人のアプリに表示されます':'確定を取り消しました')).withFailureHandler(()=>{toast('記録できませんでした');b.disabled=false}).aqAdminDecide(k,b.dataset.sr,b.dataset.dec)});
- O().querySelectorAll('[data-cl]').forEach(b=>b.onclick=()=>{b.disabled=true;b.textContent='記録しています…';GS().withSuccessHandler(r=>after(r,b.dataset.on==='1'?'予定の申請を許可しました':'予定の申請の許可を外しました')).withFailureHandler(()=>{toast('記録できませんでした');b.disabled=false}).aqAdminCal(k,b.dataset.n,b.dataset.m,b.dataset.on==='1')});
+ O().querySelectorAll('[data-sm]').forEach(b=>b.onclick=()=>{b.disabled=true;b.textContent='記録しています…';GS().withSuccessHandler(r=>after(r,b.dataset.on==='1'?'Statesmanにしました':'Statesmanを外しました')).withFailureHandler(()=>{toast('記録できませんでした');b.disabled=false}).aqAdminSM(k,b.dataset.n,b.dataset.m,b.dataset.on==='1')});
+O().querySelectorAll('[data-cl]').forEach(b=>b.onclick=()=>{b.disabled=true;b.textContent='記録しています…';GS().withSuccessHandler(r=>after(r,b.dataset.on==='1'?'予定の申請を許可しました':'予定の申請の許可を外しました')).withFailureHandler(()=>{toast('記録できませんでした');b.disabled=false}).aqAdminCal(k,b.dataset.n,b.dataset.m,b.dataset.on==='1')});
  O().querySelectorAll('[data-dr]').forEach(b=>b.onclick=()=>{b.disabled=true;b.textContent='記録しています…';GS().withSuccessHandler(r=>after(r,b.dataset.on==='1'?'直の代理店にしました':'直を外しました')).withFailureHandler(()=>{toast('記録できませんでした');b.disabled=false}).aqAdminDirect(k,b.dataset.n,b.dataset.m,b.dataset.on==='1')});
  O().querySelectorAll('[data-es]').forEach(b=>b.onclick=()=>{const st=b.dataset.es;if(st==='削除'&&!b.dataset.sure){b.dataset.sure=1;b.textContent='もう一度押すと消します';return}b.disabled=true;GS().withSuccessHandler(r=>after(r,st==='公開'?'カレンダーに載せました':st==='見送り'?'見送りにしました':'消しました')).withFailureHandler(()=>{toast('記録できませんでした');b.disabled=false}).aqAdminEventStatus(k,b.dataset.sr,st)});
  O().querySelectorAll('[data-ee]').forEach(b=>b.onclick=()=>{d.edit=d.cal.find(e=>String(e.sr)===b.dataset.ee)||{};adminView(k,d,'cal');O().querySelector('.scr').scrollTop=0});
@@ -1244,6 +1250,113 @@ function adminView(k,d,tab){
 if((window.__P||{}).admin){render();adminOpen()}else if(S.stopped){render();stopScreen();sync()}else{
 render();if(!S.name.trim())welcome();else if(!S.checkin)checkin();else if(S.pf)backPrompt();checkHash();addEventListener('hashchange',checkHash);
 sync();setTimeout(()=>loadEvents(),1200);}
+
+/* ===== 成績表（契約の報告 チームの人数 ランキング） ===== */
+var SC=null,scBusy=false,scErr='';
+var man=v=>{const m=Math.round((+v||0)/10000);return m>=10000?(Math.round(m/1000)/10)+'億円':m+'万円'};
+var scTarget=()=>SC&&SC.sm?5:3;
+function scLoad(cb){
+ const g=GS(),P=S.prof||{};
+ if(!g){scErr='成績表はウェブアプリ版で使えます';cb&&cb();return}
+ if(!P.mail||!S.name.trim()){scErr='講師登録が済むと 成績表が使えます';cb&&cb();return}
+ if(scBusy)return;scBusy=true;
+ g.withSuccessHandler(r=>{scBusy=false;if(r&&r.ok){SC=r;scErr='';if(S.scXp!==r.xp){S.scXp=r.xp;save1()}}else scErr=(r&&r.msg)||'読み込めませんでした';cb&&cb()})
+  .withFailureHandler(()=>{scBusy=false;scErr='読み込めませんでした 通信を確かめてください';cb&&cb()}).aqScore(S.name,P.mail);
+}
+function scChart(ms){
+ const W=320,H=170,pl=8,pr=8,pt=24,pb=26,n=ms.length,bw=(W-pl-pr)/n;
+ let cum=0;const cums=ms.map(m=>cum+=m.self+m.sub);
+ const mx=Math.max(1,...ms.map(m=>m.self+m.sub)),cmx=Math.max(1,cum);
+ const y=v=>pt+(H-pt-pb)*(1-v/mx),yc=v=>pt+(H-pt-pb)*(1-v/cmx);
+ let s=`<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" role="img" aria-label="月ごとの契約件数と累計">`;
+ s+=`<line x1="${pl}" x2="${W-pr}" y1="${H-pb}" y2="${H-pb}" stroke="#dfe9e7"/>`;
+ ms.forEach((m,i)=>{const x=pl+i*bw+bw*.22,w=bw*.56,t=m.self+m.sub,ys=y(m.self),yt=y(t);
+  if(m.self)s+=`<rect x="${x}" y="${ys}" width="${w}" height="${H-pb-ys}" rx="4" fill="url(#gS)"/>`;
+  if(m.sub)s+=`<rect x="${x}" y="${yt}" width="${w}" height="${ys-yt}" rx="4" fill="#9fd8cf"/>`;
+  if(t)s+=`<text x="${x+w/2}" y="${yt-5}" text-anchor="middle" font-size="11" font-weight="700" fill="#0B4F4C">${t}</text>`;
+  s+=`<text x="${x+w/2}" y="${H-8}" text-anchor="middle" font-size="10" fill="#7a8a88">${+m.mo.slice(5)}月</text>`});
+ const pts=cums.map((c,i)=>`${pl+i*bw+bw/2},${yc(c)}`).join(' ');
+ s+=`<polyline points="${pts}" fill="none" stroke="#c9a23a" stroke-width="2.5" stroke-linejoin="round"/>`;
+ cums.forEach((c,i)=>{s+=`<circle cx="${pl+i*bw+bw/2}" cy="${yc(c)}" r="3.5" fill="#fff" stroke="#c9a23a" stroke-width="2"/>`});
+ s+=`<defs><linearGradient id="gS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0FA8A3"/><stop offset="1" stop-color="#0B4F4C"/></linearGradient></defs></svg>`;
+ return s+`<div class="small" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:4px"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#0A7A76;margin-right:4px"></i>本人</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#9fd8cf;margin-right:4px"></i>傘下</span><span><i style="display:inline-block;width:14px;height:3px;background:#c9a23a;margin-right:4px;vertical-align:middle"></i>6か月の累計 ${cum}件</span></div>`;
+}
+function scRank(list,full){
+ if(!list||!list.length)return '<p class="small" style="margin-top:6px">今月はまだ報告がありません</p>';
+ return list.map((r,i)=>`<div class="row" style="align-items:center"><span style="display:flex;gap:10px;align-items:center"><b style="width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px;${i<3?'background:linear-gradient(150deg,#f3dc8a,#c9a23a);color:#3b2d06':'background:#eef6f4;color:#0B4F4C'}">${i+1}</b>${esc(r.n)}</span><b style="text-align:right">${r.cnt}件<span class="small" style="font-weight:400"> ${man(r.amt)}</span>${full?`<div class="small" style="font-weight:400">本人${r.self} 傘下${r.sub}${(r.am||r.sp)?` ／ チーム AM${r.am} 営業${r.sp}`:''}</div>`:''}</b></div>`).join('');
+}
+function renderScore(){
+ const el=$('vScore');if(!el)return;
+ if(!SC){el.innerHTML=header()+`<div class="pad"><h1>成績表</h1><p class="small" style="margin-top:8px">${esc(scErr||'読み込んでいます…')}</p>${scErr?'<button class="sub" id="scRe" style="margin-top:12px">もう一度読み込む</button>':''}</div>`;
+  if($('scRe'))$('scRe').onclick=()=>{scErr='';renderScore();scLoad(renderScore)};
+  if(!scErr&&!scBusy)scLoad(renderScore);return}
+ const nw=SC.now||{self:0,sub:0,amt:0,am:0,sp:0},cnt=nw.self+nw.sub,tg=scTarget(),pc=Math.min(100,Math.round(cnt/tg*100));
+ el.innerHTML=header()+`<div class="pad"><h1>成績表</h1><p class="small">${+SC.mo.slice(5)}月の成績 契約を1件報告するごとに 経験値が入ります</p>
+ <div class="gcard" style="margin-top:14px"><span class="tag">${SC.sm?'Statesman':'今月'}</span>
+  <div style="display:flex;align-items:flex-end;gap:10px;margin-top:8px"><div style="font-size:44px;font-weight:900;line-height:1">${cnt}<span style="font-size:18px">件</span></div><div class="small" style="padding-bottom:4px">本人 ${nw.self}件 ／ 傘下 ${nw.sub}件<br>契約総額 ${man(nw.amt)}</div></div>
+  <div class="bar" style="margin-top:12px"><i style="width:${pc}%"></i></div><p class="small" style="margin-top:6px">${cnt>=tg?`今月の目標 ${tg}件を達成しました`:`今月の目標 ${tg}件まで あと${tg-cnt}件`}</p>
+  <button class="main gold" id="scAdd" style="margin-top:14px">契約を報告する</button></div>
+ <div class="card"><h3>この6か月の推移</h3><div style="margin-top:8px">${scChart(SC.months||[])}</div></div>
+ <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>わたしのチーム</h3><button class="sub" id="scTeam" style="width:auto;min-height:38px;padding:4px 14px;font-size:13px">人数を更新</button></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><div class="row" style="flex-direction:column;align-items:flex-start;border:0;background:#f4faf9;border-radius:12px;padding:10px 12px"><span class="small">エリアマネージャー</span><b style="font-size:22px">${nw.am}人</b></div><div class="row" style="flex-direction:column;align-items:flex-start;border:0;background:#f4faf9;border-radius:12px;padding:10px 12px"><span class="small">営業員</span><b style="font-size:22px">${nw.sp}人</b></div></div>
+  <p class="small" style="margin-top:8px">ガーディアン所属の あなたの傘下の人数です 傘下の契約は「契約を報告する」で「傘下」を選んで入れてください</p></div>
+ <div class="card"><h3>今月のトップ5</h3><p class="small">契約件数の多い順です（同じ件数なら総額の多い順）</p>${scRank(SC.top5,false)}</div>
+ ${SC.sm?`<div class="card" style="border-color:#e3cf8a"><span class="tag" style="background:linear-gradient(150deg,#f3dc8a,#c9a23a);color:#3b2d06">Statesman だけが見られます</span><h3 style="margin-top:8px">Statesman の今月の成績</h3><p class="small">目標は 一人 月5件以上です</p>${scRank(SC.board,true)}</div>`:''}
+ <div class="card"><h3>わたしの報告</h3><p class="small">契約者のお名前は あなたと竹田だけが見られます 間違えたときは取り消して 入れ直してください</p>
+  ${(SC.list||[]).length?SC.list.map(r=>`<div class="row" style="align-items:center"><span style="font-size:14px">${+r.mo.slice(5)}月 ${esc(r.who||'（名前なし）')}<div class="small">${esc(r.prod)} ${r.own==='傘下'?'傘下'+(r.sub?'（'+esc(r.sub)+'）':''):'本人'}</div></span><span style="display:flex;gap:8px;align-items:center"><b>${man(r.tot)}</b><button class="sub" data-scdel="${esc(r.id)}" style="width:auto;min-height:34px;padding:2px 10px;font-size:12px">取消</button></span></div>`).join(''):'<p class="small" style="margin-top:6px">まだ報告がありません</p>'}</div>
+ <p class="small" style="margin:8px 0 0;text-align:center"><button class="sub" id="scRe2" style="width:auto;min-height:36px;padding:2px 14px;font-size:12px">最新にする</button></p></div>`;
+ $('scAdd').onclick=()=>scForm({});
+ $('scTeam').onclick=scTeamForm;
+ $('scRe2').onclick=()=>{toast('読み込んでいます');scLoad(renderScore)};
+ el.querySelectorAll('[data-scdel]').forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='もう一度押すと取消';return}b.disabled=true;
+  GS().withSuccessHandler(r=>{if(r&&r.ok){SC=r;S.scXp=r.xp;save1();render();toast('取り消しました')}}).withFailureHandler(()=>{toast('取り消せませんでした');b.disabled=false}).aqScoreDel(S.name,(S.prof||{}).mail,b.dataset.scdel)});
+}
+function scForm(f){
+ const now=new Date(),mo0=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0'),pd=new Date(now.getFullYear(),now.getMonth()-1,1),mo1=pd.getFullYear()+'-'+String(pd.getMonth()+1).padStart(2,'0');
+ f=Object.assign({mo:mo0,prod:'グローバルアクセス',own:'本人',cur:'円',yrs:20},f);
+ const chip=(name,val,cur,lab)=>`<button type="button" aria-pressed="${cur===val}" data-f="${name}" data-val="${esc(val)}">${lab||esc(val)}</button>`;
+ const ga=f.prod==='グローバルアクセス',k=f.cur==='ドル'?150:1,tot=Math.round(ga?(+f.mon||0)*12*(+f.yrs||0)*k:(+f.lump||0)*k);
+ const unit=f.cur==='ドル'?'ドル':'円';
+ over('契約を報告する',`<h2>契約を報告する</h2><p class="small">タップで選んで 数字を入れるだけです</p>
+ <h3 style="margin-top:16px">いつの契約</h3><div class="seg" style="grid-template-columns:1fr 1fr">${chip('mo',mo0,f.mo,+mo0.slice(5)+'月（今月）')}${chip('mo',mo1,f.mo,+mo1.slice(5)+'月（先月）')}</div>
+ <h3 style="margin-top:14px">だれの契約</h3><div class="seg" style="grid-template-columns:1fr 1fr">${chip('own','本人',f.own,'自分の契約')}${chip('own','傘下',f.own,'傘下の代理店')}</div>
+ ${f.own==='傘下'?`<input type="text" id="scSub" value="${esc(f.sub||'')}" placeholder="傘下の代理店のお名前" style="margin-top:8px">`:''}
+ <h3 style="margin-top:14px">商品</h3><div class="seg" style="grid-template-columns:1fr 1fr">${chip('prod','グローバルアクセス',f.prod,'積立<br><span class="small">グローバルアクセス</span>')}${chip('prod','アップストリーム',f.prod,'一括<br><span class="small">アップストリーム</span>')}</div>
+ <h3 style="margin-top:14px">契約者のお名前</h3><input type="text" id="scWho" value="${esc(f.who||'')}" placeholder="例 山田様（イニシャルでも大丈夫です）"><p class="small" style="margin-top:4px">あなたと竹田だけが見られます</p>
+ <h3 style="margin-top:14px">金額</h3><div class="seg" style="grid-template-columns:1fr 1fr">${chip('cur','円',f.cur,'円')}${chip('cur','ドル',f.cur,'ドル')}</div>
+ ${ga?`<div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-top:8px"><input type="number" inputmode="numeric" id="scMon" value="${esc(f.mon||'')}" placeholder="毎月の積立額"><span class="small">${unit}／月</span></div>
+ <div class="seg" style="grid-template-columns:repeat(4,1fr);margin-top:8px">${[10,15,20,25].map(y=>chip('yrs',String(y),String(f.yrs),y+'年')).join('')}</div>`
+ :`<div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-top:8px"><input type="number" inputmode="numeric" id="scLump" value="${esc(f.lump||'')}" placeholder="一括の金額"><span class="small">${unit}</span></div>`}
+ <div class="gcard" style="margin-top:14px;padding:14px 16px"><span class="small">この内容で記録すると</span><div style="font-size:22px;font-weight:900;margin-top:2px" id="scTot">契約総額 ${man(tot)}</div><div class="small">${f.own==='傘下'?'+200':'+500'} XP${f.cur==='ドル'?' ／ 1ドル150円で計算':''}${ga?' ／ 月額×12×年数':''}</div></div><p class="er" id="scEr"></p>`,
+ `<button class="main gold" id="scGo">報告する</button><button class="sub" id="oC">やめる</button>`,null,true);
+ const keep=()=>{const g=id=>$(id)?$(id).value.trim():undefined;['scSub','scWho','scMon','scLump'].forEach(id=>{const v=g(id);if(v!==undefined)f[{scSub:'sub',scWho:'who',scMon:'mon',scLump:'lump'}[id]]=v})};
+ O().querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{keep();f[b.dataset.f]=b.dataset.val;scForm(f)});
+ ['scMon','scLump'].forEach(id=>{if($(id))$(id).oninput=()=>{keep();const k2=f.cur==='ドル'?150:1,t2=Math.round(f.prod==='グローバルアクセス'?(+f.mon||0)*12*(+f.yrs||0)*k2:(+f.lump||0)*k2);$('scTot').textContent='契約総額 '+man(t2)}});
+ $('oC').onclick=closeO;
+ $('scGo').onclick=()=>{keep();
+  const t3=Math.round(f.prod==='グローバルアクセス'?(+f.mon||0)*12*(+f.yrs||0):(+f.lump||0));
+  if(!t3){$('scEr').textContent=f.prod==='グローバルアクセス'?'毎月の積立額を入れてください':'一括の金額を入れてください';return}
+  if(f.own==='傘下'&&!f.sub){$('scEr').textContent='傘下の代理店のお名前を入れてください';return}
+  const g=GS();if(!g){$('scEr').textContent='いまは送れません';return}
+  $('scGo').disabled=true;$('scGo').textContent='記録しています…';
+  g.withSuccessHandler(r=>{if(r&&r.ok){SC=r;S.scXp=r.xp;save1();closeO();goView('vScore');toast(`記録しました ${f.own==='傘下'?'+200':'+500'} XP`)}else{$('scEr').textContent=(r&&r.msg)||'記録できませんでした';$('scGo').disabled=false;$('scGo').textContent='報告する'}})
+   .withFailureHandler(()=>{$('scEr').textContent='記録できませんでした 通信を確かめてください';$('scGo').disabled=false;$('scGo').textContent='報告する'})
+   .aqScoreAdd(S.name,(S.prof||{}).mail,{mo:f.mo,prod:f.prod,own:f.own,sub:f.sub||'',who:f.who||'',cur:f.cur,mon:+f.mon||0,yrs:+f.yrs||0,lump:+f.lump||0});
+ };
+}
+function scTeamForm(){
+ const nw=(SC&&SC.now)||{am:0,sp:0};let am=nw.am||0,sp=nw.sp||0;
+ const draw=()=>{over('チームの人数',`<h2>わたしのチーム</h2><p class="small">ガーディアン所属の あなたの傘下の人数を入れてください 変わったときだけ更新すれば大丈夫です</p>
+ ${[['am','エリアマネージャー',am],['sp','営業員',sp]].map(([k,l,v])=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center"><b>${l}</b><span style="display:flex;gap:10px;align-items:center"><button class="sub" data-st="${k}" data-d="-1" style="width:44px;min-height:44px;padding:0;font-size:20px">−</button><b style="font-size:24px;min-width:40px;text-align:center">${v}</b><button class="sub" data-st="${k}" data-d="1" style="width:44px;min-height:44px;padding:0;font-size:20px">＋</button></span></div>`).join('')}<p class="er" id="stEr"></p>`,
+ `<button class="main" id="stGo">更新する</button><button class="sub" id="oC">やめる</button>`,null,true);
+ O().querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{const d=+b.dataset.d;if(b.dataset.st==='am')am=Math.max(0,am+d);else sp=Math.max(0,sp+d);draw()});
+ $('oC').onclick=closeO;
+ $('stGo').onclick=()=>{const g=GS();if(!g)return;$('stGo').disabled=true;$('stGo').textContent='更新しています…';
+  g.withSuccessHandler(r=>{if(r&&r.ok){SC=r;closeO();goView('vScore');toast('チームの人数を更新しました')}else{$('stEr').textContent=(r&&r.msg)||'更新できませんでした';$('stGo').disabled=false;$('stGo').textContent='更新する'}})
+   .withFailureHandler(()=>{$('stEr').textContent='更新できませんでした';$('stGo').disabled=false;$('stGo').textContent='更新する'}).aqScoreTeam(S.name,(S.prof||{}).mail,am,sp)}};
+ draw();
+}
+
 }
 </script>
 </body>
