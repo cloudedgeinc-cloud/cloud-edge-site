@@ -1324,12 +1324,13 @@ function renderScore(){
   ${mem.length?`<p class="small" style="margin-top:6px">傘下の代理店 ${mem.length}人（今月の本人の件数）</p>${mem.map(m=>`<div class="row"><span style="font-size:14px">${esc(m.n)}</span><b>${m.self}件</b></div>`).join('')}`:'<p class="small" style="margin-top:6px">傘下の代理店はまだいません</p>'}
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><div class="row" style="flex-direction:column;align-items:flex-start;border:0;background:#f4faf9;border-radius:12px;padding:10px 12px"><span class="small">ガーディアン AM</span><b style="font-size:22px">${sz.am}人</b></div><div class="row" style="flex-direction:column;align-items:flex-start;border:0;background:#f4faf9;border-radius:12px;padding:10px 12px"><span class="small">ガーディアン 営業員</span><b style="font-size:22px">${sz.sp}人</b></div></div>
   <p class="small" style="margin-top:8px">傘下の代理店の契約は それぞれが自分で報告すると 自動であなたのチーム実績に入ります</p></div>
- ${SC.sm?`<div class="card" style="border-color:#e3cf8a"><span class="tag" style="background:linear-gradient(150deg,#f3dc8a,#c9a23a);color:#3b2d06">Statesman だけが見られます</span><h3 style="margin-top:8px">Statesman の今月の成績</h3><p class="small">目標は 本人 月5件以上です</p>${scRank(SC.board,'cnt',true)}</div>`:''}
+ ${SC.sm?scBoardCard(SC.board,'Statesman の成績','チーム実績（本人＋傘下の代理店）の比較です 目標は 本人 月5件以上','<span class="tag" style="background:linear-gradient(150deg,#f3dc8a,#c9a23a);color:#3b2d06">Statesman だけが見られます</span>'):''}
  <div class="card"><h3>わたしの報告</h3><p class="small">契約者のお名前は あなたと竹田だけが見られます 間違えたときは取り消して 入れ直してください</p>
-  ${(SC.list||[]).length?SC.list.map(r=>`<div class="row" style="align-items:center"><span style="font-size:14px">${+r.mo.slice(5)}月 ${esc(r.who||'（名前なし）')}<div class="small">${esc(r.prod)} ${r.prod==='アップストリーム'?'一括':esc(r.pay)+' '+(r.per||0).toLocaleString()+(r.cur==='ドル'?'ドル':'円')+' '+r.yrs+'年'}</div></span><span style="display:flex;gap:8px;align-items:center"><b>${man(r.tot)}</b><button class="sub" data-scdel="${esc(r.id)}" style="width:auto;min-height:34px;padding:2px 10px;font-size:12px">取消</button></span></div>`).join(''):'<p class="small" style="margin-top:6px">まだ報告がありません</p>'}</div>
+  ${(SC.list||[]).length?SC.list.map(r=>`<div class="row" style="align-items:center"><span style="font-size:14px">${+r.mo.slice(5)}月 ${esc(r.who||'（名前なし）')}<div class="small">${r.co?esc(r.co)+' ':''}${esc(r.prod)} ${!r.pay||r.pay==='一括'?'一括 '+(r.per||0).toLocaleString()+(r.cur==='ドル'?'ドル':'円'):esc(r.pay)+' '+(r.per||0).toLocaleString()+(r.cur==='ドル'?'ドル':'円')+' '+r.yrs+'年'}</div></span><span style="display:flex;gap:8px;align-items:center"><b>${man(r.tot)}</b><button class="sub" data-scdel="${esc(r.id)}" style="width:auto;min-height:34px;padding:2px 10px;font-size:12px">取消</button></span></div>`).join(''):'<p class="small" style="margin-top:6px">まだ報告がありません</p>'}</div>
  <p class="small" style="margin:8px 0 0;text-align:center"><button class="sub" id="scRe2" style="width:auto;min-height:36px;padding:2px 14px;font-size:12px">最新にする</button></p></div>`;
  $('scAdd').onclick=()=>scForm({});
  $('scTeam').onclick=scTeamForm;
+ el.querySelectorAll('[data-sbm]').forEach(b=>b.onclick=()=>{scBoardMode=b.dataset.sbm;renderScore()});
  el.querySelectorAll('[data-sct]').forEach(b=>b.onclick=()=>{scTab=b.dataset.sct;renderScore()});
  $('scRe2').onclick=()=>{toast('読み込んでいます');scLoad(renderScore)};
  el.querySelectorAll('[data-scdel]').forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='もう一度押すと取消';return}b.disabled=true;
@@ -1345,49 +1346,85 @@ function renderOwnerScore(el){
  el.innerHTML=header()+`<div class="pad"><h1>成績表（管理者）</h1><p class="small">全員のチーム実績です 契約者名まで見られるのは竹田だけです</p>
  <div class="gcard" style="margin-top:14px"><span class="tag">${oscTab==='m'?+d.mo.slice(5)+'月':d.mo.slice(0,4)+'年'}</span><div style="font-size:40px;font-weight:900;margin-top:8px">${tot.c}<span style="font-size:18px">件</span></div><p class="small">全体の契約総額 ${man(tot.a)}（直の代理店のチームの合計）</p></div>
  <div class="seg" style="grid-template-columns:1fr 1fr;margin-top:14px"><button aria-pressed="${oscTab==='m'}" data-ot="m">今月</button><button aria-pressed="${oscTab==='y'}" data-ot="y">年間</button></div>
- <div class="card"><h3>直の代理店のチーム</h3>${scRank(list.filter(r=>r.lead),'cnt',true)}</div>
+ ${scBoardCard((d.sum||[]).filter(r=>r.lead).map(r=>{const y=(d.ysum||[]).find(z=>z.n===r.n)||{};return Object.assign({},r,{ycnt:y.cnt||0})}).concat((d.ysum||[]).filter(r=>r.lead&&!(d.sum||[]).some(z=>z.n===r.n)).map(r=>Object.assign({},r,{cnt:0,self:0,amt:0,ycnt:r.cnt}))),'直の代理店のチーム','チーム実績（本人＋傘下の代理店）の比較です')}
+ <div class="card"><h3>Statesman</h3>${scBars(d.board||[],scBoardMode)}</div>
  <div class="card"><h3>全員（チーム実績順）</h3>${scRank(list,'cnt',true)}</div>
  <div class="card"><h3>最近の報告</h3>${(d.list||[]).map(r=>`<div class="row"><span style="font-size:13px">${+r.mo.slice(5)}月 ${esc(r.n)} → ${esc(r.who||'（名前なし）')}<div class="small">${esc(r.prod)} ${r.prod==='アップストリーム'?'一括':esc(r.pay)+' '+r.yrs+'年'}</div></span><b>${man(r.tot)}</b></div>`).join('')||'<p class="small">まだありません</p>'}</div>
  <p class="small" style="margin:8px 0 0;text-align:center"><button class="sub" id="oscR" style="width:auto;min-height:36px;padding:2px 14px;font-size:12px">最新にする</button></p></div>`;
  el.querySelectorAll('[data-ot]').forEach(b=>b.onclick=()=>{oscTab=b.dataset.ot;renderScore()});
+ el.querySelectorAll('[data-sbm]').forEach(b=>b.onclick=()=>{scBoardMode=b.dataset.sbm;renderScore()});
  $('oscR').onclick=()=>{OSC=null;renderScore()};
 }
-function scCalc(f){const k=f.cur==='ドル'?150:1;return f.prod==='アップストリーム'?Math.round((+f.lump||0)*1000000):Math.round((+f.per||0)*(SC_PAYN[f.pay]||12)*(+f.yrs||0)*k)}
+var SC_CO={'ハンサード':{cur:'円',p:[['グローバルアクセス','積立'],['アップストリーム','一括']]},'ITA':{cur:'ドル',p:[['Evolution','積立'],['S&P500','積立'],['Platinum','一括'],['Platinum Plus','一括']]},'SunLife':{cur:'ドル',p:[['SunJoy',''],['SunGift',''],['Royal Fortune','']]},'CTF Life':{cur:'ドル',p:[['We Shine','積立']]},'その他':{cur:'ドル',p:[]}};
+var scBoardMode='m';
+function scKindOf(f){const c=SC_CO[f.co]||SC_CO['その他'];const p=c.p.find(x=>x[0]===f.prod);return p&&p[1]?p[1]:(f.kind||'積立')}
+function scCalc(f){const k=f.cur==='ドル'?150:1,kind=scKindOf(f);if(f.prod==='アップストリーム')return Math.round((+f.lump||0)*1000000);
+ return kind==='一括'?Math.round((+f.per||0)*k):Math.round((+f.per||0)*(SC_PAYN[f.pay]||12)*(+f.yrs||0)*k)}
 function scForm(f){
  const now=new Date(),mo0=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0'),pd=new Date(now.getFullYear(),now.getMonth()-1,1),mo1=pd.getFullYear()+'-'+String(pd.getMonth()+1).padStart(2,'0');
- f=Object.assign({mo:mo0,prod:'グローバルアクセス',pay:'月払',cur:'円',yrs:20,lump:1},f);
+ f=Object.assign({mo:mo0,co:'ハンサード',prod:'グローバルアクセス',pay:'月払',cur:'円',yrs:20,lump:1},f);
+ const C=SC_CO[f.co]||SC_CO['その他'];
+ if(f.co!=='その他'&&!C.p.some(x=>x[0]===f.prod))f.prod=C.p[0][0];
+ const kind=scKindOf(f),up=f.prod==='アップストリーム',unit=f.cur==='ドル'?'ドル':'円',tot=scCalc(f);
  const chip=(name,val,cur,lab)=>`<button type="button" aria-pressed="${String(cur)===String(val)}" data-f="${name}" data-val="${esc(val)}">${lab||esc(val)}</button>`;
- const ga=f.prod==='グローバルアクセス',unit=f.cur==='ドル'?'ドル':'円',tot=scCalc(f);
- const perPH={'月払':'毎月の金額','四半期払':'3か月ごとの金額','半年払':'半年ごとの金額','年払':'1年ごとの金額'}[f.pay];
+ const g=n=>`grid-template-columns:repeat(${n},1fr)`;
+ const perPH=kind==='一括'?'一括の金額':({'月払':'毎月の金額','四半期払':'3か月ごとの金額','半年払':'半年ごとの金額','年払':'1年ごとの金額'}[f.pay]);
+ const needKind=f.co==='その他'||(C.p.find(x=>x[0]===f.prod)||[])[1]==='';
  over('契約を報告する',`<h2>契約を報告する</h2><p class="small">タップで選んで 金額を入れるだけです 自分の契約を報告してください（傘下の代理店の分は 本人が報告すると あなたのチームに自動で入ります）</p>
- <h3 style="margin-top:16px">いつの契約</h3><div class="seg" style="grid-template-columns:1fr 1fr">${chip('mo',mo0,f.mo,+mo0.slice(5)+'月（今月）')}${chip('mo',mo1,f.mo,+mo1.slice(5)+'月（先月）')}</div>
- <h3 style="margin-top:14px">契約の種類</h3><div class="seg" style="grid-template-columns:1fr 1fr">${chip('prod','グローバルアクセス',f.prod,'積立<br><span class="small">グローバルアクセス</span>')}${chip('prod','アップストリーム',f.prod,'一括<br><span class="small">アップストリーム</span>')}</div>
+ <h3 style="margin-top:16px">いつの契約</h3><div class="seg" style="${g(2)}">${chip('mo',mo0,f.mo,+mo0.slice(5)+'月（今月）')}${chip('mo',mo1,f.mo,+mo1.slice(5)+'月（先月）')}</div>
+ <h3 style="margin-top:14px">会社</h3><div class="seg" style="${g(3)}">${Object.keys(SC_CO).map(c=>chip('co',c,f.co,`<span style="font-size:13px;white-space:nowrap">${c}</span>`)).join('')}</div>
+ ${f.co==='その他'?`<h3 style="margin-top:14px">商品名</h3><input type="text" id="scProd" value="${esc(f.prod==='グローバルアクセス'?'':f.prod||'')}" placeholder="例 ナイトヘッド">`
+  :`<h3 style="margin-top:14px">商品</h3><div class="seg" style="${g(C.p.length>2?2:C.p.length)}">${C.p.map(p=>chip('prod',p[0],f.prod,`${esc(p[0])}${p[1]?`<br><span class="small">${p[1]}</span>`:''}`)).join('')}</div>`}
+ ${needKind?`<h3 style="margin-top:14px">積立か一括か</h3><div class="seg" style="${g(2)}">${chip('kind','積立',kind)}${chip('kind','一括',kind)}</div>`:''}
  <h3 style="margin-top:14px">契約者のお名前</h3><input type="text" id="scWho" value="${esc(f.who||'')}" placeholder="例 山田様（イニシャルでも大丈夫です）"><p class="small" style="margin-top:4px">あなたと竹田だけが見られます</p>
- ${ga?`<h3 style="margin-top:14px">払い方</h3><div class="seg" style="grid-template-columns:repeat(4,1fr)">${['月払','四半期払','半年払','年払'].map(p=>chip('pay',p,f.pay,{'月払':'月々','四半期払':'四半期','半年払':'半年','年払':'年払'}[p])).join('')}</div>
- <h3 style="margin-top:14px">1回の金額</h3><div class="seg" style="grid-template-columns:1fr 1fr">${chip('cur','円',f.cur,'円')}${chip('cur','ドル',f.cur,'ドル')}</div>
- <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-top:8px"><input type="number" inputmode="numeric" id="scPer" value="${esc(f.per||'')}" placeholder="${perPH}"><span class="small">${unit}</span></div>
- <p class="small" id="scMin" style="margin-top:4px"></p>
- <h3 style="margin-top:14px">年数</h3><div class="seg" style="grid-template-columns:repeat(4,1fr)">${[10,15,20,25].map(y=>chip('yrs',y,f.yrs,y+'年')).join('')}</div>`
- :`<h3 style="margin-top:14px">一括の金額（100万円単位）</h3><div class="card" style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><button class="sub" data-lp="-1" style="width:48px;min-height:48px;padding:0;font-size:22px">−</button><b style="font-size:28px">${(+f.lump||1)*100}<span style="font-size:15px">万円</span></b><button class="sub" data-lp="1" style="width:48px;min-height:48px;padding:0;font-size:22px">＋</button></div>
- <div class="seg" style="grid-template-columns:repeat(4,1fr);margin-top:8px">${[1,3,5,10].map(v=>chip('lump',v,f.lump,v*100+'万')).join('')}</div>`}
- <div class="gcard" style="margin-top:14px;padding:14px 16px"><span class="small">この内容で記録すると</span><div style="font-size:22px;font-weight:900;margin-top:2px" id="scTot">${ga?'積立総額':'一括総額'} ${man(tot)}</div><div class="small">+500 XP${ga?` ／ 1回の金額×年${SC_PAYN[f.pay]}回×年数`:''}${ga&&f.cur==='ドル'?' ／ 1ドル150円で計算':''}</div></div><p class="er" id="scEr"></p>`,
+ ${up?`<h3 style="margin-top:14px">一括の金額（100万円単位）</h3><div class="card" style="display:flex;justify-content:space-between;align-items:center;margin-top:6px"><button class="sub" data-lp="-1" style="width:48px;min-height:48px;padding:0;font-size:22px">−</button><b style="font-size:28px">${(+f.lump||1)*100}<span style="font-size:15px">万円</span></b><button class="sub" data-lp="1" style="width:48px;min-height:48px;padding:0;font-size:22px">＋</button></div>
+  <div class="seg" style="${g(4)};margin-top:8px">${[1,3,5,10].map(v=>chip('lump',v,f.lump,v*100+'万')).join('')}</div>`
+ :`${kind==='積立'?`<h3 style="margin-top:14px">払い方</h3><div class="seg" style="${g(4)}">${['月払','四半期払','半年払','年払'].map(p=>chip('pay',p,f.pay,{'月払':'月々','四半期払':'四半期','半年払':'半年','年払':'年払'}[p])).join('')}</div>`:''}
+  <h3 style="margin-top:14px">${kind==='一括'?'一括の金額':'1回の金額'}</h3><div class="seg" style="${g(2)}">${chip('cur','円',f.cur,'円')}${chip('cur','ドル',f.cur,'ドル')}</div>
+  <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-top:8px"><input type="number" inputmode="numeric" id="scPer" value="${esc(f.per||'')}" placeholder="${perPH}"><span class="small">${unit}</span></div>
+  <p class="small" id="scMin" style="margin-top:4px"></p>
+  ${kind==='積立'?`<h3 style="margin-top:14px">年数</h3><div style="display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center"><button class="sub" data-yp="-1" style="width:44px;min-height:44px;padding:0;font-size:20px">−</button><b style="text-align:center;font-size:24px">${+f.yrs||0}<span style="font-size:14px">年</span></b><button class="sub" data-yp="1" style="width:44px;min-height:44px;padding:0;font-size:20px">＋</button></div><div class="seg" style="${g(5)};margin-top:8px">${[5,10,15,20,25].map(y=>chip('yrs',y,f.yrs,y+'年')).join('')}</div>`:''}`}
+ <div class="gcard" style="margin-top:14px;padding:14px 16px"><span class="small">この内容で記録すると</span><div style="font-size:22px;font-weight:900;margin-top:2px" id="scTot">${kind==='一括'?'一括総額':'積立総額'} ${man(tot)}</div><div class="small">+500 XP${kind==='積立'&&!up?` ／ 1回の金額×年${SC_PAYN[f.pay]}回×年数`:''}${f.cur==='ドル'&&!up?' ／ 1ドル150円で計算':''}</div></div><p class="er" id="scEr"></p>`,
  `<button class="main gold" id="scGo">報告する</button><button class="sub" id="oC">やめる</button>`,null,true);
- const keep=()=>{if($('scWho'))f.who=$('scWho').value.trim();if($('scPer'))f.per=$('scPer').value.trim()};
- const minChk=()=>{if(!$('scMin'))return;const k=f.cur==='ドル'?150:1,m=(+f.per||0)*k*(SC_PAYN[f.pay]||12)/12;$('scMin').textContent=f.per&&m<30000?'月あたり3万円以上が目安です（いまは月あたり約'+Math.round(m/1000)/10+'万円）':''};
- O().querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{keep();f[b.dataset.f]=b.dataset.val;scForm(f)});
+ const keep=()=>{if($('scWho'))f.who=$('scWho').value.trim();if($('scPer'))f.per=$('scPer').value.trim();if($('scProd'))f.prod=$('scProd').value.trim()};
+ const minChk=()=>{if(!$('scMin'))return;if(f.prod!=='グローバルアクセス'){$('scMin').textContent='';return}const k=f.cur==='ドル'?150:1,m=(+f.per||0)*k*(SC_PAYN[f.pay]||12)/12;$('scMin').textContent=f.per&&m<30000?'月あたり3万円以上が目安です（いまは月あたり約'+Math.round(m/1000)/10+'万円）':''};
+ O().querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{keep();const k=b.dataset.f,v=b.dataset.val;f[k]=v;
+  if(k==='co'){const c=SC_CO[v];f.cur=c.cur;f.prod=c.p.length?c.p[0][0]:'';f.kind='積立'}
+  scForm(f)});
  O().querySelectorAll('[data-lp]').forEach(b=>b.onclick=()=>{keep();f.lump=Math.max(1,(+f.lump||1)+(+b.dataset.lp));scForm(f)});
- if($('scPer'))$('scPer').oninput=()=>{keep();$('scTot').textContent='積立総額 '+man(scCalc(f));minChk()};
+ O().querySelectorAll('[data-yp]').forEach(b=>b.onclick=()=>{keep();f.yrs=Math.min(50,Math.max(1,(+f.yrs||0)+(+b.dataset.yp)));scForm(f)});
+ const upd=()=>{keep();$('scTot').textContent=(scKindOf(f)==='一括'?'一括総額 ':'積立総額 ')+man(scCalc(f));minChk()};
+ if($('scPer'))$('scPer').oninput=upd;
  minChk();
  $('oC').onclick=closeO;
  $('scGo').onclick=()=>{keep();
-  if(!scCalc(f)){$('scEr').textContent='1回の金額を入れてください';return}
-  const g=GS();if(!g){$('scEr').textContent='いまは送れません';return}
+  if(f.co==='その他'&&!f.prod){$('scEr').textContent='商品名を入れてください';return}
+  if(!scCalc(f)){$('scEr').textContent='金額を入れてください';return}
+  const gs=GS();if(!gs){$('scEr').textContent='いまは送れません';return}
   $('scGo').disabled=true;$('scGo').textContent='記録しています…';
-  const up=f.prod==='アップストリーム';
-  g.withSuccessHandler(r=>{if(r&&r.ok){SC=r;S.scXp=r.xp;save1();closeO();goView('vScore');toast('記録しました +500 XP')}else{$('scEr').textContent=(r&&r.msg)||'記録できませんでした';$('scGo').disabled=false;$('scGo').textContent='報告する'}})
+  const kd=scKindOf(f),upx=f.prod==='アップストリーム';
+  gs.withSuccessHandler(r=>{if(r&&r.ok){SC=r;S.scXp=r.xp;save1();closeO();goView('vScore');toast('記録しました +500 XP')}else{$('scEr').textContent=(r&&r.msg)||'記録できませんでした';$('scGo').disabled=false;$('scGo').textContent='報告する'}})
    .withFailureHandler(()=>{$('scEr').textContent='記録できませんでした 通信を確かめてください';$('scGo').disabled=false;$('scGo').textContent='報告する'})
-   .aqScoreAdd(S.name,(S.prof||{}).mail,{mo:f.mo,prod:f.prod,who:f.who||'',cur:up?'円':f.cur,pay:up?'':f.pay,per:up?(+f.lump||1)*1000000:+f.per||0,yrs:up?0:+f.yrs||0});
+   .aqScoreAdd(S.name,(S.prof||{}).mail,{mo:f.mo,co:f.co,prod:f.prod,kind:kd,who:f.who||'',cur:upx?'円':f.cur,pay:kd==='一括'?'':f.pay,per:upx?(+f.lump||1)*1000000:+f.per||0,yrs:kd==='一括'?0:+f.yrs||0});
  };
+}
+/* Statesman などの比較グラフ（横棒） */
+function scBars(list,mode){
+ if(!list||!list.length)return '<p class="small" style="margin-top:6px">まだデータがありません</p>';
+ const key=mode==='a'?'amt':mode==='y'?'ycnt':'cnt',sk=mode==='m'?'self':null;
+ const rows=list.slice().sort((a,b)=>(b[key]||0)-(a[key]||0)),mx=Math.max(1,...rows.map(r=>r[key]||0)),me=S.name.replace(/\s|　/g,'');
+ return rows.map((r,i)=>{const v=r[key]||0,w=v/mx*100,sw=sk?Math.min(w,(r[sk]||0)/mx*100):0,mine=r.n.replace(/\s|　/g,'')===me;
+  const lab=mode==='a'?man(v):v+'件';
+  const sp=(r.m6||[]).length?(()=>{const m=Math.max(1,...r.m6);return `<svg viewBox="0 0 60 18" style="width:60px;height:18px;flex:none"><polyline points="${r.m6.map((c,j)=>`${j*12},${17-c/m*15}`).join(' ')}" fill="none" stroke="#c9a23a" stroke-width="2" stroke-linejoin="round"/></svg>`})():'';
+  return `<div style="margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px"><span style="${mine?'font-weight:800;color:#0B4F4C':''}">${i<3?['🥇','🥈','🥉'][i]+' ':''}${esc(r.n)}</span><span style="display:flex;align-items:center;gap:8px">${sp}<b>${lab}</b></span></div>
+  <div style="position:relative;height:14px;border-radius:7px;background:#eef6f4;margin-top:4px;overflow:hidden"><i style="position:absolute;left:0;top:0;bottom:0;width:${w}%;background:${mode==='a'?'linear-gradient(90deg,#f3dc8a,#c9a23a)':'#9fd8cf'};border-radius:7px"></i>${sk?`<i style="position:absolute;left:0;top:0;bottom:0;width:${sw}%;background:linear-gradient(90deg,#0FA8A3,#0B4F4C);border-radius:7px"></i>`:''}</div></div>`}).join('')
+ +(mode==='m'?`<div class="small" style="display:flex;gap:14px;margin-top:10px"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#0A7A76;margin-right:4px"></i>本人</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#9fd8cf;margin-right:4px"></i>チームのメンバー</span><span><i style="display:inline-block;width:14px;height:3px;background:#c9a23a;margin-right:4px;vertical-align:middle"></i>6か月の推移</span></div>`:'');
+}
+function scBoardCard(list,title,sub,tagHtml){
+ const tabs=[['m','今月 件数'],['y','年間 件数'],['a','今月 金額']];
+ return `<div class="card" style="border-color:#e3cf8a">${tagHtml||''}<h3 style="margin-top:8px">${title}</h3><p class="small">${sub}</p>
+ <div class="seg" style="grid-template-columns:repeat(3,1fr);margin-top:8px">${tabs.map(([id,l])=>`<button aria-pressed="${scBoardMode===id}" data-sbm="${id}" style="font-size:12px;padding:0 2px">${l}</button>`).join('')}</div>
+ ${scBars(list,scBoardMode)}</div>`;
 }
 function scTeamForm(){
  const nw=(SC&&SC.size)||{am:0,sp:0};let am=nw.am||0,sp=nw.sp||0;
