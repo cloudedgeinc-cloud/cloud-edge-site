@@ -531,12 +531,18 @@ const today=()=>{const d=new Date();return `${d.getFullYear()}/${d.getMonth()+1}
 const who=()=>S.name.trim()||'講師';
 const MARK=`<img class="mark" src="data:image/png;base64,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" alt="CLOUD EDGE">`;
 const itemTitle=id=>TASKS[id]?TASKS[id].t:QZ[id]?QZ[id].t:`${MEDIA[id][0]}${MEDIA[id][1]} ${MEDIA[id][2]}`;
-const itemSub=id=>id==='contract'&&S.direct===0&&!S.done.contract?(S.upline?'上位代理店 '+S.upline+'  直接の契約は対象外':'上位代理店を選んでください'):TASKS[id]?`+${TASKS[id].xp} XP${TASKS[id].cert?'  認定':''}${S.done[id]&&S.done[id]!==true?'  '+S.done[id]:(S.sent||{})[id]?'  送信ずみ '+S.sent[id]:''}`:QZ[id]?`${QZ[id].n}問  ${QZ[id].pass}問以上で合格  合格で +${QZ[id].xp} XP${S.best[id]!=null?'  最高 '+S.best[id]+'/'+QZ[id].n:''}`:`約${MEDIA[id][3]}分  理解度チェック5問${S.best[id]!=null?'  最高 '+S.best[id]+'/5':''}`;
+const itemSub=id=>id==='contract'&&S.direct===0&&!S.done.contract?(S.upline?'上位代理店 '+S.upline+'  直接の契約は対象外':'上位代理店を選んでください'):TASKS[id]?`${TASKS[id].cert?'認定':''}${S.done[id]&&S.done[id]!==true?'  '+S.done[id]:(S.sent||{})[id]?'  送信ずみ '+S.sent[id]:''}`:QZ[id]?`${QZ[id].n}問  ${QZ[id].pass}問以上で合格${S.best[id]!=null?'  最高 '+S.best[id]+'/'+QZ[id].n:''}`:`約${MEDIA[id][3]}分  理解度チェック5問${S.best[id]!=null?'  最高 '+S.best[id]+'/5':''}`;
 
 /* ===== 画面 ===== */
 let lastLv=null;
+const gaugeSegs=()=>{const g=STAGES.map((st,i)=>{const it=stageItems(i);return {n:st[0],d:it.filter(([id])=>isDone(id)).length,t:it.length}});g.push({n:'実践',d:PRACT.filter(([id])=>S.done[id]).length,t:PRACT.length});return g};
+const prog=()=>{const g=gaugeSegs(),d=g.reduce((a,b)=>a+b.d,0),t=g.reduce((a,b)=>a+b.t,0);return {g,d,t,pct:t?Math.round(d/t*100):0}};
+function gaugeHtml(big){const P=prog();
+ return `<div style="margin-top:14px"><div class="small" style="display:flex;justify-content:space-between;align-items:baseline"><span>講師としての歩み</span><b style="font-size:${big?22:15}px;color:var(--gt,#0B4F4C)">${P.pct}<span style="font-size:12px">%</span></b></div>
+ <div style="display:flex;gap:3px;margin-top:6px">${P.g.map(x=>{const f=x.t?x.d/x.t:0,full=f>=1;return `<div style="flex:${x.t||1};min-width:0"><div style="height:${big?14:10}px;border-radius:5px;background:#e6efed;overflow:hidden"><i style="display:block;height:100%;width:${Math.round(f*100)}%;background:${full?'linear-gradient(90deg,#f3dc8a,#c9a23a)':'linear-gradient(90deg,#0FA8A3,#0B4F4C)'}"></i></div><div style="font-size:9px;color:#7a8a88;text-align:center;margin-top:3px;white-space:nowrap;overflow:hidden">${esc(x.n.replace('はじまり','始').replace('序章','序').replace(/^第(\d)章$/,'$1').replace('終章','終'))}</div></div>`}).join('')}</div>
+ <div class="small" style="margin-top:4px">${P.d}/${P.t} 項目  章を終えるとゲージが金色になります</div></div>`}
 const isAdm=()=>{if(isOwner())return true;try{return !!localStorage.getItem('aqAdminKey')}catch(e){return false}};
-function header(){const L=levelOf(xpOf());return `<div class="top">${MARK}<b>講師育成プログラム</b>${isAdm()?'<button class="tag" data-adm="1" style="border:0;background:linear-gradient(90deg,#0e3f3c,#0b6b66);color:#fff;margin-right:6px">管理</button>':''}<span class="lv tag">Lv.${L}</span><button data-go="vMe" aria-label="わたし" style="display:flex">${avatar(34)}</button></div>`}
+function header(){const L=levelOf(xpOf());return `<div class="top">${MARK}<b>講師育成プログラム</b>${isAdm()?'<button class="tag" data-adm="1" style="border:0;background:linear-gradient(90deg,#0e3f3c,#0b6b66);color:#fff;margin-right:6px">管理</button>':''}<span class="lv tag">${prog().pct}%</span><button data-go="vMe" aria-label="わたし" style="display:flex">${avatar(34)}</button></div>`}
 function hero(){
  return `<div class="hero"><svg viewBox="0 0 400 210" aria-hidden="true"><defs>
  <linearGradient id="hs" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e3f3c"/><stop offset=".55" stop-color="#0b6b66"/><stop offset="1" stop-color="#00878a"/></linearGradient>
@@ -549,7 +555,7 @@ function hero(){
  <path d="M0 176 C80 150 150 176 220 160 S340 150 400 168 V210 H0Z" fill="url(#hv)"/>
  <path d="M30 200 C120 182 180 196 250 170 S350 140 380 118" fill="none" stroke="#f0d48a" stroke-width="2.5" stroke-dasharray="2 7" stroke-linecap="round" opacity=".9"/>
  ${[[30,200],[132,188],[250,170],[330,138]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i===3?7:5}" fill="${i===3?'#f0d48a':'#fff'}"/>`).join('')}
- </svg><div class="hi"><p>${esc(who())}さん</p><h1>${esc(titleOf(levelOf(xpOf())))}への道</h1></div></div>`;
+ </svg><div class="hi"><p>${esc(who())}さん</p><h1>認定講師への道</h1></div></div>`;
 }
 function renderHome(){
  const x=xpOf(),L=levelOf(x),lo=need(L),hi=need(L+1),n=nextIdx();
@@ -558,11 +564,11 @@ function renderHome(){
  let q;
  if(n<0)q=`<span class="tag">修了</span><h2>ラーニングプログラム修了</h2><p class="small">実践の実績を積み上げていきましょう</p><button class="main gold" data-go="vPract">実践へ</button>`;
  else{const [s,id]=PATH[n];const ctw=id==='contract'&&(S.sent||{}).contract;q=`<span class="tag">${STAGES[s][0]}  つぎの一歩</span><h2>${esc(itemTitle(id))}</h2><p class="small">${ctw?'署名ずみ '+esc(S.sent.contract)+'  確定待ち（Adobeのメールの確認と 竹田の署名）':esc(itemSub(id))}</p>
-  <div style="margin-top:14px"><div class="small" style="display:flex;justify-content:space-between"><span>Lv.${L} ${titleOf(L)}</span><span>${L>=99?'最高レベル':'あと '+(hi-x)+' XP'}</span></div><div class="bar g"><i style="width:${L>=99?100:Math.min(100,(x-lo)/(hi-lo)*100)}%"></i></div></div>
+  ${gaugeHtml(false)}
   <button class="main" data-open="${id}">はじめる</button>`}
  const cleared=PATH.filter(p=>isDone(p[1])).length;
  $('vHome').innerHTML=header()+`<div style="margin-top:12px">${hero()}</div><div class="quest">${q}</div>${calCard()}${applyCard()}
- <div class="stats"><div><b>${x}</b><span>けいけんち</span></div><div><b>${cleared}/${PATH.length}</b><span>クリア</span></div><div><b>${rate}</b><span>正答率</span></div></div>
+ <div class="stats"><div><b>${prog().pct}%</b><span>歩み</span></div><div><b>${prog().d}/${prog().t}</b><span>クリア</span></div><div><b>${rate}</b><span>正答率</span></div></div>
  <div class="sec"><h2>学びのロードマップ</h2><span>${STAGES.length}つの章</span></div>${road(true)}
  <div class="pad"><p class="small" style="margin-top:18px">理解度テストは 計算 仕組み 考え方の理解を確かめるものです 投資の正解を当てるものではありません</p></div>`;
 }
@@ -578,9 +584,9 @@ function road(compact){
 function renderLearn(){$('vLearn').innerHTML=header()+`<div class="pad"><h1>学ぶ</h1><p class="small">初級編の完コピから 動画とボイスを一つずつ ひらいていきます 最後は中級編の完コピ認定で修了です</p></div><div style="margin-top:14px">${road(false)}</div>`}
 function renderPract(){
  $('vPract').innerHTML=header()+`<div class="pad"><h1>実践</h1><p class="small">初級編の完コピでひらきます リアルの場での一歩ずつに経験値がつきます 月のご契約は 3件 5件 10件の順にひらきます</p>`+
- PRACT.map(([id,pre])=>{const t=TASKS[id],d=!!S.done[id],o=isDone(pre);return `<button class="prac ${d?'done':''}" data-open="${id}" ${o||d?'':'disabled'}><span class="ic">${d?'✓':'★'}</span><span><b>${esc(t.t)}</b><span>+${t.xp} XP${t.cert?'  認定':''}${d&&S.done[id]!==true?'  '+esc(S.done[id]):''}</span></span></button>`}).join('')+
- `<div class="sec" style="margin:26px 0 4px"><h2>16日の勉強会</h2><span>参加 ${studyN()}回</span></div><p class="small">毎月16日の金融教育家トレーニング 参加した月に1回押すと +${STUDY} XP</p>
- ${(S.study||[]).includes(ym())?`<button class="prac done" disabled style="opacity:1"><span class="ic">✓</span><span><b>今月の参加を記録しました</b><span>${ym().replace('-','年')}月</span></span></button>`:`<button class="prac" id="studyBtn"><span class="ic" style="background:linear-gradient(150deg,var(--tif),var(--teal))">16</span><span><b>今月の勉強会に参加した</b><span>+${STUDY} XP</span></span></button>`}
+ PRACT.map(([id,pre])=>{const t=TASKS[id],d=!!S.done[id],o=isDone(pre);return `<button class="prac ${d?'done':''}" data-open="${id}" ${o||d?'':'disabled'}><span class="ic">${d?'✓':'★'}</span><span><b>${esc(t.t)}</b><span>${t.cert?'認定':''}${d&&S.done[id]!==true?'  '+esc(S.done[id]):''}</span></span></button>`}).join('')+
+ `<div class="sec" style="margin:26px 0 4px"><h2>16日の勉強会</h2><span>参加 ${studyN()}回</span></div><p class="small">毎月16日の金融教育家トレーニング 参加した月に1回押して記録します</p>
+ ${(S.study||[]).includes(ym())?`<button class="prac done" disabled style="opacity:1"><span class="ic">✓</span><span><b>今月の参加を記録しました</b><span>${ym().replace('-','年')}月</span></span></button>`:`<button class="prac" id="studyBtn"><span class="ic" style="background:linear-gradient(150deg,var(--tif),var(--teal))">16</span><span><b>今月の勉強会に参加した</b><span>${ym().replace('-','年')}月</span></span></button>`}
  ${legendCard()}</div>`;
 }
 function legendCard(){
@@ -596,7 +602,7 @@ function reportText(){
  const x=xpOf(),L=levelOf(x);
  const taken=Object.keys(S.best).filter(k=>MEDIA[k]);
  const rate=taken.length?Math.round(taken.reduce((a,k)=>a+S.best[k],0)/(taken.length*5)*100)+'%':'ー';
- const lines=[`【講師育成 週次報告】${today()}`,`講師名 ${S.name||'未入力'}`,`Lv.${L} ${titleOf(L)}  ${x} XP  正答率 ${rate}`,'','■ ラーニング'];
+ const lines=[`【講師育成 週次報告】${today()}`,`講師名 ${S.name||'未入力'}`,`講師としての歩み ${prog().pct}%（${prog().d}/${prog().t}項目）  正答率 ${rate}`,'','■ ラーニング'];
  PATH.forEach(([s,id])=>{
   if(TASKS[id])lines.push(`${S.done[id]?'✓':'・'} ${TASKS[id].t}${S.done[id]&&S.done[id]!==true?' '+S.done[id]:''}`);
   else if(QZ[id]){const b=S.best[id];lines.push(`${(b||0)>=QZ[id].pass?'✓':'・'} ${QZ[id].t} ${b!=null?b+'/'+QZ[id].n:'未受験'}`)}
@@ -623,13 +629,12 @@ function renderMe(){
  const x=xpOf(),L=levelOf(x),P=S.prof||{};
  const r=[['講師登録','+300'],['初級編 中級編 育成セミナーの受講','各+300'],['初級編 中級編の理解度テスト 合格','各+1500'],['竹田との講師面談','+500'],['16日の勉強会に参加','毎月+200'],['初級編の資料購入','+200'],['初級編の完コピ','+1000'],['動画やボイスを視聴','各+100'],['テスト 1問正解','+20'],['全問正解ボーナス','+50'],['中級編の資料購入','+300'],['中級編の完コピ認定','+1500'],['プログラム修了','+500'],['リアルセミナー初開催','+1500'],['初めてのご契約','+2000'],['月のご契約 3件突破','+3000'],['月のご契約 5件突破','+5000'],['月のご契約 10件突破','+10000'],['証券外務員二種 合格','+10000'],['契約の報告','1件 +500']];
  $('vMe').innerHTML=header()+`<div class="pad"><h1>わたし</h1>
- <div class="gcard" style="margin-top:14px"><div style="display:flex;gap:16px;align-items:center">${avatar(84)}<div><span class="tag">${titleOf(L)}</span><div style="font-size:24px;font-weight:900;margin-top:6px;line-height:1.3">${esc(who())}</div>${P.upper?`<div class="small">上位 ${esc(P.upper)}</div>`:''}</div></div>
+ <div class="gcard" style="margin-top:14px"><div style="display:flex;gap:16px;align-items:center">${avatar(84)}<div><span class="tag">${(()=>{const n=nextIdx();return n<0?'プログラム修了':STAGES[PATH[n][0]][0]+' '+STAGES[PATH[n][0]][1]})()}</span><div style="font-size:24px;font-weight:900;margin-top:6px;line-height:1.3">${esc(who())}</div>${P.upper?`<div class="small">上位 ${esc(P.upper)}</div>`:''}</div></div>
  <div style="height:12px"></div>
  ${P.years?`<div class="row"><span>講師歴</span><b>${esc(P.years)}</b></div>`:''}${S.done.reg?`<div class="row"><span>講師登録</span><b>${esc(S.done.reg===true?'済み':S.done.reg)}</b></div>`:''}<div class="row"><span>16日の勉強会</span><b>${studyN()}回</b></div>
- <div class="row"><span>レベル</span><b>Lv.${L}</b></div><div class="row"><span>けいけんち</span><b>${x} XP</b></div><div class="row" style="border:0"><span>しかく</span><b>${S.lic?'証券外務員二種':'ー'}</b></div></div>
+ <div class="row"><span>講師としての歩み</span><b>${prog().pct}%</b></div><div class="row"><span>クリアした項目</span><b>${prog().d}/${prog().t}</b></div><div class="row" style="border:0"><span>しかく</span><b>${S.lic?'証券外務員二種':'ー'}</b></div></div>
  <div class="card"><h3>プロフィール写真</h3><p class="small">${S.photo?'選んだ写真はこの端末の中だけに保存されます':P.pu?'講師登録のときの写真を表示しています 変えたいときは選び直せます':'写真はこの端末の中だけに保存され アプリの中で表示されます'}</p><input type="file" id="phIn" accept="image/*" hidden><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px"><button class="sub" id="phBtn">${S.photo?'写真を変える':'写真を選ぶ'}</button>${S.photo?'<button class="sub" id="phSend">竹田に送る</button>':''}</div></div>
- <div class="card"><h3>資格ボーナス</h3><p class="small">証券外務員二種に合格したら記録してください 一気に経験値が入ります</p><div id="licBox" style="margin-top:10px">${S.lic?`<span class="tag">合格を記録ずみ  ${esc(S.lic)}</span>`:`<button class="sub" id="licBtn">合格を記録する</button>`}</div></div>
- <div class="card"><h3>経験値のルール</h3>${r.map(a=>`<div class="row"><span>${a[0]}</span><b>${a[1]}</b></div>`).join('')}<p class="small" style="margin-top:8px">テストは5問中${PASS}問以上で合格し 次がひらきます 何度でも挑戦でき 最高点が記録されます 認定の項目は 竹田が発行する認定コードで記録します</p></div>
+ <div class="card"><h3>資格</h3><p class="small">証券外務員二種に合格したら記録してください</p><div id="licBox" style="margin-top:10px">${S.lic?`<span class="tag">合格を記録ずみ  ${esc(S.lic)}</span>`:`<button class="sub" id="licBtn">合格を記録する</button>`}</div></div>
  <div class="card"><h3>なまえ</h3><p class="small">認定コードは この名前で発行されます</p><div style="display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px"><input type="text" id="nmIn" value="${esc(S.name)}" maxlength="20"><button class="main" id="nmOk" style="width:auto;min-height:52px">保存</button></div></div>
  ${isOwner()?`<div class="card" style="border-color:#e3cf8a"><span class="tag" style="background:linear-gradient(150deg,#f3dc8a,#c9a23a);color:#3b2d06">管理者モード デモ</span><h3 style="margin-top:8px">デモの切り替え</h3><p class="small">すべての章と項目がひらいています 各項目を押すと 完了と未完了を切り替えられます 台帳には送られません</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><button class="main gold" id="dmAll" style="min-height:44px">全部を完了にする</button><button class="sub" id="dmNone" style="min-height:44px">全部を未完了に戻す</button></div></div>`:''}
  <div class="card"><h3>記録を消す</h3><p class="small">この端末に記録された進み具合を消します 元に戻せません</p><button class="sub" id="resetBtn" style="margin-top:8px;color:#a23b3b">記録を消す</button></div><p class="small" style="margin-top:16px;text-align:center">ナレーション VOICEVOX:青山龍星</p><p style="margin-top:18px;text-align:center"><button id="admLink" style="background:none;border:0;color:var(--muted,#7a8a8a);font-size:12px;text-decoration:underline">管理者の方はこちら</button></p></div>`;
@@ -639,7 +644,6 @@ function renderMe(){
 }
 function render(){
  const L=levelOf(xpOf());
- if(lastLv!==null&&L>lastLv)setTimeout(()=>levelUp(L),200);
  lastLv=L;renderHome();renderLearn();renderPract();renderRep();renderScore();renderMe();
 }
 function toast(t){let e=$('toast');if(!e){e=document.createElement('div');e.id='toast';e.className='toast';document.querySelector('.app').appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2000)}
@@ -703,8 +707,8 @@ function checkin(){
  const before=xpOf();
  over('いまの状況',`<span class="tag">はじめに</span><h1 style="margin-top:10px">いまの状況を 教えてください</h1>
  <p class="small" style="margin-top:8px">すでに終えているものに チェックを入れてください ここまでの歩みも そのまま経験値になります</p>
- <div style="margin-top:12px">${Q0.map(([k,t])=>`<label class="ck"><input type="checkbox" data-k="${k}"><span>${t}<span class="small" style="display:block">+${k==='lic'?LIC:TASKS[k].xp} XP</span></span></label>`+(k==='reg'?`<div id="ciRegWrap" hidden>${regBox('ciR')}<button class="sub" id="ciSkip" hidden style="margin-top:8px">照合せずに 登録済みとして進む</button></div>`:'')).join('')}
- <div class="ck" style="align-items:center"><span style="flex:1">16日の勉強会に参加した回数<span class="small" style="display:block">1回ごとに +${STUDY} XP</span></span><button class="sub" id="sm" style="width:48px;min-height:44px;padding:0">−</button><b id="sn" style="width:40px;text-align:center;font-size:20px">0</b><button class="sub" id="sp" style="width:48px;min-height:44px;padding:0">＋</button></div></div>
+ <div style="margin-top:12px">${Q0.map(([k,t])=>`<label class="ck"><input type="checkbox" data-k="${k}"><span>${t}</span></label>`+(k==='reg'?`<div id="ciRegWrap" hidden>${regBox('ciR')}<button class="sub" id="ciSkip" hidden style="margin-top:8px">照合せずに 登録済みとして進む</button></div>`:'')).join('')}
+ <div class="ck" style="align-items:center"><span style="flex:1">16日の勉強会に参加した回数<span class="small" style="display:block">参加した回数を入れてください</span></span><button class="sub" id="sm" style="width:48px;min-height:44px;padding:0">−</button><b id="sn" style="width:40px;text-align:center;font-size:20px">0</b><button class="sub" id="sp" style="width:48px;min-height:44px;padding:0">＋</button></div></div>
  <p class="small" style="margin-top:12px">あとから「わたし」や各項目でも記録できます 正直に記録してください 週次報告で竹田に届きます</p>`,`<button class="main" id="ciOk">記録して はじめる</button>`,null,true);
  $('oX').style.visibility='hidden';
  let n=0;const sn=()=>$('sn').textContent=n;
@@ -716,7 +720,7 @@ function checkin(){
   if(rc.checked&&!skip&&!S.done.reg){$('ciOk').disabled=true;$('ciOk').textContent='登録を確かめています…';const ok=await tryReg('ciR');$('ciOk').disabled=false;$('ciOk').textContent='記録して はじめる';if(!ok)regNg=true}
   O().querySelectorAll('[data-k]').forEach(c=>{if(!c.checked)return;const k=c.dataset.k;if(k==='reg'&&regNg)return;if(k==='lic'){if(!S.lic)S.lic=today()}else if(!S.done[k])S.done[k]=today()+' 自己申告'});
   S.studyInit=n;S.checkin=true;save();
-  const g=xpOf()-before;closeO();if(g>0)toast(`+${g} XP`);
+  const g=xpOf()-before;closeO();if(g>0)toast('記録しました');
   if(regNg)toast('講師登録は このあと もう一度確かめます');
   if(!S.done.reg)setTimeout(()=>openTask('reg'),levelOf(xpOf())>1?900:300);
  };
@@ -736,17 +740,17 @@ function welcome(){
 function openTask(id){
  const t=TASKS[id],done=S.done[id];
  if(isOwner()&&!openTask.real){
-  over(t.t,`<span class="tag" style="background:linear-gradient(150deg,#f3dc8a,#c9a23a);color:#3b2d06">デモ</span><h2 style="margin-top:8px">${esc(t.t)}</h2><p class="small" style="margin-top:4px">いまは ${done?'完了':'未完了'} です  +${t.xp} XP</p><p class="small" style="margin-top:8px">管理者モードでは チェックを自由に付けたり外したりできます 台帳には送られません</p>`,
+  over(t.t,`<span class="tag" style="background:linear-gradient(150deg,#f3dc8a,#c9a23a);color:#3b2d06">デモ</span><h2 style="margin-top:8px">${esc(t.t)}</h2><p class="small" style="margin-top:4px">いまは ${done?'完了':'未完了'} です</p><p class="small" style="margin-top:8px">管理者モードでは チェックを自由に付けたり外したりできます 台帳には送られません</p>`,
    `<button class="main gold" id="dmT">${done?'未完了に戻す':'完了にする'}</button>${done?'':'<button class="sub" id="dmR">講師が見る画面をひらく</button>'}<button class="sub" id="oC">とじる</button>`);
   $('oC').onclick=closeO;
   $('dmT').onclick=()=>{if(done)delete S.done[id];else S.done[id]=today()+' デモ';save();closeO();render();toast(done?'未完了に戻しました':'完了にしました')};
   if($('dmR'))$('dmR').onclick=()=>{closeO();setTimeout(()=>{openTask.real=1;try{openTask(id)}finally{openTask.real=0}},250)};
   return}
- if(done){over(t.t,`<span class="tag m">記録ずみ</span><h2 style="margin-top:8px">${esc(t.t)}</h2><p class="small">${S.done[id]!==true?esc(S.done[id]):''}  +${t.xp} XP</p>`,`<button class="sub" id="oC">とじる</button>`);$('oC').onclick=closeO;return}
+ if(done){over(t.t,`<span class="tag m">記録ずみ</span><h2 style="margin-top:8px">${esc(t.t)}</h2><p class="small">${S.done[id]!==true?esc(S.done[id]):''}</p>`,`<button class="sub" id="oC">とじる</button>`);$('oC').onclick=closeO;return}
  if(t.reg){openReg();return}
  if(t.contract){openContract();return}
  if(t.buy){
-  over(t.t,`<span class="tag">+${t.xp} XP</span><h2 style="margin-top:8px">${esc(t.t)}</h2>
+  over(t.t,`<span class="tag">${esc(t.t)}</span><h2 style="margin-top:8px">${esc(t.t)}</h2>
   <p style="margin-top:10px">初級編と中級編の資料は 資料申込フォームから購入します 竹田が入金を確認すると このアプリに自動でチェックがつきます</p>
   <p class="small" style="margin-top:8px">すでに資料を受け取っている方は 竹田の台帳で確認がとれると 自動でチェックがつきます</p>
   <a class="main gold" href="${BUY_FORM}" target="_blank" rel="noopener" style="margin-top:16px">資料申込フォームを開く</a>
@@ -756,15 +760,15 @@ function openTask(id){
   return}
  if(t.book||t.submit){openSend(id);return}
  if(t.cert){
-  over(t.t,`<span class="tag">+${t.xp} XP  認定</span><h2 style="margin-top:8px">${esc(t.t)}</h2>${t.items.map(x=>`<p style="margin-top:8px">・${esc(x)}</p>`).join('')}
+  over(t.t,`<span class="tag">認定</span><h2 style="margin-top:8px">${esc(t.t)}</h2>${t.items.map(x=>`<p style="margin-top:8px">・${esc(x)}</p>`).join('')}
   <div class="card"><h3>認定コード</h3><p class="small">認定コードは竹田が お名前ごとに発行します（いまのお名前 ${esc(S.name||'未入力')}）</p><input type="text" class="code" id="cc" maxlength="6" autocomplete="off" style="margin-top:8px"><p class="er" id="cEr"></p></div>`,`<button class="main" id="cOk">認定を記録する</button>`);
   $('cOk').onclick=async()=>{const v=$('cc').value.trim().toUpperCase();let ok=TEST_CODE&&v===TEST_CODE;try{ok=ok||(await certCode(S.name,id))===v}catch(e){}
    if(!ok){$('cEr').textContent='コードが違います お名前とコードを確かめてください';return}
-   S.done[id]=today()+' 認定';save();toast(`+${t.xp} XP`);closeO()};
+   S.done[id]=today()+' 認定';save();toast('記録しました');closeO()};
   return}
- over(t.t,`<span class="tag">+${t.xp} XP</span><h2 style="margin-top:8px">${esc(t.t)}</h2><p class="small" style="margin-top:4px">すべてにチェックを入れて記録します</p><div style="margin-top:10px">${t.items.map((x,j)=>`<label class="ck"><input type="checkbox" id="c${j}"><span>${esc(x)}</span></label>`).join('')}</div>${VID[id]?`<div class="card"><h3>まだ受講していない方へ</h3><p class="small" style="margin-top:6px">動画で受講できます 視聴日と開始時間を選んで申し込んでください</p><button class="sub" data-apply="${VID[id]}" style="margin-top:10px">動画の視聴を申し込む</button></div>`:''}`,`<button class="main" id="tOk" disabled>記録する</button>`);
+ over(t.t,`<span class="tag">${esc(t.t)}</span><h2 style="margin-top:8px">${esc(t.t)}</h2><p class="small" style="margin-top:4px">すべてにチェックを入れて記録します</p><div style="margin-top:10px">${t.items.map((x,j)=>`<label class="ck"><input type="checkbox" id="c${j}"><span>${esc(x)}</span></label>`).join('')}</div>${VID[id]?`<div class="card"><h3>まだ受講していない方へ</h3><p class="small" style="margin-top:6px">動画で受講できます 視聴日と開始時間を選んで申し込んでください</p><button class="sub" data-apply="${VID[id]}" style="margin-top:10px">動画の視聴を申し込む</button></div>`:''}`,`<button class="main" id="tOk" disabled>記録する</button>`);
  const ch=()=>{$('tOk').disabled=!t.items.every((_,j)=>$('c'+j).checked)};O().querySelectorAll('input').forEach(e=>e.onchange=ch);
- $('tOk').onclick=()=>{S.done[id]=today();save();toast(`+${t.xp} XP`);closeO()};
+ $('tOk').onclick=()=>{S.done[id]=today();save();toast('記録しました');closeO()};
 }
 
 /* 面談の予約・完コピの提出 */
@@ -782,7 +786,7 @@ function openSend(id){
   <div class="card"><h3>動画の作り方</h3><p class="small" style="margin-top:4px">1 Zoomで一人で会議を開き 画面共有で資料を映して 録画します<br>2 録画をYouTubeに「限定公開」でアップします<br>3 そのURLを下に貼って送ります</p></div>`;
  const st=sent?`<div class="gcard" style="margin-top:14px;padding:16px"><span class="tag">送信ずみ ${esc(sent)}</span><p style="margin-top:8px;font-size:15px">${book?'竹田からの日時の連絡を待っています 面談が終わると アプリが自動で先へ進みます':'竹田が動画を確認しています 認定されると アプリが自動で先へ進みます'}</p></div>`:'';
  const mdt=book&&S.mdt?`<div class="gcard" style="margin-top:14px;padding:16px"><span class="tag">面談日時が決まりました</span><p style="margin-top:8px;font-size:20px;font-weight:900">${esc(S.mdt)}</p><p class="small">Zoomのリンクや場所は 竹田から連絡が届きます</p></div>`:'';
- over(t.t,`<span class="tag">+${t.xp} XP  ${book?'面談':'認定'}</span><h2 style="margin-top:8px">${esc(t.t)}</h2>${mdt}${howto}${st}
+ over(t.t,`<span class="tag">${book?'面談':'認定'}</span><h2 style="margin-top:8px">${esc(t.t)}</h2>${mdt}${howto}${st}
  <div class="card"><h3>${sent?'もう一度送る':'送る内容'}</h3>
  <input type="text" id="sN" value="${esc(S.name)}" placeholder="お名前（講師登録と同じ）" style="margin-top:8px"><input type="text" id="sM" inputmode="email" value="${esc(P.mail||'')}" placeholder="メールアドレス（講師登録と同じ）" style="margin-top:8px">
  ${book?[1,2,3].map(k=>`<p class="small" style="margin-top:10px">希望日時${k}${k===1?'':'（なくても可）'}</p><input type="datetime-local" id="sD${k}" style="width:100%;min-height:52px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;font-size:16px;background:#fff">`).join('')+
@@ -806,13 +810,13 @@ function openSend(id){
  $('sDone').onclick=()=>{S.sent=Object.assign(S.sent||{},{[id]:today()});delete S.pend[id];S.pf=null;save();toast(book?'面談の予約を送りました':'動画を提出しました');closeO()};
  $('cOk').onclick=async()=>{const v=$('cc').value.trim().toUpperCase();let ok=TEST_CODE&&v===TEST_CODE;try{ok=ok||(await certCode(nn(S.name),id))===v||(await certCode(S.name,id))===v}catch(e){}
   if(!ok){$('cEr').textContent='コードが違います お名前とコードを確かめてください';return}
-  S.done[id]=today()+(book?' 面談済み':' 認定');save();toast(`+${t.xp} XP`);closeO()};
+  S.done[id]=today()+(book?' 面談済み':' 認定');save();toast('記録しました');closeO()};
 }
 
 /* 講師登録 */
 function openReg(){
  const P=S.prof||{};
- over('講師登録',`<span class="tag">+${TASKS.reg.xp} XP</span><h2 style="margin-top:8px">講師登録</h2>
+ over('講師登録',`<span class="tag">講師登録</span><h2 style="margin-top:8px">講師登録</h2>
  <details class="toc" style="margin-top:12px" open><summary>すでに講師登録が済んでいる方</summary>${regBox('orR')}<button class="main" id="orGo" style="margin:4px 0 12px">登録を確かめて 先へ進む</button></details>
  <h3 style="margin-top:18px">はじめて登録する方</h3>
  <p class="small" style="margin-top:4px">${GS()?'ここで入力して送ると 講師登録が済みます（講師登録フォームと同じ内容です）':'ここで入力した内容が 講師登録フォームに入った状態で開きます 住所と電話番号だけフォームで入力して 送信してください'}</p>
@@ -829,7 +833,7 @@ function openReg(){
  <p class="er" id="rEr"></p>`,(GS()?`<button class="main" id="rGo">講師登録をする</button>`:`<button class="main" id="rGo">登録フォームを開く</button><button class="sub" id="rDone" ${P.sentForm?'':'disabled'}>フォームを送信しました</button>`),null,true);
  const segs=(a,k)=>O().querySelectorAll(`[data-${a}]`).forEach(b=>b.onclick=()=>{O().querySelectorAll(`[data-${a}]`).forEach(x=>x.setAttribute('aria-pressed',x===b));P[k]=b.dataset[a]});
  segs('y','years');segs('e','exp');
- window.__regPend=()=>{toast(`講師登録を記録しました +${TASKS.reg.xp} XP`);closeO()};
+ window.__regPend=()=>{toast(`講師登録を記録しました`);closeO()};
  $('orGo').onclick=async()=>{if(await tryReg('orR')){toast('講師登録を確認しました');closeO()}};
  $('rGo').onclick=()=>{
   const nm=$('rN').value.trim(),ml=$('rM').value.trim(),up=$('rU').value.trim(),lic=[...O().querySelectorAll('[data-l]')].filter(c=>c.checked).map(c=>c.dataset.l);
@@ -843,7 +847,7 @@ function openReg(){
    GS().withSuccessHandler(r=>{
     if(!r||!r.ok){$('rEr').textContent=(r&&r.err)||'登録できませんでした';$('rGo').disabled=false;$('rGo').textContent='講師登録をする';return}
     if(r.r&&r.r.n)applyReg(r.r,ml);else{S.done.reg=today()+' 登録';S.prof.sentForm=true;save()}
-    toast(`講師登録が済みました +${TASKS.reg.xp} XP`);closeO();
+    toast(`講師登録が済みました`);closeO();
    }).withFailureHandler(()=>{$('rEr').textContent='通信がうまくいきませんでした もう一度押してください';$('rGo').disabled=false;$('rGo').textContent='講師登録をする'})
    .aqRegister({n:nm,m:ml,addr:ad,tel:tl,up,yr:P.years,exp:P.exp,career:$('rC').value.trim(),lic,agree:true});
    return}
@@ -853,7 +857,7 @@ function openReg(){
   S.pf={id:'reg',t:Date.now()};save();window.open(REG_FORM+'?'+q.toString(),'_blank','noopener');
   $('rDone').disabled=false;$('rEr').textContent='';
  };
- if($('rDone'))$('rDone').onclick=()=>{S.done.reg=today();S.pf=null;save();toast(`+${TASKS.reg.xp} XP`);closeO()};
+ if($('rDone'))$('rDone').onclick=()=>{S.done.reg=today();S.pf=null;save();toast('記録しました');closeO()};
 }
 async function pickPhoto(f){
  try{
@@ -882,7 +886,7 @@ function openMedia(id){
  <details class="toc" open><summary>もくじ（押すと その話から再生）</summary><div id="chap">${d.chap.map(c=>{const top=/^(はじめに|おわりに|第)/.test(c[1]);return `<button class="${top?'':'sm'}" data-t="${c[0]}"><span class="t">${fmt(c[0])}</span>${esc(c[1])}</button>`}).join('')}</div></details>
  <p class="small" style="margin-top:14px">メモを取りながら見てください 見終えたら 下のボタンから理解度チェック（5問）に進みます</p>`,
  `<button class="main" id="mW">${S.watched[id]?'理解度チェックへ':'見終えたので 理解度チェックへ'}</button>`);
- $('mW').onclick=()=>{if(!S.watched[id]){S.watched[id]=true;save();toast(`視聴 +${WATCH} XP`)}quiz(id)};
+ $('mW').onclick=()=>{if(!S.watched[id]){S.watched[id]=true;save();toast('視聴を記録しました')}quiz(id)};
  $('chap').querySelectorAll('button').forEach(b=>b.onclick=()=>{if(!yid)return;$('yt').src=ytSrc(yid,+b.dataset.t,true);$('yt').scrollIntoView({block:'center',behavior:'smooth'})});
 }
 
@@ -890,7 +894,7 @@ function openMedia(id){
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function quizIntro(id){
  const z=QZ[id];
- over(z.t,`<span class="tag">合格で +${z.xp} XP</span><h2 style="margin-top:8px">${esc(z.t)}</h2>
+ over(z.t,`<span class="tag">理解度テスト</span><h2 style="margin-top:8px">${esc(z.t)}</h2>
  <p style="margin-top:10px">${id==='qb'?'初級編':'中級編'}の完コピ認定を受けた講師として 数字の根拠 受講者からの質問への答え方 言ってはいけない言い方まで 説明できるかを確かめます ひっかけもあります 全${z.n}問 ${z.pass}問以上で合格です 何度でも挑戦でき 最高点が記録されます</p>
  <p class="small" style="margin-top:10px">計算 仕組み 考え方の理解を確かめるテストです どの問題も 4つの中から1つに絞れるように作っています</p>
  ${S.best[id]!=null?`<p style="margin-top:12px;font-weight:700;color:var(--gt)">これまでの最高 ${S.best[id]}/${z.n}</p>`:''}`,`<button class="main" id="qzGo">はじめる</button>`);
@@ -920,7 +924,7 @@ function quiz(id){
   over('結果',`<div class="up"><div class="medal ${pass?'':'s'}"><b>${score}<small style="font-size:22px">/${qs.length}</small></b></div>
   <h1 style="margin-top:22px">${pass?(score===qs.length?'全問正解':'合格'):'もう一歩'}</h1>
   <p class="small" style="margin-top:8px">${pass?(qz?'大きなボーナスを獲得しました つぎへ進めます':'つぎの教材がひらきました'):`あと${need-score}問です ${qz?'セミナーの内容を振り返って':'教材を見直して'} もう一度挑戦してください`}</p>
-  <p style="margin-top:14px;font-weight:700;color:var(--gt)">+${gain>0?gain:0} XP${prev?`  これまでの最高 ${Math.max(prev,score)}/${qs.length}`:''}</p></div>`,
+  <p style="margin-top:14px;font-weight:700;color:var(--gt)">${prev?`これまでの最高 ${Math.max(prev,score)}/${qs.length}`:''}</p></div>`,
   `<button class="main" id="rH">ホームへ</button><button class="sub" id="rA">もう一度挑戦する</button>`,100);
   $('rH').onclick=()=>{closeO();goView('vHome')};$('rA').onclick=()=>quiz(id);
  };
@@ -960,11 +964,11 @@ document.addEventListener('click',e=>{const ap=e.target.closest&&e.target.closes
  const go=e.target.closest('[data-go]');if(go){goView(go.dataset.go);return}
  const ch=e.target.closest('[data-ch]');if(ch&&!ch.disabled){goView('vLearn');return}
  const id=(e.target.closest('button,a,input')||{}).id;
- if(id==='studyBtn'){const m=ym();if(!(S.study||[]).includes(m)){S.study=(S.study||[]).concat(m);save();render();toast(`+${STUDY} XP`)}return}
+ if(id==='studyBtn'){const m=ym();if(!(S.study||[]).includes(m)){S.study=(S.study||[]).concat(m);save();render();toast('参加を記録しました')}return}
  if(id==='phBtn'){$('phIn').click();return}
  if(id==='phSend'){sendPhoto();return}
  if(id==='licBtn'){$('licBox').innerHTML=`<p class="small">合格した人だけが記録してください</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><button class="main" id="licYes">合格を記録</button><button class="sub" id="licNo">やめる</button></div>`;return}
- if(id==='licYes'){S.lic=today();save();render();toast(`+${LIC} XP`);return}
+ if(id==='licYes'){S.lic=today();save();render();toast('合格を記録しました');return}
  if(id==='licNo'){renderMe();return}
  if(id==='nmOk'){const v=$('nmIn').value.trim();if(v){S.name=v;save();render();toast('お名前を保存しました')}return}
  if(id==='lineBtn'){S.lastReport=Date.now();save();setTimeout(renderRep,600);return}
@@ -979,7 +983,7 @@ function backPrompt(){
  const lab=pf.id==='reg'?'講師登録':pf.id==='mendan'?'面談の予約':'完コピの提出';
  over('おかえりなさい',`<div class="up" style="padding-top:8px"><div class="medal s" style="width:110px;height:110px"><b style="font-size:40px">✓</b></div><h1 style="margin-top:20px">${lab}のフォーム</h1><p style="margin-top:10px">フォームの一番下の「送信」まで押せましたか</p></div>`,
  `<button class="main" id="bpY">送信しました つぎへ進む</button><button class="sub" id="bpN">まだ もう一度入力画面へ</button>`,null,true);
- $('bpY').onclick=()=>{S.pf=null;if(pf.id==='reg'){S.done.reg=S.done.reg||today()}else{S.sent=Object.assign(S.sent||{},{[pf.id]:today()});if(S.pend)delete S.pend[pf.id]}save();closeO();toast(pf.id==='reg'?`講師登録を記録しました +${TASKS.reg.xp} XP`:'送信を記録しました');};
+ $('bpY').onclick=()=>{S.pf=null;if(pf.id==='reg'){S.done.reg=S.done.reg||today()}else{S.sent=Object.assign(S.sent||{},{[pf.id]:today()});if(S.pend)delete S.pend[pf.id]}save();closeO();toast(pf.id==='reg'?`講師登録を記録しました`:'送信を記録しました');};
  $('bpN').onclick=()=>{S.pf=null;save();openTask(pf.id)};
 }
 let lastSync=Date.now();const reSync=()=>{if(document.visibilityState!=='visible'||Date.now()-lastSync<15000||(window.__P||{}).admin||!S.name.trim())return;lastSync=Date.now();try{sync()}catch(e){}};
@@ -1007,7 +1011,7 @@ function openContract(){
   ${sent?'':SIGN_URL?`<a class="main gold" id="ctGo" href="${SIGN_URL}" target="_blank" rel="noopener" style="margin-top:14px">契約書を開いて 署名する</a>`:`<div class="card" style="background:var(--mint);border-color:#cfe9e5"><p style="font-size:15px">署名用の契約書を いま準備しています 準備ができたら このボタンから署名できるようになります</p></div>`}`;
  };
  const draw=()=>{
-  over(t.t,`<span class="tag">+${t.xp} XP</span><h2 style="margin-top:8px">${esc(t.t)}</h2>
+  over(t.t,`<span class="tag">${esc(t.t)}</span><h2 style="margin-top:8px">${esc(t.t)}</h2>
   <p style="margin-top:10px">竹田陽一（株式会社CLOUD EDGE）と直接お取引をする代理店の方は 先へ進む前に 業務委託基本契約を結びます</p>
   <div class="card"><h3>竹田と直接契約する代理店ですか</h3>${S.dirLock?`<p style="margin-top:8px;font-weight:700;color:var(--green)">直接契約の代理店として 登録されています</p>`:`<div class="seg">${[[1,'はい 直接'],[0,'いいえ 上位経由']].map(([v,l])=>`<button aria-pressed="${dir===v}" data-dir="${v}">${l}</button>`).join('')}</div><p class="small" style="margin-top:8px">個人から法人に切り替えた方も 法人として結び直します</p>`}</div>
   <div id="ctBox">${box()}</div>`,
@@ -1217,7 +1221,7 @@ function adminView(k,d,tab){
    :`${r.url?`<a class="main" href="${esc(r.url)}" target="_blank" rel="noopener" style="margin-top:10px">提出された動画を見る</a>`:''}<p class="small" style="margin-top:10px">内容が良ければ</p>`}
   <div style="margin-top:6px">${btn(r,r.id)}</div></div>`}).join('')||'<p class="small" style="margin-top:12px">確認待ちはありません</p>';
  const pplH=ppl.map(p=>{const si=Math.min(Number(p.si)||0,STAGES.length),dn=Number(p.done)||0,x=days(p.at),late=x!=null&&x>=14&&si<STAGES.length;return `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><h3>${esc(p.n)}${p.stop?' <span class="tag" style="background:#f6d9d9;color:#8a2020">停止中</span>':''}</h3><b>Lv.${esc(p.lv)}</b></div>
-  <p class="small" style="margin-top:2px">${si>=STAGES.length?'修了':esc(STAGES[si][0]+' '+STAGES[si][1])} ／ ${esc(p.xp)} XP ／ <span style="${late?'color:#a23b3b;font-weight:700':''}">${ago(p.at)}</span></p>
+  <p class="small" style="margin-top:2px">${si>=STAGES.length?'修了':esc(STAGES[si][0]+' '+STAGES[si][1])} ／ <span style="${late?'color:#a23b3b;font-weight:700':''}">${ago(p.at)}</span></p>
   <div style="display:grid;grid-template-columns:repeat(${STAGES.length},1fr);gap:3px;margin-top:8px">${STAGES.map((_,i)=>`<i style="height:8px;border-radius:4px;background:${i<si?'linear-gradient(90deg,#0b6b66,#00a3a6)':i===si?'linear-gradient(90deg,#c9a24a,#f0d48a)':'#e3eaea'}"></i>`).join('')}</div>
   <p style="margin-top:8px;font-size:14px">いま：${esc(p.now)}</p>${p.tests?`<p class="small">${esc(p.tests)}</p>`:''}
   <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">${dirBtn(p)}${CERT.filter(id=>id!=='contract'||p.dir).map(id=>btn(p,id)).join('')}</div></div>`}).join('')||'<p class="small" style="margin-top:12px">まだアプリを使った人はいません</p>';
@@ -1318,7 +1322,7 @@ function renderScore(){
   <button class="main gold" id="scAdd" style="margin-top:14px">契約を報告する</button></div>
  <div class="card"><h3>トップ5</h3><p class="small">チーム単位の順位です（チーム＝本人＋傘下の代理店）</p>
   <div class="seg" style="grid-template-columns:repeat(4,1fr);margin-top:8px">${tabs.map(([id,l])=>`<button aria-pressed="${scTab===id}" data-sct="${id}" style="font-size:12px;padding:0 2px">${l}</button>`).join('')}</div>
-  <div style="margin-top:6px">${scRank(T[scTab],/Amt$/.test(scTab)?'amt':'cnt',false)}</div></div>
+  <div style="margin-top:6px">${scTop(T[scTab],/Amt$/.test(scTab)?'amt':'cnt')}</div></div>
  <div class="card"><h3>この6か月の推移</h3><div style="margin-top:8px">${scChart(SC.months||[])}</div></div>
  <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h3>わたしのチーム</h3><button class="sub" id="scTeam" style="width:auto;min-height:38px;padding:4px 14px;font-size:13px">人数を更新</button></div>
   ${mem.length?`<p class="small" style="margin-top:6px">傘下の代理店 ${mem.length}人（今月の本人の件数）</p>${mem.map(m=>`<div class="row"><span style="font-size:14px">${esc(m.n)}</span><b>${m.self}件</b></div>`).join('')}`:'<p class="small" style="margin-top:6px">傘下の代理店はまだいません</p>'}
@@ -1384,7 +1388,7 @@ function scForm(f){
   <div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-top:8px"><input type="number" inputmode="numeric" id="scPer" value="${esc(f.per||'')}" placeholder="${perPH}"><span class="small">${unit}</span></div>
   <p class="small" id="scMin" style="margin-top:4px"></p>
   ${kind==='積立'?`<h3 style="margin-top:14px">年数</h3><div style="display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center"><button class="sub" data-yp="-1" style="width:44px;min-height:44px;padding:0;font-size:20px">−</button><b style="text-align:center;font-size:24px">${+f.yrs||0}<span style="font-size:14px">年</span></b><button class="sub" data-yp="1" style="width:44px;min-height:44px;padding:0;font-size:20px">＋</button></div><div class="seg" style="${g(5)};margin-top:8px">${[5,10,15,20,25].map(y=>chip('yrs',y,f.yrs,y+'年')).join('')}</div>`:''}`}
- <div class="gcard" style="margin-top:14px;padding:14px 16px"><span class="small">この内容で記録すると</span><div style="font-size:22px;font-weight:900;margin-top:2px" id="scTot">${kind==='一括'?'一括総額':'積立総額'} ${man(tot)}</div><div class="small">+500 XP${kind==='積立'&&!up?` ／ 1回の金額×年${SC_PAYN[f.pay]}回×年数`:''}${f.cur==='ドル'&&!up?' ／ 1ドル150円で計算':''}</div></div><p class="er" id="scEr"></p>`,
+ <div class="gcard" style="margin-top:14px;padding:14px 16px"><span class="small">この内容で記録すると</span><div style="font-size:22px;font-weight:900;margin-top:2px" id="scTot">${kind==='一括'?'一括総額':'積立総額'} ${man(tot)}</div><div class="small">${kind==='積立'&&!up?`1回の金額×年${SC_PAYN[f.pay]}回×年数`:''}${f.cur==='ドル'&&!up?' ／ 1ドル150円で計算':''}</div></div><p class="er" id="scEr"></p>`,
  `<button class="main gold" id="scGo">報告する</button><button class="sub" id="oC">やめる</button>`,null,true);
  const keep=()=>{if($('scWho'))f.who=$('scWho').value.trim();if($('scPer'))f.per=$('scPer').value.trim();if($('scProd'))f.prod=$('scProd').value.trim()};
  const minChk=()=>{if(!$('scMin'))return;if(f.prod!=='グローバルアクセス'){$('scMin').textContent='';return}const k=f.cur==='ドル'?150:1,m=(+f.per||0)*k*(SC_PAYN[f.pay]||12)/12;$('scMin').textContent=f.per&&m<30000?'月あたり3万円以上が目安です（いまは月あたり約'+Math.round(m/1000)/10+'万円）':''};
@@ -1403,10 +1407,19 @@ function scForm(f){
   const gs=GS();if(!gs){$('scEr').textContent='いまは送れません';return}
   $('scGo').disabled=true;$('scGo').textContent='記録しています…';
   const kd=scKindOf(f),upx=f.prod==='アップストリーム';
-  gs.withSuccessHandler(r=>{if(r&&r.ok){SC=r;S.scXp=r.xp;save1();closeO();goView('vScore');toast('記録しました +500 XP')}else{$('scEr').textContent=(r&&r.msg)||'記録できませんでした';$('scGo').disabled=false;$('scGo').textContent='報告する'}})
+  gs.withSuccessHandler(r=>{if(r&&r.ok){SC=r;S.scXp=r.xp;save1();closeO();goView('vScore');toast('記録しました')}else{$('scEr').textContent=(r&&r.msg)||'記録できませんでした';$('scGo').disabled=false;$('scGo').textContent='報告する'}})
    .withFailureHandler(()=>{$('scEr').textContent='記録できませんでした 通信を確かめてください';$('scGo').disabled=false;$('scGo').textContent='報告する'})
    .aqScoreAdd(S.name,(S.prof||{}).mail,{mo:f.mo,co:f.co,prod:f.prod,kind:kd,who:f.who||'',cur:upx?'円':f.cur,pay:kd==='一括'?'':f.pay,per:upx?(+f.lump||1)*1000000:+f.per||0,yrs:kd==='一括'?0:+f.yrs||0});
  };
+}
+/* トップ5（横棒） */
+function scTop(list,by){
+ if(!list||!list.length)return '<p class="small" style="margin-top:6px">まだ報告がありません</p>';
+ const mx=Math.max(1,...list.map(r=>r[by]||0)),me=S.name.replace(/\s|　/g,'');
+ return list.map((r,i)=>{const v=r[by]||0,w=v/mx*100,sw=by==='cnt'?Math.min(w,(r.self||0)/mx*100):0,mine=r.n.replace(/\s|　/g,'')===me;
+  return `<div style="margin-top:10px"><div style="display:flex;justify-content:space-between;font-size:13px"><span style="${mine?'font-weight:800;color:#0B4F4C':''}">${i<3?['🥇','🥈','🥉'][i]+' ':(i+1)+'. '}${esc(r.n)}チーム</span><b>${by==='amt'?man(v):v+'件'}</b></div>
+  <div style="position:relative;height:14px;border-radius:7px;background:#eef6f4;margin-top:4px;overflow:hidden"><i style="position:absolute;left:0;top:0;bottom:0;width:${w}%;background:${by==='amt'?'linear-gradient(90deg,#f3dc8a,#c9a23a)':'#9fd8cf'};border-radius:7px"></i>${sw?`<i style="position:absolute;left:0;top:0;bottom:0;width:${sw}%;background:linear-gradient(90deg,#0FA8A3,#0B4F4C);border-radius:7px"></i>`:''}</div></div>`}).join('')
+ +(by==='cnt'?`<div class="small" style="display:flex;gap:14px;margin-top:10px"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#0A7A76;margin-right:4px"></i>本人</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:#9fd8cf;margin-right:4px"></i>チームのメンバー</span></div>`:'');
 }
 /* Statesman などの比較グラフ（横棒） */
 function scBars(list,mode){
