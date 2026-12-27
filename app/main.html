@@ -299,13 +299,16 @@ mid_buy:{t:'中級編の資料を購入する',xp:300,buy:1,items:['中級編の
 mid_copy:{t:'中級編 完コピ認定',xp:1500,cert:1,submit:1,items:['中級編の資料を通しで自分の言葉で話せる','竹田の前で通しで話し 完コピ認定を受けた']},
 grad:{t:'ラーニングプログラム修了',xp:500,items:['全体を振り返り 自分の言葉で「なぜこの仕事をするのか」を話せる']},
 real_sem:{t:'リアルセミナーを初めて開催',xp:1500,items:['自分が講師として 会場でリアルのセミナーを開催した']},
-first_c:{t:'初めてのご契約',xp:2000,cert:1,items:['初めてのお客様のサポートが成立し 竹田の確認を受けた']},
+sem3:{t:'リアルセミナー 通算3回',xp:1500,items:['リアルセミナーを通算3回開催した']},
+sem10:{t:'リアルセミナー 通算10回',xp:3000,items:['リアルセミナーを通算10回開催した']},
+first_c:{t:'初めてのご契約',xp:2000,cert:1,items:['初めてのお客様のサポートが成立し 竹田の確認を受けた（上位代理店と一緒でも大丈夫です）']},
+solo_c:{t:'初めて一人でご契約まで',xp:2500,cert:1,items:['セミナーから面談 ご契約まで 初めて自分一人で担当し 竹田の確認を受けた']},
 m3:{t:'月のご契約 3件突破',xp:3000,cert:1,items:['ひと月のご契約が3件以上になり 竹田の確認を受けた']},
 m5:{t:'月のご契約 5件突破',xp:5000,cert:1,items:['ひと月のご契約が5件以上になり 竹田の確認を受けた']},
 m10:{t:'月のご契約 10件突破',xp:10000,cert:1,items:['ひと月のご契約が10件以上になり 竹田の確認を受けた']}
 };
 /* 実践クエスト 初級編の完コピ後に解放 件数は順番に */
-const PRACT=[['real_sem','beg_copy'],['first_c','beg_copy'],['m3','first_c'],['m5','m3'],['m10','m5']];
+const PRACT=[['real_sem','beg_copy'],['sem3','real_sem'],['sem10','sem3'],['first_c','beg_copy'],['solo_c','first_c'],['m3','first_c'],['m5','m3'],['m10','m5']];
 /* 認定コード 竹田が本人の名前ごとに発行する */
 const SALT='ad6e129116ee604a';
 async function certCode(name,id){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(`${name.trim()}|${id}|${SALT}`));return [...new Uint8Array(b)].slice(0,3).map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase()}
@@ -1159,7 +1162,7 @@ function nowStep(){for(const [i,id] of PATH){if(!isDone(id))return (STAGES[i]?ST
 function schedSync(){clearTimeout(schedSync.t);schedSync.t=setTimeout(sync,2500)}
 function sync(){
  const g=GS();const P=S.prof||{};if(!g||!P.mail||!S.name.trim())return;
- const tests=['qb','qm'].map(k=>S.best[k]!=null?`${QZ[k].t.replace(' 理解度テスト','')} ${S.best[k]}/${QZ[k].n}`:'').filter(Boolean).join(' ');
+ const tests=['qb','qm'].map(k=>S.best[k]!=null?`${QZ[k].t.replace(' 理解度テスト','')} ${S.best[k]}/${QZ[k].n}`:'').filter(Boolean).concat((S.sems||[]).length?['リアルセミナー '+(S.sems||[]).length+'回']:[]).join(' ');
  const done=Object.keys(S.done).filter(k=>S.done[k]).length;
  const x=xpOf(),sentDir=S.direct===1&&!S.dirSent?1:0,sentUp=S.direct===0&&S.upline&&!S.upSent?S.upline:'';
  g.withSuccessHandler(r=>{
@@ -1631,7 +1634,7 @@ const U2T=[
  ['#u2Next','つぎの一歩','いまやることが ここに1つだけ出ます 迷ったら「はじめる」を押すだけで大丈夫です'],
  ['#u2Ring','講師としての歩み','項目をクリアするたびに 金色のリングが伸びていきます 100%で認定講師です'],
  ['#u2Tiles','あなたの数字','チームの順位 今月の契約 クリアした項目の数です タップすると くわしく見られます'],
- ['#nav [data-v="vLearn"]','道のり','10の章が順番に並んでいます いまの章だけが開いて 中身が見えます 実践の記録もここです'],
+ ['#nav [data-v="vLearn"]','道のり','学びの章と実践が タブで分かれています 初級編の完コピのあとは 2つを同時に進めます リアルセミナーの開催もここで記録します'],
  ['#u2Plus','報告と申し込み','契約の報告 予定の申請 動画の申し込み 週の報告は ぜんぶこの「＋」からできます'],
  ['#nav [data-v="vScore"]','成績','チームの順位と 一つ上まで あと何件かが分かります Statesman は仲間の推移も比べられます'],
  ['#nav [data-v="vMe"]','わたし','プロフィールや資格の記録です このガイドも ここから何度でも見られます']
@@ -1762,6 +1765,51 @@ const _scForm2=scForm;scForm=function(f){_scForm2(f);const per=$('scPer');if(!pe
  row.insertAdjacentHTML('afterend',`<div id="u2q" class="seg" style="grid-template-columns:repeat(4,1fr);margin-top:6px">${P.map(v=>`<button type="button" data-u2v="${v}" aria-pressed="${String(per.value)===String(v)}" style="font-size:13px">${lab(v)}</button>`).join('')}</div>`);
  O().querySelectorAll('[data-u2v]').forEach(b=>b.onclick=()=>{per.value=b.dataset.u2v;per.dispatchEvent(new Event('input',{bubbles:true}));O().querySelectorAll('[data-u2v]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 };
+/* ===== 道のり：学びの章 と 実践 を タブで並行して ===== */
+U2.rt=U2.rt||'learn';
+const semN=()=>Math.max((S.sems||[]).length,S.done.real_sem?1:0);
+function u2SemSync(){const n=semN(),t=today();let ch=0;[['real_sem',1],['sem3',3],['sem10',10]].forEach(([k,m])=>{if(n>=m&&!S.done[k]){S.done[k]=t+' '+m+'回目';ch=1}});return ch}
+function u2PractNext(){const o=PRACT.filter(([id,pre])=>!S.done[id]&&isDone(pre));return o}
+function u2PractHtml(){
+ const open=isDone('beg_copy')||isOwner();
+ const lane=(title,ids,note)=>`<div class="card" style="margin-top:12px"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3>${title}</h3><span class="small">${ids.filter(i=>S.done[i]).length}/${ids.length}</span></div>${note||''}
+  <div style="display:flex;flex-direction:column;margin-top:6px">${ids.map((id,k)=>{const pre=(PRACT.find(p=>p[0]===id)||[])[1],d=!!S.done[id],o=isOwner()||isDone(pre),nx=!d&&o;return `<div style="display:grid;grid-template-columns:26px 1fr;gap:10px">
+   <div style="display:flex;flex-direction:column;align-items:center"><span class="u2dot" style="${d?'background:var(--green);border-color:var(--green)':nx?'border:0;background:linear-gradient(135deg,var(--gold),var(--gold2))':''}">${d?'✓':''}</span>${k<ids.length-1?`<i style="flex:1;width:3px;background:${d?'var(--green)':'#e3eaea'};margin:2px 0"></i>`:''}</div>
+   <div style="display:flex;align-items:center;gap:6px;padding-bottom:10px">${isOwner()?`<button data-u2="tg" data-id="${id}" class="small" style="min-height:36px;padding:0 6px;font-weight:700;color:${d?'var(--green)':'var(--gt)'}">${d?'✓':'□'}</button>`:''}<button class="u2it ${d?'d':nx?'n':''}" data-open="${id}" ${o||d?'':'disabled'} style="margin:0;width:100%"><span class="t">${esc(TASKS[id].t)}</span><span class="k">${d?esc(String(S.done[id]).slice(0,10)):nx?'つぎ':TASKS[id].cert?'認定':''}</span></button></div></div>`}).join('')}</div></div>`;
+ const sems=(S.sems||[]).slice().reverse(),n=semN();
+ const semCard=`<div class="card" id="u2Sem" style="margin-top:12px;border-color:#e3cf8a"><div style="display:flex;align-items:center;gap:14px"><div style="text-align:center;min-width:70px"><div class="small" style="font-size:12px">リアルセミナー</div><div style="font-size:40px;font-weight:900;line-height:1;color:var(--green)">${n}<span style="font-size:15px">回</span></div></div>
+  <div style="flex:1"><b>開催したら その日に記録</b><p class="small" style="margin-top:2px">${n<1?'初回を目指しましょう':n<3?'次は 通算3回':n<10?'次は 通算10回':'10回を超えました'}</p></div></div>
+  <div style="display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:10px"><input type="date" id="u2SemD" value="${new Date().toISOString().slice(0,10)}" style="min-height:48px;padding:4px 10px;border:2px solid var(--line);border-radius:12px;font-size:15px"><button class="main gold" id="u2SemGo" style="width:auto;padding:0 18px">開催を記録</button></div>
+  ${sems.length?`<details class="toc" style="margin-top:8px"><summary>開催の記録 ${sems.length}回</summary>${sems.map((x,i)=>`<div class="row"><span>${esc(x)}</span><button data-semdel="${sems.length-1-i}" class="small" style="min-height:36px;color:#a23b3b">取り消す</button></div>`).join('')}</details>`:''}</div>`;
+ if(!open)return `<div class="card" style="margin-top:12px"><h3>実践は 初級編の完コピのあとに ひらきます</h3><p class="small" style="margin-top:6px">完コピの認定を受けたら すぐに実践を始めます 学びの章と同時に進めていきます</p></div>`;
+ const pr=(()=>{_renderPract();const h=$('vPract').innerHTML;$('vPract').innerHTML='';const i=h.indexOf('<div class="sec" style="margin:26px 0 4px"><h2>16日の勉強会');return i>=0?h.slice(i):''})();
+ return `<p class="small" style="margin-top:12px">初級編の完コピのあとは 学びの章と同時に進めます まずはリアルセミナーの初回開催から 一歩ずつ</p>${semCard}${lane('セミナーの開催',['real_sem','sem3','sem10'])}${lane('ご契約',['first_c','solo_c','m3','m5','m10'],'<p class="small" style="margin-top:4px">はじめは上位代理店と一緒に 次は一人で最後まで 契約の件数は成績にも報告してください</p>')}${pr}`;
+}
+renderLearn=function(){
+ if(u2SemSync())save1();
+ const n=nextIdx(),cur=n<0?STAGES.length:PATH[n][0],tab=U2.rt;
+ const pOpen=isDone('beg_copy')||isOwner(),pn=u2PractNext().length;
+ const tabs=`<div class="seg" style="grid-template-columns:1fr 1fr;margin:12px 16px 0"><button data-u2rt="learn" aria-pressed="${tab==='learn'}">学びの章</button><button data-u2rt="pract" aria-pressed="${tab==='pract'}">実践${pOpen&&pn?` <span class="tag" style="padding:0 7px;font-size:11px">${pn}</span>`:''}</button></div>`;
+ let body;
+ if(tab==='learn'){
+  body=`<div class="u2road" style="margin-top:12px">`+STAGES.map((g,s)=>{
+   const its=stageItems(s),dn=its.filter(([id])=>isDone(id)).length,done=dn===its.length,on=s===cur,open=stageOpen(s),show=on||U2.open[s],cls=done?'d':on?'on':open?'':'l';
+   const bd=show?`<div class="u2card ${on?'':'d'}">${on?`<div style="font-size:12px;color:var(--gt);font-weight:700">${esc(g[0])}　いまここ</div><div style="font-size:19px;font-weight:900">${esc(g[1])}</div>`:''}<p class="small" style="font-size:12px;margin:2px 0 6px">${esc(g[2])}</p>
+    ${its.map(([id,i])=>{const d=isDone(id),nx=i===n,o=isOpen(i);return `<div style="display:flex;align-items:center;gap:6px">${isOwner()?`<button data-u2="tg" data-id="${id}" class="small" style="min-height:40px;padding:0 6px;font-weight:700;color:${d?'var(--green)':'var(--gt)'}">${d?'✓':'□'}</button>`:''}<button class="u2it ${d?'d':nx?'n':''}" data-open="${id}" ${o||d?'':'disabled'} style="${isOwner()?'margin:0;width:100%':''}">${isOwner()?'':`<span class="bx">${d?'✓':''}</span>`}<span class="t">${esc(itemTitle(id))}</span><span class="k">${nx?'つぎ':u2Kind(id)}</span></button></div>`}).join('')}</div>`:'';
+   return `<div class="u2st ${cls}"><div class="ln"><span class="u2dot">${done?'✓':''}</span><i></i></div><div>${on?'':`<button class="u2sh" data-u2ch="${s}" ${open?'':'disabled'}><span><b>${esc(g[0])}</b>　${esc(g[1])}</span><small>${done?'クリア':open?dn+'/'+its.length:its.length+'項目'}</small></button>`}${bd}</div></div>`}).join('')+`</div>${pOpen?`<button class="sub" data-u2rt="pract" style="margin:6px 16px 0;width:calc(100% - 32px)">実践も同時に進めましょう ›</button>`:''}`;
+ }else body=`<div class="pad" style="padding-top:0" id="u2Pract">${u2PractHtml()}</div>`;
+ $('vLearn').innerHTML=`<div class="pad" style="padding-bottom:0"><h1>道のり</h1><p class="small">学びの章を順に進めながら 初級編の完コピのあとは 実践も同時に進めます</p></div>${tabs}${body}<div style="height:20px"></div>`;
+ $('vLearn').querySelectorAll('[data-u2rt]').forEach(b=>b.onclick=e=>{e.stopPropagation();U2.rt=b.dataset.u2rt;renderLearn();$('vLearn').scrollTop=0});
+ if($('u2SemGo'))$('u2SemGo').onclick=()=>{const d=($('u2SemD').value||'').replace(/-/g,'/')||today();S.sems=(S.sems||[]).concat(d);const was=semN();u2SemSync();save();render();toast('リアルセミナー '+(S.sems.length)+'回目を記録しました');try{sync()}catch(e){}};
+ $('vLearn').querySelectorAll('[data-semdel]').forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='もう一度押すと取消';return}S.sems.splice(+b.dataset.semdel,1);save();render();toast('取り消しました')});
+};
+goView=(()=>{const g0=goView;return function(v){if(v==='vPract'){U2.rt='pract';g0('vLearn');renderLearn();return}g0(v)}})();
+/* ホーム：実践のつぎの一歩（学びと並行） */
+const _renderHome3=renderHome;renderHome=function(){_renderHome3();
+ if(!(isDone('beg_copy')||isOwner()))return;const nx=u2PractNext();const tiles=$('u2Tiles');if(!tiles)return;
+ const t=nx.length?TASKS[nx[0][0]].t:'実践の項目は すべてクリアしました';
+ tiles.insertAdjacentHTML('beforebegin',`<button data-go="vPract" id="u2PNext" style="display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:12px 16px 0;padding:12px 14px;border-radius:16px;background:#fff8e6;border:1px solid #e3cf8a;text-align:left"><span style="text-align:center;min-width:52px"><span class="small" style="display:block;font-size:11px">セミナー</span><b style="font-size:22px;color:var(--green)">${semN()}<small style="font-size:12px">回</small></b></span><span style="flex:1"><span class="tag" style="font-size:11px">実践のつぎの一歩</span><b style="display:block;font-size:15px;margin-top:4px">${esc(t)}</b></span><span class="small">›</span></button>`)};
+render();
 }
 </script>
 </body>
