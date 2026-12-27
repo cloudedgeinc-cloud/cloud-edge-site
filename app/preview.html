@@ -1687,7 +1687,7 @@ function u2Run(steps,key,force,view){
 /* 契約の報告フォームを初めて開いたとき 報告のしかたを吹き出しで */
 const _scForm=scForm;scForm=function(f){_scForm(f);if(!document.querySelector('.u2tour'))setTimeout(()=>u2Run(U2SC,'aqTourSc',!!(f&&f.__tour)),350)};
 function u2ScTour(force){goView('vScore');const go=()=>u2Run(U2SV,'aqTourSv',force);if(SC||isOwner())setTimeout(go,300);else scLoad(()=>{renderScore();setTimeout(go,300)})}
-const _render=render;render=function(){_render();if(S.name&&S.name.trim()&&S.done&&(S.done.reg||isOwner())&&!O().innerHTML)setTimeout(()=>{if(!O().innerHTML)u2Tour(false)},700)};
+const _render=render;render=function(){_render();if(S.name&&S.name.trim()&&!O().innerHTML)setTimeout(()=>{if(!O().innerHTML)u2Tour(false)},700)};
 render();
 /* 管理画面：やることを一番上に タブを大きく 講師を名前で探す アイデアへの入口 */
 const _adminView=adminView;adminView=function(k,d,tab){
