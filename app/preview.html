@@ -1553,8 +1553,8 @@ renderHome=function(){
   <h2>${esc(itemTitle(id))}</h2><p class="small" style="margin-top:4px">${ctw?'署名ずみ '+esc(S.sent.contract)+'  確定待ち（Adobeのメールの確認と 竹田の署名）':esc(itemSub(id))}</p>
   <div class="u2seg" aria-hidden="true">${its.map(([x,i])=>`<i class="${isDone(x)?'d':i===n?'n':''}"></i>`).join('')}</div>
   <button class="main" data-open="${id}" style="margin-top:16px">はじめる</button>`}
- const own=isOwner(),rk=SC&&SC.rank&&SC.rank.m,t1=own?'<b>全員</b>':SC?(rk&&rk.pos?`<b>${rk.pos}<small>位</small></b>`:'<b style="font-size:15px">まだ</b>'):'<b>…</b>';
- const t2=own?'<b>—</b>':SC?`<b>${(SC.now||{}).cnt||0}<small>件</small></b>`:'<b>…</b>';
+ const own=isOwner(),rk=SC&&SC.rank&&SC.rank.m,t1=own?'<b>全員</b>':(!GS()||!(S.prof||{}).mail||scErr)?'<b>—</b>':SC?(rk&&rk.pos?`<b>${rk.pos}<small>位</small></b>`:'<b style="font-size:15px">まだ</b>'):'<b>…</b>';
+ const t2=(own||!GS()||!(S.prof||{}).mail||scErr)?'<b>—</b>':SC?`<b>${(SC.now||{}).cnt||0}<small>件</small></b>`:'<b>…</b>';
  $('vHome').innerHTML=`<div class="u2band">${u2Ring(P.pct)}<div style="flex:1"><div class="nm">${esc(who())}さん</div><div class="st">いまは ${esc(stg[0])}</div><h1>${esc(stg[1])}</h1></div>${isAdm()?'<button class="tag" data-adm="1" style="border:0;align-self:flex-start">管理</button>':''}</div>
  <div class="u2next" id="u2Next">${q}</div>
  <div class="u2tiles" id="u2Tiles"><button data-u2="score"><span>チーム順位</span>${t1}</button><button data-u2="score"><span>今月の契約</span>${t2}</button><button data-u2="road"><span>クリア</span><b>${P.d}<small>/${P.t}</small></b></button></div>
@@ -1651,11 +1651,12 @@ const U2SC=[
  ['#scGo','報告する','最後にこれを押せば完了です 成績表と あなたのチームの実績に すぐ反映されます']
 ];
 const U2SV=[
- ['.u2rank','チームの順位','あなたのチーム（本人＋傘下の代理店）が全体で何位か 1つ上まであと何件かが出ます'],
+ ['.u2rank','チームの順位','あなたのチーム（本人＋傘下の代理店）が全体で何位か 1つ上まであと何件か 6か月の順位の推移が出ます'],
  [()=>{const x=document.querySelector('.view.on .u2rank');return x&&x.nextElementSibling},'今月の実績','チームの件数と金額 本人の目標まであと何件かです 契約の報告もここから'],
  [u2card('トップ5'),'トップ5','チーム単位の順位です 件数と金額 今月と年間を切り替えられます'],
  [u2card('この6か月の推移'),'6か月の推移','棒が月ごとの件数 金色の線が累計です 伸びが一目で分かります'],
- [u2card('Statesman の成績'),'Statesman の比較','Statesman だけが見られます 仲間の今月と年間の数字を並べて比べられます'],
+ ['#u2Board','仲間との比較','Statesman や Frontier の仲間の今月の件数と 6か月の折れ線が並びます 一つ上の人まで あと何件かも出ます'],
+ ['#u2Stairs','次の枠への階段','直近3か月の平均と 次の枠の目安です Frontier は月3件 Statesman は月5件が目安です'],
  [u2card('わたしの報告'),'わたしの報告','報告した契約の一覧です 間違えたときは取り消して 入れ直してください']
 ];
 function u2Run(steps,key,force,view){
@@ -1665,11 +1666,12 @@ function u2Run(steps,key,force,view){
  const w=document.createElement('div');w.className='u2tour';w.setAttribute('role','dialog');w.setAttribute('aria-label','使い方ガイド');
  w.innerHTML='<div class="u2hole"></div><div class="u2tip"><span class="ar"></span><div class="small" style="font-size:12px;font-weight:700;color:var(--gt)" id="u2tN"></div><h3 id="u2tH"></h3><p id="u2tP"></p><div style="display:flex;gap:10px;margin-top:14px;align-items:center"><button id="u2tS" class="small" style="min-height:44px;padding:0 6px">スキップ</button><button id="u2tB" class="sub" style="width:auto;min-height:44px;padding:0 16px;margin-left:auto">もどる</button><button id="u2tG" class="main" style="width:auto;min-height:44px;padding:0 22px">つぎへ</button></div></div>';
  app.appendChild(w);
- const end=()=>{w.remove();try{localStorage.setItem(key,'1')}catch(e){}};
+ const end=()=>{w.remove();mo&&mo.disconnect();try{localStorage.setItem(key,'1')}catch(e){}};
+ const mo=view?new MutationObserver(()=>{if(O().innerHTML){w.remove();mo.disconnect()}}):null;if(mo)mo.observe(O(),{childList:true});
  const find=sel=>typeof sel==='function'?sel():document.querySelector(sel);
- const show=(dir)=>{const [sel,h,p]=steps[i],el=find(sel);if(!el||!el.getBoundingClientRect().height){i+=dir||1;if(i>=0&&i<steps.length)show(dir);else end();return}
+ const show=(dir)=>{if(view&&O().innerHTML){w.remove();return}const [sel,h,p]=steps[i],el=find(sel);if(!el||!el.getBoundingClientRect().height){i+=dir||1;if(i>=0&&i<steps.length)show(dir);else end();return}
   el.scrollIntoView({block:'center'});
-  setTimeout(()=>{const A=app.getBoundingClientRect(),R=el.getBoundingClientRect(),pad=6;
+  setTimeout(()=>{if(!w.isConnected)return;const A=app.getBoundingClientRect(),R=el.getBoundingClientRect(),pad=6;
   const x=Math.max(4,R.left-A.left-pad),y=R.top-A.top-pad,wd=Math.min(R.width+pad*2,A.width-8),ht=R.height+pad*2,hole=w.querySelector('.u2hole'),tip=w.querySelector('.u2tip'),ar=tip.querySelector('.ar');
   Object.assign(hole.style,{left:x+'px',top:y+'px',width:wd+'px',height:ht+'px'});
   $('u2tN').textContent=(i+1)+' / '+steps.length;$('u2tH').textContent=h;$('u2tP').textContent=p;$('u2tB').style.visibility=i?'visible':'hidden';$('u2tG').textContent=i===steps.length-1?'わかった':'つぎへ';
@@ -1707,6 +1709,58 @@ const _adminView=adminView;adminView=function(k,d,tab){
   box.insertAdjacentHTML('afterbegin','<input type="search" id="u2q" placeholder="名前で探す" style="margin-top:12px">');
   $('u2q').oninput=()=>{const q=$('u2q').value.replace(/\s|　/g,'');box.querySelectorAll(':scope > .card').forEach(c=>{const h=c.querySelector('h3');c.style.display=!q||(h&&h.textContent.replace(/\s|　/g,'').includes(q))?'':'none'})};
  }
+};
+/* ===== 成績：順位の推移（株価のような折れ線） 仲間ボード 次の枠への階段 ===== */
+function u2Line(vals,opt){opt=opt||{};const W=opt.w||300,H=opt.h||90,pl=opt.pl||8,pr=opt.pr||8,pt=10,pb=opt.lab?18:6,inv=opt.inv;
+ const pts=vals.map((v,i)=>v?[i,v]:null).filter(Boolean);if(!pts.length)return '';
+ const mx=Math.max(...pts.map(p=>p[1]),inv?3:1),mn=inv?1:(opt.auto?Math.max(0,Math.min(...pts.map(p=>p[1]))-1):0),X=i=>pl+i*(W-pl-pr)/Math.max(1,vals.length-1),Y=v=>inv?pt+(v-1)/Math.max(1,mx-1)*(H-pt-pb):H-pb-(v-mn)/Math.max(1,mx-mn)*(H-pt-pb);
+ const up=pts.length>1?(inv?pts[pts.length-1][1]<=pts[pts.length-2][1]:pts[pts.length-1][1]>=pts[pts.length-2][1]):true,col=opt.col||(up?'#1d9a5b':'#c0453a');
+ const d=pts.map((p,k)=>(k?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join(' ');
+ const area=opt.area?`<path d="${d} L${X(pts[pts.length-1][0]).toFixed(1)} ${H-pb} L${X(pts[0][0]).toFixed(1)} ${H-pb}Z" fill="${col}" opacity=".12"/>`:'';
+ const last=pts[pts.length-1];
+ return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block" aria-hidden="true">${area}<path d="${d}" fill="none" stroke="${col}" stroke-width="${opt.sw||2.5}" stroke-linejoin="round" stroke-linecap="round"/>
+ ${opt.dots?pts.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.5" fill="#fff" stroke="${col}" stroke-width="2"/>${opt.val?`<text x="${X(p[0])}" y="${Y(p[1])-8}" text-anchor="middle" font-size="11" font-weight="700" fill="${opt.vc||'#fff'}">${opt.val(p[1])}</text>`:''}`).join(''):`<circle cx="${X(last[0])}" cy="${Y(last[1])}" r="3" fill="${col}"/>`}
+ ${opt.lab?opt.lab.map((l,i)=>`<text x="${X(i)}" y="${H-3}" text-anchor="middle" font-size="10" fill="${opt.lc||'#bfe3de'}">${l}</text>`).join(''):''}</svg>`}
+function u2Months(){const mo=SC&&SC.mo?SC.mo:'';const y=+mo.slice(0,4),m=+mo.slice(5);return [5,4,3,2,1,0].map(k=>{const d=new Date(y,m-1-k,1);return (d.getMonth()+1)+'月'})}
+function u2RankChart(){if(!SC||!SC.rk6)return '';const r=SC.rk6;if(!r.some(Boolean))return '';
+ return `<div style="margin-top:12px;border-top:1px solid rgba(255,255,255,.16);padding-top:10px"><div style="display:flex;justify-content:space-between;font-size:12px;color:#bfe3de"><span>順位の推移（上ほど上位）</span><span>${(SC.of6||[]).slice(-1)[0]||''}チーム中</span></div>${u2Line(r,{w:300,h:96,inv:1,dots:1,area:0,val:v=>v+'位',lab:u2Months(),col:'#f0d48a',pl:16,pr:16})}</div>`}
+function u2Board(){
+ if(!SC||!SC.board||!SC.board.length)return '';
+ const me=S.name.replace(/\s|　/g,''),B=SC.board.slice().sort((a,b)=>b.cnt-a.cnt||b.amt-a.amt),gp=SC.grp||'Statesman';
+ const mi=B.findIndex(r=>r.n.replace(/\s|　/g,'')===me),above=mi>0?B[mi-1]:null,gap=above?above.cnt-B[mi].cnt+1:0;
+ const lab=u2Months();
+ return `<div class="card" id="u2Board" style="border-color:#e3cf8a"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="tag" style="background:linear-gradient(150deg,#f3dc8a,#c9a23a);color:#3b2d06">${esc(gp)} だけが見られます</span><span class="small">${lab[5]} チーム実績</span></div>
+ <h3 style="margin-top:8px">${esc(gp)} の順位</h3>
+ ${mi>=0?`<div style="margin-top:8px;padding:10px 12px;border-radius:12px;background:#fff8e6;font-size:14px">${mi===0?`<b>${esc(gp)}の中で 1位です</b> このまま走り切りましょう`:`<b>${esc(gp)}の中で ${mi+1}位</b>　あと<b style="color:#a2701a;font-size:18px"> ${gap}件</b>で ${esc(above.n)}さんを抜けます`}</div>`:''}
+ ${B.map((r,i)=>{const mine=i===mi,m6=r.m6||[],pv=m6[4]||0,d=r.cnt-pv;return `<div style="display:grid;grid-template-columns:28px 1fr 74px 52px;gap:8px;align-items:center;padding:9px 6px;border-top:1px solid #eef2f1;${mine?'background:#e6f7f4;border-radius:10px':''}">
+  <b style="width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:${i<3?['linear-gradient(135deg,#f0d48a,#c9a24a)','#dfe5e8','#e8c9a6'][i]:'#eef2f4'};color:#3a2b08">${i+1}</b>
+  <span style="font-size:14px;${mine?'font-weight:800;color:#0b4f4c':''}">${esc(r.n)}${mine?'（あなた）':''}</span>
+  <span>${u2Line(m6,{w:74,h:28,pl:3,pr:4,sw:2,auto:1})}</span>
+  <span style="text-align:right;line-height:1.15"><b style="font-size:17px">${r.cnt}</b><small style="font-size:11px">件</small><br><small style="font-size:11px;color:${d>0?'#1d9a5b':d<0?'#c0453a':'#7b898b'}">${d>0?'▲'+d:d<0?'▼'+(-d):'→'}</small></span></div>`}).join('')}
+ <p class="small" style="margin-top:8px">小さな折れ線は ${lab[0]}〜${lab[5]}のチーム件数です 緑は上向き 赤は下向き ▲▼は先月との差です</p></div>`}
+function u2Stairs(){if(!SC)return '';const a=SC.avg3||0,sm=!!SC.sm,fr=!!SC.fr;
+ const [nx,tg,cond]=sm?['Statesman を維持',5,'本人 月5件のアベレージを保つ']:fr?['Statesman へ',5,'本人 月5件のアベレージ＋Statesman の面々の合意']:['Frontier へ',3,'本人 月3件のアベレージ＋直の上位代理店の推薦'];
+ const pc=Math.min(100,Math.round(a/tg*100));
+ return `<div class="card" id="u2Stairs"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3>${nx}の階段</h3><span class="small">直近3か月の平均</span></div>
+ <div style="display:flex;align-items:baseline;gap:6px;margin-top:6px"><b style="font-size:30px;color:var(--green)">${a}</b><span class="small">件 ／ 目安 ${tg}件</span></div>
+ <div style="height:12px;border-radius:6px;background:#e8efee;overflow:hidden;margin-top:6px"><i style="display:block;height:100%;width:${pc}%;background:linear-gradient(90deg,var(--gold),var(--gold2))"></i></div>
+ <p class="small" style="margin-top:6px">${cond}${a>=tg?'　目安に届いています':'　あと月平均 '+(Math.round((tg-a)*10)/10)+'件'}</p>
+ <div style="display:flex;gap:6px;margin-top:10px;font-size:12px;font-weight:700"><span style="flex:1;text-align:center;padding:6px;border-radius:8px;background:${!sm&&!fr?'#fff8e6':'#eef2f1'}">講師</span><span style="align-self:center;color:var(--mute)">›</span><span style="flex:1;text-align:center;padding:6px;border-radius:8px;background:${fr?'#fff8e6':'#eef2f1'}">Frontier<br><small style="font-weight:400">月3件</small></span><span style="align-self:center;color:var(--mute)">›</span><span style="flex:1;text-align:center;padding:6px;border-radius:8px;background:${sm?'#fff8e6':'#eef2f1'}">Statesman<br><small style="font-weight:400">月5件</small></span></div></div>`}
+const _renderScore2=renderScore;renderScore=function(){
+ _renderScore2();const el=$('vScore');if(!el||isOwner()||!SC)return;const pad=el.querySelector('.pad');if(!pad)return;
+ const rk=pad.querySelector('.u2rank');if(rk&&!rk.querySelector('svg'))rk.insertAdjacentHTML('afterend','');
+ if(rk&&SC.rk6&&SC.rk6.some(Boolean)){rk.style.flexWrap='wrap';rk.insertAdjacentHTML('beforeend',`<div style="flex-basis:100%">${u2RankChart()}</div>`)}
+ const old=[...pad.querySelectorAll('.card')].find(c=>c.querySelector('[data-sbm]'));if(old)old.remove();
+ const gc=pad.querySelector('.gcard');const at=gc||rk;if(at)at.insertAdjacentHTML('afterend',u2Board()+u2Stairs());
+ if(SC.grp&&!SC.sm&&!pad.querySelector('[data-u2="ideas"]')){const b=$('u2Board');if(b)b.insertAdjacentHTML('afterend',`<div class="card" style="border-color:#e3cf8a"><h3>アプリへのアイデア</h3><p class="small">Frontier と Statesman の意見交換の場です</p><button class="sub" data-u2="ideas" style="margin-top:10px">アイデアを見る・書く</button></div>`)}
+};
+/* 契約の報告：金額をワンタップで */
+const _scForm2=scForm;scForm=function(f){_scForm2(f);const per=$('scPer');if(!per)return;const row=per.parentElement;if(!row||row.nextElementSibling&&row.nextElementSibling.id==='u2q')return;
+ const cur=[...O().querySelectorAll('[data-f="cur"][aria-pressed="true"]')].map(b=>b.dataset.val)[0]||'円',lump=!O().querySelector('[data-f="pay"]');
+ const P=cur==='ドル'?(lump?[50000,100000,200000,300000]:[300,500,1000,2000]):(lump?[3000000,5000000,10000000,30000000]:[30000,50000,100000,200000]);
+ const lab=v=>cur==='ドル'?'$'+v.toLocaleString('en-US'):v>=10000?(v/10000)+'万':v+'円';
+ row.insertAdjacentHTML('afterend',`<div id="u2q" class="seg" style="grid-template-columns:repeat(4,1fr);margin-top:6px">${P.map(v=>`<button type="button" data-u2v="${v}" aria-pressed="${String(per.value)===String(v)}" style="font-size:13px">${lab(v)}</button>`).join('')}</div>`);
+ O().querySelectorAll('[data-u2v]').forEach(b=>b.onclick=()=>{per.value=b.dataset.u2v;per.dispatchEvent(new Event('input',{bubbles:true}));O().querySelectorAll('[data-u2v]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
 };
 }
 </script>
