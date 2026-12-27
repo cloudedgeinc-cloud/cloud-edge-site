@@ -1714,7 +1714,7 @@ const _adminView=adminView;adminView=function(k,d,tab){
  }
 };
 /* ===== 成績：順位の推移（株価のような折れ線） 仲間ボード 次の枠への階段 ===== */
-function u2Line(vals,opt){opt=opt||{};const W=opt.w||300,H=opt.h||90,pl=opt.pl||8,pr=opt.pr||8,pt=10,pb=opt.lab?18:6,inv=opt.inv;
+function u2Line(vals,opt){opt=opt||{};const W=opt.w||300,H=opt.h||90,pl=opt.pl||8,pr=opt.pr||8,pt=opt.val?20:10,pb=opt.lab?18:6,inv=opt.inv;
  const pts=vals.map((v,i)=>v?[i,v]:null).filter(Boolean);if(!pts.length)return '';
  const mx=Math.max(...pts.map(p=>p[1]),inv?3:1),mn=inv?1:(opt.auto?Math.max(0,Math.min(...pts.map(p=>p[1]))-1):0),X=i=>pl+i*(W-pl-pr)/Math.max(1,vals.length-1),Y=v=>inv?pt+(v-1)/Math.max(1,mx-1)*(H-pt-pb):H-pb-(v-mn)/Math.max(1,mx-mn)*(H-pt-pb);
  const up=pts.length>1?(inv?pts[pts.length-1][1]<=pts[pts.length-2][1]:pts[pts.length-1][1]>=pts[pts.length-2][1]):true,col=opt.col||(up?'#1d9a5b':'#c0453a');
@@ -1809,6 +1809,68 @@ const _renderHome3=renderHome;renderHome=function(){_renderHome3();
  if(!(isDone('beg_copy')||isOwner()))return;const nx=u2PractNext();const tiles=$('u2Tiles');if(!tiles)return;
  const t=nx.length?TASKS[nx[0][0]].t:'実践の項目は すべてクリアしました';
  tiles.insertAdjacentHTML('beforebegin',`<button data-go="vPract" id="u2PNext" style="display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:12px 16px 0;padding:12px 14px;border-radius:16px;background:#fff8e6;border:1px solid #e3cf8a;text-align:left"><span style="text-align:center;min-width:52px"><span class="small" style="display:block;font-size:11px">セミナー</span><b style="font-size:22px;color:var(--green)">${semN()}<small style="font-size:12px">回</small></b></span><span style="flex:1"><span class="tag" style="font-size:11px">実践のつぎの一歩</span><b style="display:block;font-size:15px;margin-top:4px">${esc(t)}</b></span><span class="small">›</span></button>`)};
+
+/* ===== 竹田さん用：成績分析（全員の今年の月別） ===== */
+var U2A=null,U2AF={f:'all',s:'m'};
+function u2AnOpen(){const k=u2Key();if(!k){adminOpen();return}
+ over('成績分析',`<p class="small" style="margin-top:20px;text-align:center">読み込んでいます…</p>`,'',null,true);
+ GS().withSuccessHandler(r=>{if(r&&r.ok){U2A=r;u2AnDraw()}else{toast('読み込めませんでした');closeO()}}).withFailureHandler(()=>{toast('読み込めませんでした 合言葉か通信を確かめてください');closeO()}).aqAdminAnalysis(k)}
+function u2AnStat(o,mi){const m=o.m,s=i=>m[i]?m[i][0]:0,c=i=>m[i]?m[i][1]:0;
+ const a3=Math.round((s(mi-1)+s(mi-2)+s(mi-3))/3*10)/10,yr=m.reduce((a,v)=>a+(v?v[0]:0),0),yt=m.reduce((a,v)=>a+(v?v[1]:0),0),ya=m.reduce((a,v)=>a+(v?v[2]:0),0);
+ const now=c(mi),prev=c(mi-1),d=now-prev;let st=[];
+ if(!s(mi)&&!s(mi-1)&&yr)st.push(['要フォロー','#f6d9d9','#8a2020']);
+ else if(d>0)st.push(['上向き','#dff3e7','#1d6b42']);else if(d<0)st.push(['下向き','#fde9e2','#a2412a']);
+ if(a3>=5)st.push(['月5件水準','#fff3d4','#7a5b16']);else if(a3>=3)st.push(['月3件水準','#eef6e4','#4b6a1f']);
+ return {a3,yr,yt,ya,now,prev,d,st,self:s(mi)}}
+function u2AnDraw(sel){
+ const d=U2A,mi=+d.mo.slice(5)-1,L=d.list.map(o=>Object.assign(o,{x:u2AnStat(o,mi)}));
+ if(sel){const o=L.find(z=>z.k===sel);if(o){u2AnPerson(o,mi);return}}
+ const F={all:'全員',lead:'直',sm:'Statesman',fr:'Frontier',fol:'フォロー'};
+ let R=L.filter(o=>U2AF.f==='all'||(U2AF.f==='lead'&&o.lead)||(U2AF.f==='sm'&&o.sm)||(U2AF.f==='fr'&&o.fr)||(U2AF.f==='fol'&&o.x.st.some(t=>t[0]==='要フォロー')));
+ const SO={m:['今月',o=>o.x.now],y:['年間',o=>o.x.yt],g:['伸び',o=>o.x.d],a:['3か月平均',o=>o.x.a3]};
+ R=R.slice().sort((a,b)=>SO[U2AF.s][1](b)-SO[U2AF.s][1](a)||b.x.yt-a.x.yt);
+ const leads=L.filter(o=>o.lead),tot=i=>leads.reduce((a,o)=>a+(o.m[i]?o.m[i][1]:0),0),tamt=i=>leads.reduce((a,o)=>a+(o.m[i]?o.m[i][2]:0),0);
+ const mon=[...Array(12)].map((_,i)=>i<=mi?tot(i):null),ytot=mon.reduce((a,v)=>a+(v||0),0),yamt=[...Array(mi+1)].reduce((a,_,i)=>a+tamt(i),0),mx=Math.max(1,...mon.map(v=>v||0));
+ const bars=`<div style="display:grid;grid-template-columns:repeat(12,1fr);gap:3px;align-items:end;height:90px;margin-top:8px">${mon.map((v,i)=>`<div style="display:flex;flex-direction:column;justify-content:flex-end;height:100%;align-items:center"><span style="font-size:10px;font-weight:700;color:var(--green)">${v==null?'':v}</span><i style="width:100%;height:${v==null?0:Math.max(3,v/mx*70)}px;border-radius:4px 4px 0 0;background:${i===mi?'linear-gradient(180deg,#f0d48a,#c9a24a)':'linear-gradient(180deg,#5fd0c8,#0b6b66)'}"></i></div>`).join('')}</div><div style="display:grid;grid-template-columns:repeat(12,1fr);gap:3px;font-size:9px;color:var(--mute);text-align:center">${[...Array(12)].map((_,i)=>`<span>${i+1}</span>`).join('')}</div>`;
+ const mxc=Math.max(1,...L.map(o=>Math.max(...o.m.map(v=>v?v[1]:0))));
+ const heat=o=>`<div style="display:grid;grid-template-columns:repeat(12,1fr);gap:2px;margin-top:6px">${o.m.map((v,i)=>{const c=v?v[1]:null,a=c==null?0:c/mxc;return `<span title="${i+1}月 本人${v?v[0]:0} チーム${c||0}" style="height:18px;border-radius:3px;font-size:9px;line-height:18px;text-align:center;color:${a>.5?'#fff':'#3f4e50'};background:${c==null?'#f4f6f6':c===0?'#eef2f1':`rgba(11,107,102,${.15+a*.85})`};${i===mi?'outline:2px solid #c9a24a':''}">${c==null?'':c}</span>`}).join('')}</div>`;
+ const tag=t=>`<span style="font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:${t[1]};color:${t[2]}">${t[0]}</span>`;
+ const rows=R.map(o=>`<button data-ank="${esc(o.k)}" style="display:block;width:100%;text-align:left;padding:12px 2px;border-top:1px solid var(--line)">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;gap:6px"><b style="font-size:15px">${esc(o.n)}</b><span style="font-size:12px;color:var(--mute);white-space:nowrap">年 ${o.x.yt}件 ${man(o.x.ya)}</span></div>
+  <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:3px;align-items:center">${o.sm?tag(['Statesman','#fff3d4','#7a5b16']):''}${o.fr?tag(['Frontier','#eef6e4','#4b6a1f']):''}${o.up?`<span class="small" style="font-size:11px">上位 ${esc(o.up)}</span>`:'<span class="small" style="font-size:11px">直</span>'}${o.kids?`<span class="small" style="font-size:11px">傘下${o.kids}人</span>`:''}${o.x.st.map(tag).join('')}</div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px;font-size:12px;text-align:center">${[['今月',o.x.now+'件'],['先月比',(o.x.d>0?'▲':o.x.d<0?'▼':'')+Math.abs(o.x.d)],['本人 今月',o.x.self+'件'],['3か月平均',o.x.a3]].map(([l,v])=>`<span style="background:#f6f8f8;border-radius:8px;padding:4px 2px"><span style="display:block;font-size:10px;color:var(--mute)">${l}</span><b style="color:${l==='先月比'?(o.x.d>0?'#1d9a5b':o.x.d<0?'#c0453a':'#3f4e50'):'var(--ink)'}">${v}</b></span>`).join('')}</div>
+  ${heat(o)}</button>`).join('')||'<p class="small" style="margin-top:12px">該当する人はいません</p>';
+ const fol=L.filter(o=>o.x.st.some(t=>t[0]==='要フォロー')).length,up=L.filter(o=>o.x.d>0).length;
+ over('成績分析',`<span class="tag" style="background:linear-gradient(150deg,#f3dc8a,#c9a23a);color:#3b2d06">竹田さんだけ</span><h2 style="margin-top:8px">成績分析 ${d.yr}年</h2><p class="small">チーム件数（本人＋傘下の代理店）を中心に 全員の今年の動きをまとめています</p>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px">${[[mon[mi]+'件',+d.mo.slice(5)+'月 全体'],[ytot+'件','年間 全体'],[man(yamt),'年間 金額']].map(([v,l])=>`<div style="border-radius:14px;padding:10px 6px;text-align:center;background:linear-gradient(150deg,#eef8f7,#d9efec)"><div style="font-size:19px;font-weight:900">${v}</div><div class="small" style="font-size:11px">${l}</div></div>`).join('')}</div>
+ <div class="card"><h3>月ごとの全体件数</h3><p class="small" style="font-size:12px">直の代理店のチームの合計 金色が今月</p>${bars}</div>
+ <div class="card" style="border-color:#e3cf8a"><h3>いまの状況</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><button data-anf="fol" class="sub" style="min-height:52px">要フォロー <b style="color:#a23b3b">${fol}人</b></button><button data-ans="g" class="sub" style="min-height:52px">先月より伸びた <b style="color:#1d9a5b">${up}人</b></button></div><p class="small" style="font-size:12px;margin-top:6px">要フォロー＝今年は実績があるのに 先月も今月も本人の契約が0件の人</p></div>
+ <div class="seg" style="grid-template-columns:repeat(5,1fr);margin-top:14px">${Object.entries(F).map(([k,l])=>`<button data-anf="${k}" aria-pressed="${U2AF.f===k}" style="font-size:12px;padding:0 2px">${l}</button>`).join('')}</div>
+ <div style="display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap"><span class="small">並び順</span>${Object.entries(SO).map(([k,[l]])=>`<button data-ans="${k}" class="tag ${U2AF.s===k?'':'s'}" style="border:0;min-height:32px">${l}</button>`).join('')}</div>
+ <p class="small" style="font-size:12px;margin-top:8px">${R.length}人 ／ 下のマス目は1〜12月のチーム件数 濃いほど多い 金の枠が今月 タップでくわしく</p>
+ <div>${rows}</div>`,`<button class="sub" id="oC">とじる</button>`,null,true);
+ $('oC').onclick=closeO;
+ O().querySelectorAll('[data-anf]').forEach(b=>b.onclick=()=>{U2AF.f=b.dataset.anf;u2AnDraw()});
+ O().querySelectorAll('[data-ans]').forEach(b=>b.onclick=()=>{U2AF.s=b.dataset.ans;u2AnDraw()});
+ O().querySelectorAll('[data-ank]').forEach(b=>b.onclick=()=>u2AnDraw(b.dataset.ank));
+}
+function u2AnPerson(o,mi){
+ const L=U2A.list,kids=L.filter(z=>z.up===o.n);
+ const rows=o.m.map((v,i)=>v?`<tr style="${i===mi?'background:#fff8e6':''}"><td>${i+1}月</td><td>${v[0]}</td><td>${v[1]-v[0]}</td><td><b>${v[1]}</b></td><td>${v[2]?man(v[2]):'—'}</td></tr>`:'').join('');
+ over(o.n,`<span class="small">${o.up?'上位 '+esc(o.up):'直の代理店'}${o.sm?' ／ Statesman':o.fr?' ／ Frontier':''}</span><h2 style="margin-top:4px">${esc(o.n)}</h2>
+ <div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:6px">${o.x.st.map(t=>`<span style="font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:${t[1]};color:${t[2]}">${t[0]}</span>`).join('')}</div>
+ <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px">${[[o.x.now+'件','今月 チーム'],[o.x.yt+'件','年間 チーム'],[o.x.a3+'件','本人 3か月平均']].map(([v,l])=>`<div style="border-radius:14px;padding:10px 6px;text-align:center;background:#f4faf9"><div style="font-size:20px;font-weight:900">${v}</div><div class="small" style="font-size:11px">${l}</div></div>`).join('')}</div>
+ <div class="card"><h3>チーム件数の推移</h3>${u2Line(o.m.map(v=>v?v[1]:0).slice(0,mi+1),{w:320,h:110,dots:1,val:v=>v,vc:'#0b4f4c',lab:[...Array(mi+1)].map((_,i)=>(i+1)+''),lc:'#7a8a88',col:'#0b6b66',pl:12,pr:12,area:1})}</div>
+ <div class="card"><h3>月別</h3><table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:6px;text-align:right"><thead><tr style="color:var(--mute);font-size:11px"><th style="text-align:left">月</th><th>本人</th><th>傘下</th><th>チーム</th><th>金額</th></tr></thead><tbody>${rows}</tbody></table><p class="small" style="font-size:11px;margin-top:6px">金額は 9月以降の分が入っています</p></div>
+ ${kids.length?`<div class="card"><h3>傘下の代理店</h3>${kids.map(z=>`<button data-ank="${esc(z.k)}" class="row" style="width:100%"><span>${esc(z.n)}</span><b>今月 ${z.x?z.x.now:0}件 ／ 年 ${z.x?z.x.yt:0}件</b></button>`).join('')}</div>`:''}`,
+ `<button class="sub" id="anBack">一覧にもどる</button>`,null,true);
+ $('anBack').onclick=()=>u2AnDraw();
+ O().querySelectorAll('[data-ank]').forEach(b=>b.onclick=()=>u2AnDraw(b.dataset.ank));
+}
+/* 入口：竹田さんの成績タブ と 管理画面の成績 */
+const _renderScore3=renderScore;renderScore=function(){_renderScore3();const el=$('vScore');if(!el||!isOwner())return;const pad=el.querySelector('.pad');if(!pad||pad.querySelector('#u2AnBtn'))return;
+ const h=pad.querySelector('h1');(h||pad.firstElementChild).insertAdjacentHTML('afterend','<button class="main gold" id="u2AnBtn" style="margin-top:12px">成績分析（全員の月別）をひらく</button>');$('u2AnBtn').onclick=u2AnOpen};
+const _adminView2=adminView;adminView=function(k,d,tab){_adminView2(k,d,tab);if((tab||'sum')==='sc'||(tab||'sum')==='sum'){const box=O().querySelector('.seg')&&O().querySelector('.seg').nextElementSibling;if(box&&!box.querySelector('#u2AnBtn2')){box.insertAdjacentHTML('afterbegin','<button class="main gold" id="u2AnBtn2" style="margin-top:12px">成績分析（全員の月別）をひらく</button>');$('u2AnBtn2').onclick=u2AnOpen}}};
 render();
 }
 </script>
