@@ -1871,6 +1871,102 @@ function u2AnPerson(o,mi){
 const _renderScore3=renderScore;renderScore=function(){_renderScore3();const el=$('vScore');if(!el||!isOwner())return;const pad=el.querySelector('.pad');if(!pad||pad.querySelector('#u2AnBtn'))return;
  const h=pad.querySelector('h1');(h||pad.firstElementChild).insertAdjacentHTML('afterend','<button class="main gold" id="u2AnBtn" style="margin-top:12px">成績分析（全員の月別）をひらく</button>');$('u2AnBtn').onclick=u2AnOpen};
 const _adminView2=adminView;adminView=function(k,d,tab){_adminView2(k,d,tab);if((tab||'sum')==='sc'||(tab||'sum')==='sum'){const box=O().querySelector('.seg')&&O().querySelector('.seg').nextElementSibling;if(box&&!box.querySelector('#u2AnBtn2')){box.insertAdjacentHTML('afterbegin','<button class="main gold" id="u2AnBtn2" style="margin-top:12px">成績分析（全員の月別）をひらく</button>');$('u2AnBtn2').onclick=u2AnOpen}}};
+
+/* ===== 竹田からの連絡（告知） ===== */
+var U2N=null;
+function u2NtSeen(){try{return JSON.parse(localStorage.getItem('aqNtSeen')||'[]')}catch(e){return []}}
+function u2NtLoad(cb){const g=GS();if(!g)return;const own=isOwner();if(!own&&(!(S.prof||{}).mail||!S.name.trim()))return;
+ const done=r=>{if(r&&r.ok){U2N=r.list||[];try{navigator.setAppBadge&&navigator.setAppBadge(U2N.filter(n=>!u2NtSeen().includes(n.id)).length)}catch(e){}cb&&cb()}};
+ if(own){const k=u2Key();if(!k)return;g.withSuccessHandler(done).withFailureHandler(()=>{}).aqAdminNotice(k,{list:1})}else g.withSuccessHandler(done).withFailureHandler(()=>{}).aqNotices(S.name,(S.prof||{}).mail)}
+function u2NtOpen(){const L=U2N||[];try{localStorage.setItem('aqNtSeen',JSON.stringify(L.map(n=>n.id)));navigator.clearAppBadge&&navigator.clearAppBadge()}catch(e){}
+ over('竹田からの連絡',`<h2>竹田からの連絡</h2>${L.length?L.map(n=>`<div class="card"><div class="small" style="font-size:12px">${esc(n.at)}${n.to!=='全員'?' ／ '+esc(n.to)+'向け':''}</div><h3 style="margin-top:2px">${esc(n.ti)}</h3>${n.t?`<p style="margin-top:6px;font-size:14px;white-space:pre-wrap">${esc(n.t)}</p>`:''}${n.u?`<a class="main" href="${esc(n.u)}" target="_blank" rel="noopener" style="margin-top:10px">ひらく</a>`:''}</div>`).join(''):'<p class="small" style="margin-top:12px">いまはお知らせはありません</p>'}`,`<button class="sub" id="oC">とじる</button>`,null,true);$('oC').onclick=closeO;renderHome()}
+const _renderHome4=renderHome;renderHome=function(){_renderHome4();if(U2N===null){U2N=[];u2NtLoad(()=>{if($('vHome').classList.contains('on'))renderHome()});return}
+ const seen=u2NtSeen(),nw=U2N.filter(n=>!seen.includes(n.id));if(!U2N.length)return;const n0=nw[0]||U2N[0];
+ const nx=$('u2Next');if(!nx)return;nx.insertAdjacentHTML('beforebegin',`<button data-u2="nt" style="display:flex;align-items:center;gap:10px;width:calc(100% - 32px);margin:-50px 16px 58px;position:relative;z-index:2;padding:10px 14px;border-radius:14px;background:${nw.length?'linear-gradient(90deg,#fff3d4,#fff)':'#fff'};border:1px solid #e3cf8a;text-align:left;box-shadow:0 6px 16px rgba(14,63,60,.12)"><span style="position:relative;width:34px;height:34px;border-radius:50%;background:var(--deep);color:var(--gold2);display:grid;place-items:center;flex:none;font-weight:900">竹${nw.length?`<b style="position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:#d2413a;color:#fff;font-size:11px;display:grid;place-items:center;padding:0 4px">${nw.length}</b>`:''}</span><span style="flex:1;min-width:0"><span class="small" style="font-size:11px">竹田からの連絡${nw.length?' 新着':''}</span><b style="display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(n0.ti)}</b></span><span class="small">›</span></button>`)};
+/* 管理：告知を出す */
+function u2NtAdmin(list){const k=u2Key();const L=list||U2N||[];
+ over('連絡を出す',`<h2>講師への連絡を出す</h2><p class="small">アプリのホームの一番上に「竹田からの連絡」として出ます 新しい連絡には赤い数字が付きます</p>
+ <h3 style="margin-top:14px">タイトル</h3><input type="text" id="ntT" maxlength="60" placeholder="例 1月の勉強会の日程が決まりました">
+ <h3 style="margin-top:12px">本文</h3><textarea id="ntB" rows="5" style="width:100%;padding:10px 14px;border:2px solid var(--line);border-radius:12px;font-size:16px" placeholder="伝えたいこと"></textarea>
+ <h3 style="margin-top:12px">リンク（なくても可）</h3><input type="text" id="ntU" inputmode="url" placeholder="https://">
+ <h3 style="margin-top:12px">だれに</h3><div class="seg" style="grid-template-columns:repeat(3,1fr)">${['全員','Statesman','Frontier'].map((v,i)=>`<button type="button" data-ntto="${v}" aria-pressed="${i===0}">${v}</button>`).join('')}</div><p class="small" style="font-size:12px;margin-top:4px">Frontier を選ぶと Statesman にも出ます</p><p class="er" id="ntE"></p>
+ <h3 style="margin-top:18px">出している連絡</h3>${L.map(n=>`<div class="row"><span style="font-size:14px">${esc(n.ti)}<div class="small" style="font-size:11px">${esc(n.at)} ／ ${esc(n.to)}</div></span><button data-ntdel="${esc(n.id)}" class="small" style="min-height:40px;color:#a23b3b">取り下げ</button></div>`).join('')||'<p class="small">まだありません</p>'}`,
+ `<button class="main gold" id="ntGo">この内容で出す</button><button class="sub" id="oC">とじる</button>`,null,true);
+ let to='全員';O().querySelectorAll('[data-ntto]').forEach(b=>b.onclick=()=>{to=b.dataset.ntto;O().querySelectorAll('[data-ntto]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('oC').onclick=closeO;
+ const after=r=>{if(r&&r.ok){U2N=r.list;u2NtAdmin(r.list);toast('出しました')}else $('ntE').textContent=(r&&r.msg)||'出せませんでした'};
+ $('ntGo').onclick=()=>{const ti=$('ntT').value.trim();if(!ti){$('ntE').textContent='タイトルを入れてください';return}$('ntGo').disabled=true;GS().withSuccessHandler(after).withFailureHandler(()=>{$('ntE').textContent='通信がうまくいきませんでした';$('ntGo').disabled=false}).aqAdminNotice(k,{ti,t:$('ntB').value.trim(),u:$('ntU').value.trim(),to})};
+ O().querySelectorAll('[data-ntdel]').forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='もう一度押すと取り下げ';return}GS().withSuccessHandler(r=>{if(r&&r.ok){U2N=r.list;u2NtAdmin(r.list);toast('取り下げました')}}).aqAdminNotice(k,{del:b.dataset.ntdel})})}
+const _adminView3=adminView;adminView=function(k,d,tab){_adminView3(k,d,tab);if((tab||'sum')==='sum'){const box=O().querySelector('.seg')&&O().querySelector('.seg').nextElementSibling;if(box&&!box.querySelector('#u2NtBtn')){box.insertAdjacentHTML('afterbegin','<button class="main" id="u2NtBtn" style="margin-top:12px">講師への連絡を出す</button>');$('u2NtBtn').onclick=()=>{GS().withSuccessHandler(r=>u2NtAdmin(r&&r.list)).withFailureHandler(()=>u2NtAdmin([])).aqAdminNotice(k,{list:1})}}}};
+/* ===== 日報（目標と気付き）と 目標の見える化 ===== */
+var U2D=null,u2DBusy=false;
+function u2DLoad(cb){const g=GS(),P=S.prof||{};if(!g||!P.mail||!S.name.trim()||isOwner()||u2DBusy)return;u2DBusy=true;
+ g.withSuccessHandler(r=>{u2DBusy=false;if(r&&r.ok){U2D=r;cb&&cb()}}).withFailureHandler(()=>{u2DBusy=false}).aqDaily(S.name,P.mail)}
+const u2Today=()=>{const d=new Date();return `${d.getMonth()+1}月${d.getDate()}日`};
+function u2DForm(){
+ const D=U2D;if(!D){toast('読み込んでいます');u2DLoad(u2DForm);return}
+ const me=D.me,l=me.last||{},gl=me.gl||{s:0,a:0},sc=SC&&SC.now?SC.now:{self:me.self,team:me.cnt-me.self};
+ const f={s:gl.s,a:gl.a,ag:l.ag||0,ac:(me.today?l.ac:l.ac)||0,cg:l.cg||0,cc:l.cc||0,t:me.today?l.t:''};
+ const stp=(k,lab)=>`<div style="display:grid;grid-template-columns:1fr auto auto auto;gap:6px;align-items:center;margin-top:6px"><span class="small">${lab}</span><button class="sub" data-st2="${k}" data-d="-1" style="width:40px;min-height:40px;padding:0;font-size:20px">−</button><input type="number" inputmode="numeric" id="dr_${k}" value="${f[k]}" style="width:64px;text-align:center;min-height:40px;padding:0 4px"><button class="sub" data-st2="${k}" data-d="1" style="width:40px;min-height:40px;padding:0;font-size:20px">＋</button></div>`;
+ over('今日の日報',`<span class="tag">${esc(D.grp||'講師')}</span><h2 style="margin-top:6px">【PA${me.pa}】${esc(S.name)}（${u2Today()}）</h2><p class="small">毎日 23時30分までに 書いてください 同じ日は何度でも書き直せます</p>
+ <div class="card"><h3>今月の契約の目標</h3><p class="small" style="font-size:12px">月の途中でも変えられます 変えると 上げ下げが仲間にも見えます</p>${stp('s','本人')}${stp('a','代理店')}
+  <div class="row" style="margin-top:8px"><span class="small">いまの結果（成績から自動）</span><b>${sc.self}(${(sc.team!=null?sc.team:0)})件</b></div></div>
+ <div class="card"><h3>アポ件数</h3>${stp('ag','月間目標')}${stp('ac','累積結果')}</div>
+ <div class="card"><h3>カウンセリング実施数</h3>${stp('cg','月間目標')}${stp('cc','累積結果')}</div>
+ <div class="card"><h3>今日の気付き・課題</h3><textarea id="dr_t" rows="5" maxlength="1500" style="width:100%;margin-top:6px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;font-size:16px" placeholder="今日の動き 気付いたこと 明日やること">${esc(f.t||'')}</textarea></div><p class="er" id="drE"></p>`,
+ `<button class="main gold" id="drGo">日報を送る</button><button class="sub" id="oC">とじる</button>`,null,true);
+ $('oC').onclick=closeO;
+ O().querySelectorAll('[data-st2]').forEach(b=>b.onclick=()=>{const i=$('dr_'+b.dataset.st2);i.value=Math.max(0,(+i.value||0)+(+b.dataset.d))});
+ $('drGo').onclick=()=>{const v=k=>Math.max(0,+$('dr_'+k).value||0),g=GS(),P=S.prof||{};$('drGo').disabled=true;$('drGo').textContent='送っています…';
+  const post=()=>g.withSuccessHandler(r=>{if(r&&r.ok){U2D=r;closeO();toast('日報を送りました');renderScore()}else{$('drE').textContent=(r&&r.msg)||'送れませんでした';$('drGo').disabled=false;$('drGo').textContent='日報を送る'}}).withFailureHandler(()=>{$('drE').textContent='通信がうまくいきませんでした';$('drGo').disabled=false;$('drGo').textContent='日報を送る'}).aqDailyPost(S.name,P.mail,{ag:v('ag'),ac:v('ac'),cg:v('cg'),cc:v('cc'),t:$('dr_t').value});
+  if(v('s')!==gl.s||v('a')!==gl.a)g.withSuccessHandler(()=>post()).withFailureHandler(()=>post()).aqGoalSet(S.name,P.mail,v('s'),v('a'));else post()};
+}
+function u2DPerson(n){const g=GS(),P=S.prof||{};over(n,`<p class="small" style="margin-top:20px;text-align:center">読み込んでいます…</p>`,'',null,true);
+ g.withSuccessHandler(r=>{if(!r||!r.ok){toast((r&&r.msg)||'見られません');closeO();return}u2DPersonDraw(r)}).withFailureHandler(()=>{toast('読み込めませんでした');closeO()}).aqDailyOf(S.name,P.mail,n)}
+function u2DPersonDraw(r){const b=(U2D&&U2D.board||[]).find(x=>x.n===r.n)||{};
+ over(r.n,`<span class="tag">PA${b.pa||0}</span><h2 style="margin-top:6px">${esc(r.n)}の日報</h2>${b.gl?`<p class="small">今月の目標 ${b.gl.s}(${b.gl.a})件 ／ いま ${b.cnt}件${b.rate!=null?' 達成率 '+b.rate+'%':''}</p>`:''}
+ ${r.list.length?r.list.map(x=>`<div class="card"><div style="display:flex;justify-content:space-between"><b>${esc(x.d)}</b><span class="small" style="font-size:12px">${esc(x.at)}</span></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;font-size:13px"><span style="background:#f6f8f8;border-radius:8px;padding:6px 8px">アポ ${x.ac}／${x.ag}件</span><span style="background:#f6f8f8;border-radius:8px;padding:6px 8px">カウンセリング ${x.cc}／${x.cg}件</span></div>
+  ${x.t?`<p style="margin-top:8px;font-size:14px;white-space:pre-wrap">${esc(x.t)}</p>`:''}
+  ${x.cm.map(c=>`<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:${c.n==='竹田陽一'?'#eef7f5':'#fff8e6'};font-size:13px"><b>${esc(c.n)}</b> <span class="small" style="font-size:11px">${esc(c.at)}</span><div style="white-space:pre-wrap">${esc(c.t)}</div></div>`).join('')}
+  <div style="display:grid;grid-template-columns:1fr auto;gap:6px;margin-top:8px"><input type="text" data-cmi="${esc(x.id)}" placeholder="コメントを書く" style="min-height:42px"><button class="sub" data-cmgo="${esc(x.id)}" style="width:auto;min-height:42px;padding:0 14px">送る</button></div></div>`).join(''):'<p class="small" style="margin-top:12px">まだ日報はありません</p>'}`,`<button class="sub" id="oC">とじる</button>`,null,true);
+ $('oC').onclick=closeO;
+ O().querySelectorAll('[data-cmgo]').forEach(b=>b.onclick=()=>{const id=b.dataset.cmgo,i=O().querySelector(`[data-cmi="${id}"]`),t=i.value.trim();if(!t)return;b.disabled=true;
+  const g=GS();if(isOwner())g.withSuccessHandler(x=>{if(x&&x.ok)u2DPersonDraw(x)}).aqAdminDailyComment(u2Key(),id,t);else g.withSuccessHandler(x=>{if(x&&x.ok)u2DPersonDraw(x)}).aqDailyComment(S.name,(S.prof||{}).mail,id,t)});
+}
+/* ＋に「今日の日報」 */
+const _u2Sheet=u2Sheet;u2Sheet=function(){_u2Sheet();const sh=O().querySelector('.u2sheet');if(sh&&!isOwner())sh.insertAdjacentHTML('afterbegin',`<button data-u2="daily"><span class="ic" style="background:#fff3d4;color:#7a5b16">${u2svg('line')}</span><span style="flex:1"><b>今日の日報を書く</b><small>目標 アポ カウンセリング 気付き</small></span></button>`)};
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-u2="daily"],[data-u2="nt"],[data-u2dp]');if(!t)return;e.stopPropagation();e.preventDefault();
+ if(t.dataset.u2==='daily'){closeO();u2DForm()}else if(t.dataset.u2==='nt')u2NtOpen();else if(isOwner())u2ADPerson(t.dataset.u2dp);else u2DPerson(t.dataset.u2dp)},true);
+/* 成績：達成率 PA 日報 と 仲間の今日 */
+function u2Goal(){if(!U2D)return '';const m=U2D.me,gl=m.gl,tg=gl?gl.s+gl.a:0,pc=tg?Math.min(100,Math.round(m.cnt/tg*100)):0,nx=m.pa+5;
+ return `<div class="card" id="u2Goal" style="border-color:#e3cf8a"><div style="display:flex;justify-content:space-between;align-items:center"><div style="display:flex;gap:8px;align-items:center"><span style="background:var(--deep);color:var(--gold2);font-weight:900;padding:4px 10px;border-radius:8px">PA${m.pa}</span><span class="small">過去最高 月${m.best}件 ／ 次は PA${nx}</span></div></div>
+ <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:10px"><h3>今月の達成率</h3><b style="font-size:28px;color:var(--green)">${tg?pc+'%':'—'}</b></div>
+ <div style="height:12px;border-radius:6px;background:#e8efee;overflow:hidden;margin-top:6px"><i style="display:block;height:100%;width:${pc}%;background:linear-gradient(90deg,var(--gold),var(--gold2))"></i></div>
+ <p class="small" style="margin-top:6px">${tg?`目標 ${gl.s}(${gl.a})件 ／ いま ${m.cnt}件${gl.d?` <b style="color:${gl.d>0?'#1d9a5b':'#c0453a'}">目標を${gl.d>0?'+'+gl.d:gl.d}件 変えました</b>`:''}`:'今月の目標がまだです 日報から入れてください'}</p>
+ <button class="main ${m.today?'':'gold'}" data-u2="daily" style="margin-top:10px">${m.today?'今日の日報を書き直す':'今日の日報を書く（23時30分まで）'}</button></div>`}
+const _renderScore4=renderScore;renderScore=function(){_renderScore4();const el=$('vScore');if(!el||isOwner()||!SC)return;const pad=el.querySelector('.pad');if(!pad)return;
+ if(!U2D){u2DLoad(()=>{if(el.classList.contains('on'))renderScore()});return}
+ const rk=pad.querySelector('.u2rank');if(rk&&!pad.querySelector('#u2Goal'))rk.insertAdjacentHTML('afterend',u2Goal());
+ const B=$('u2Board');if(B&&U2D.board.length){B.querySelectorAll('div[style*="grid-template-columns:28px"]').forEach(row=>{const nm=row.children[1].textContent.replace('（あなた）','').trim(),x=U2D.board.find(z=>z.n.replace(/\s|　/g,'')===nm.replace(/\s|　/g,''));if(!x)return;
+  row.style.cursor='pointer';row.setAttribute('data-u2dp',x.n);
+  row.children[1].insertAdjacentHTML('beforeend',`<div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:3px;font-weight:400"><span style="font-size:10px;font-weight:700;padding:0 6px;border-radius:6px;background:#0e3f3c;color:#f0d48a">PA${x.pa}</span>${x.add?`<span style="font-size:10px;font-weight:800;padding:0 6px;border-radius:6px;background:linear-gradient(90deg,#f0d48a,#c9a24a);color:#3a2b08">+${x.add} 昨日から</span>`:''}${x.rate!=null?`<span style="font-size:10px;padding:0 6px;border-radius:6px;background:#eef6f4;color:#0b4f4c">達成 ${x.rate}%</span>`:''}${x.gl&&x.gl.d?`<span style="font-size:10px;padding:0 6px;border-radius:6px;background:${x.gl.d>0?'#dff3e7':'#fde9e2'};color:${x.gl.d>0?'#1d6b42':'#a2412a'}">目標${x.gl.d>0?'+':''}${x.gl.d}</span>`:''}<span style="font-size:10px;padding:0 6px;border-radius:6px;background:${x.today?'#e6f7f4':'#f4f6f6'};color:${x.today?'#0b6b66':'#8a9799'}">${x.today?'✓ 今日の日報':'日報まだ'}</span></div>`);
+  if(x.add)row.querySelector('b[style*="font-size:17px"]')&&(row.querySelector('b[style*="font-size:17px"]').style.color='#b8860b')});
+  B.insertAdjacentHTML('beforeend','<p class="small" style="margin-top:4px">名前をタップすると その人の日報とコメントが見られます</p>')}
+};
+
+/* 管理：今日の日報の一覧 と 個人の日報 */
+function u2ADPerson(n){const k=u2Key();if(!k){toast('管理の合言葉を入れてください');return}over(n,`<p class="small" style="margin-top:20px;text-align:center">読み込んでいます…</p>`,'',null,true);
+ GS().withSuccessHandler(r=>{if(r&&r.ok)u2DPersonDraw(r);else{toast('見られません');closeO()}}).withFailureHandler(()=>{toast('読み込めませんでした');closeO()}).aqAdminDailyOf(k,n)}
+function u2ADList(){const k=u2Key();over('今日の日報',`<p class="small" style="margin-top:20px;text-align:center">読み込んでいます…</p>`,'',null,true);
+ GS().withSuccessHandler(r=>{if(!r||!r.ok){toast('読み込めませんでした');closeO();return}U2D={board:r.list};const L=r.list,dn=L.filter(x=>x.today).length;
+  const row=x=>`<button data-u2dp="${esc(x.n)}" style="display:grid;grid-template-columns:1fr auto;gap:8px;width:100%;text-align:left;padding:10px 6px;border-top:1px solid #eef2f1;align-items:center"><span><b style="font-size:15px">${esc(x.n)}</b> <span style="font-size:10px;font-weight:700;padding:0 6px;border-radius:6px;background:#0e3f3c;color:#f0d48a">PA${x.pa}</span>${x.add?` <span style="font-size:10px;font-weight:800;padding:0 6px;border-radius:6px;background:linear-gradient(90deg,#f0d48a,#c9a24a);color:#3a2b08">+${x.add}</span>`:''}
+   <div class="small" style="font-size:12px;margin-top:2px">今月 ${x.cnt}件${x.gl?` ／ 目標 ${x.gl.s}(${x.gl.a})${x.gl.d?` <b style="color:${x.gl.d>0?'#1d9a5b':'#c0453a'}">${x.gl.d>0?'+':''}${x.gl.d}</b>`:''} ／ 達成 ${x.rate}%`:' ／ 目標まだ'} ／ 過去最高 ${x.best}件</div>${x.today&&x.last&&x.last.t?`<div style="font-size:13px;margin-top:4px;color:#3f4e50;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">${esc(x.last.t)}</div>`:''}</span>
+   <span style="font-size:12px;font-weight:700;padding:4px 8px;border-radius:8px;background:${x.today?'#e6f7f4':'#fdecea'};color:${x.today?'#0b6b66':'#b0413a'}">${x.today?'✓ 提出':'まだ'}</span></button>`;
+  const sec=(t,a)=>a.length?`<h3 style="margin-top:16px">${t}</h3>${a.map(row).join('')}`:'';
+  over('今日の日報',`<h2>今日の日報 ${dn}／${L.length}人</h2><p class="small">締め切りは毎日23時30分 名前を押すと日報を読んでコメントできます</p>${sec('Statesman',L.filter(x=>x.sm))}${sec('Frontier',L.filter(x=>x.fr&&!x.sm))}`,`<button class="sub" id="oC">とじる</button>`,null,true);$('oC').onclick=closeO})
+ .withFailureHandler(()=>{toast('読み込めませんでした');closeO()}).aqAdminDaily(k)}
+const _adminView4=adminView;adminView=function(k,d,tab){_adminView4(k,d,tab);const b=$('u2NtBtn');if(b&&!$('u2DrBtn')){b.insertAdjacentHTML('afterend','<button class="main" id="u2DrBtn" style="margin-top:8px">今日の日報を見る</button>');$('u2DrBtn').onclick=u2ADList}};
 render();
 }
 </script>
