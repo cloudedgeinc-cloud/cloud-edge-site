@@ -1550,8 +1550,8 @@ renderHome=function(){
   <h2>${esc(itemTitle(id))}</h2><p class="small" style="margin-top:4px">${ctw?'署名ずみ '+esc(S.sent.contract)+'  確定待ち（Adobeのメールの確認と 竹田の署名）':esc(itemSub(id))}</p>
   <div class="u2seg" aria-hidden="true">${its.map(([x,i])=>`<i class="${isDone(x)?'d':i===n?'n':''}"></i>`).join('')}</div>
   <button class="main" data-open="${id}" style="margin-top:16px">はじめる</button>`}
- const rk=SC&&SC.rank&&SC.rank.m,t1=SC?(rk&&rk.pos?`<b>${rk.pos}<small>位</small></b>`:'<b style="font-size:15px">まだ</b>'):'<b>…</b>';
- const t2=SC?`<b>${(SC.now||{}).cnt||0}<small>件</small></b>`:'<b>…</b>';
+ const own=isOwner(),rk=SC&&SC.rank&&SC.rank.m,t1=own?'<b>全員</b>':SC?(rk&&rk.pos?`<b>${rk.pos}<small>位</small></b>`:'<b style="font-size:15px">まだ</b>'):'<b>…</b>';
+ const t2=own?'<b>—</b>':SC?`<b>${(SC.now||{}).cnt||0}<small>件</small></b>`:'<b>…</b>';
  $('vHome').innerHTML=`<div class="u2band">${u2Ring(P.pct)}<div style="flex:1"><div class="nm">${esc(who())}さん</div><div class="st">いまは ${esc(stg[0])}</div><h1>${esc(stg[1])}</h1></div>${isAdm()?'<button class="tag" data-adm="1" style="border:0;align-self:flex-start">管理</button>':''}</div>
  <div class="u2next" id="u2Next">${q}</div>
  <div class="u2tiles" id="u2Tiles"><button data-u2="score"><span>チーム順位</span>${t1}</button><button data-u2="score"><span>今月の契約</span>${t2}</button><button data-u2="road"><span>クリア</span><b>${P.d}<small>/${P.t}</small></b></button></div>
