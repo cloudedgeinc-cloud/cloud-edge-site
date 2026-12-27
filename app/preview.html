@@ -1495,7 +1495,7 @@ nav#nav .u2plus{color:#3a2b08;font-weight:700}
 .u2rank{background:linear-gradient(160deg,var(--deep),#0b5753);color:#fff;border-radius:20px;padding:18px;margin-top:14px;display:flex;gap:16px;align-items:center}
 .u2rank .big{font-size:46px;font-weight:900;line-height:1;color:var(--gold2)}
 .u2idea{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
-.u2tour{position:absolute;inset:0;z-index:80}
+.u2tour{position:absolute;inset:0;z-index:300}
 .u2hole{position:absolute;border-radius:16px;box-shadow:0 0 0 9999px rgba(6,28,26,.66);transition:all .35s;pointer-events:none}
 .u2tip{position:absolute;left:16px;right:16px;background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 14px 34px rgba(0,0,0,.25);transition:top .35s}
 .u2tip h3{font-size:17px}.u2tip p{font-size:14px;color:var(--body);margin-top:6px;line-height:1.7}
@@ -1523,6 +1523,9 @@ document.addEventListener('click',e=>{
  if(a==='score'){goView('vScore');scLoad(renderScore);return}
  if(a==='road'){goView('vLearn');return}
  if(a==='tour'){u2Tour(true);return}
+ if(a==='scguide'){closeO();scForm({__tour:1});return}
+ if(a==='svguide'){u2ScTour(true);return}
+ if(a==='tg'){u2Toggle(t.dataset.id);return}
  if(a==='back'){goView('vHome');return}
 },true);
 const _goView=goView;goView=function(v){if(v==='vPract'){_goView('vLearn');setTimeout(()=>{const x=$('u2Pract');if(x)x.scrollIntoView({block:'start'})},60);return}_goView(v)};
@@ -1567,12 +1570,17 @@ renderLearn=function(){
   const its=stageItems(s),dn=its.filter(([id])=>isDone(id)).length,done=dn===its.length,on=s===cur,open=stageOpen(s),show=on||U2.open[s];
   const cls=done?'d':on?'on':open?'':'l';
   const body=show?`<div class="u2card ${on?'':'d'}">${on?`<div style="font-size:12px;color:var(--gt);font-weight:700">${esc(g[0])}　いまここ</div><div style="font-size:19px;font-weight:900">${esc(g[1])}</div>`:''}<p class="small" style="font-size:12px;margin:2px 0 6px">${esc(g[2])}</p>
-   ${its.map(([id,i])=>{const d=isDone(id),nx=i===n,o=isOpen(i);return `<button class="u2it ${d?'d':nx?'n':''}" data-open="${id}" ${o||d?'':'disabled'}><span class="bx">${d?'✓':''}</span><span class="t">${esc(itemTitle(id))}</span><span class="k">${nx?'つぎ':u2Kind(id)}</span></button>`}).join('')}</div>`:'';
+   ${its.map(([id,i])=>{const d=isDone(id),nx=i===n,o=isOpen(i);return `<div style="display:flex;align-items:center;gap:6px">${isOwner()?`<button data-u2="tg" data-id="${id}" aria-label="${d?'未完了に戻す':'完了にする'}" style="width:44px;height:44px;flex:none;display:grid;place-items:center;margin-left:-10px"><span class="bx" style="width:24px;height:24px;border-radius:7px;border:2px solid ${d?'var(--green)':'var(--gold)'};background:${d?'var(--green)':'#fff'};color:#fff;display:grid;place-items:center;font-weight:900">${d?'✓':''}</span></button>`:''}<button class="u2it ${d?'d':nx?'n':''}" data-open="${id}" ${o||d?'':'disabled'} style="${isOwner()?'margin-left:-6px':''}">${isOwner()?'':`<span class="bx">${d?'✓':''}</span>`}<span class="t">${esc(itemTitle(id))}</span><span class="k">${nx?'つぎ':u2Kind(id)}</span></button></div>`}).join('')}</div>`:'';
   return `<div class="u2st ${cls}"><div class="ln"><span class="u2dot">${done?'✓':''}</span><i></i></div><div>${on?'':`<button class="u2sh" data-u2ch="${s}" ${open?'':'disabled'}><span><b>${esc(g[0])}</b>　${esc(g[1])}</span><small>${done?'クリア':open?dn+'/'+its.length:its.length+'項目'}</small></button>`}${body}</div></div>`;
  }).join('');
  _renderPract();const pr=$('vPract').innerHTML.replace(header(),'').replace('<h1>実践</h1>','<h2 id="u2Pract">実践</h2>');$('vPract').innerHTML='';
  $('vLearn').innerHTML=`<div class="pad" style="padding-bottom:10px"><h1>道のり</h1><p class="small">${STAGES.length}の章を順に進むと 認定講師です 済んだ章も タップで見直せます</p></div><div class="u2road">${rows}</div>${pr}`;
 };
+function u2Toggle(id){if(!isOwner())return;const d=isDone(id);
+ if(TASKS[id]){if(d)delete S.done[id];else S.done[id]=today()+' デモ'}
+ else if(QZ[id]){if(d)delete S.best[id];else S.best[id]=QZ[id].n}
+ else if(MEDIA[id]){if(d){delete S.best[id];delete S.watched[id]}else{S.watched[id]=1;S.best[id]=5}}
+ save();render();toast(d?'未完了に戻しました':'完了にしました')}
 /* 報告（週次）にもどる導線 */
 const _renderRep=renderRep;renderRep=function(){_renderRep();const v=$('vRep');if(v&&!v.querySelector('[data-u2="back"]'))v.insertAdjacentHTML('afterbegin','<div class="pad" style="padding-top:14px;padding-bottom:0"><button data-u2="back" class="small" style="font-weight:700;color:var(--green);min-height:40px">‹ ホームにもどる</button></div>')};
 /* 成績：順位を一番上に */
@@ -1580,12 +1588,13 @@ const _renderScore=renderScore;renderScore=function(){
  _renderScore();const el=$('vScore');if(!el)return;
  if(isOwner()){if(!el.querySelector('#u2IdeaO')&&el.querySelector('.pad')&&OSC)el.querySelector('.pad').insertAdjacentHTML('beforeend',`<div class="card" id="u2IdeaO"><h3>アプリへのアイデア</h3><p class="small">Statesman から届いたアイデアに 状態をつけて返信できます</p><button class="sub" data-u2="ideas" style="margin-top:10px">アイデアを見る</button></div>`);return}
  if(!SC)return;
+ setTimeout(()=>{if(el.classList.contains('on')&&!O().innerHTML)u2Run(U2SV,'aqTourSv',false)},500);
  const r=(SC.rank||{}).m||{pos:0,of:0},p=(SC.rank||{}).p||{pos:0};
  const diff=r.pos&&p.pos?p.pos-r.pos:0;
  const html=`<div class="u2rank"><div style="text-align:center;min-width:84px"><div style="font-size:12px;color:#bfe3de">チーム順位</div>${r.pos?`<div class="big">${r.pos}<span style="font-size:16px">位</span></div><div style="font-size:11px;color:#bfe3de">${r.of}チーム中</div>`:`<div style="font-size:18px;font-weight:900;margin-top:6px">まだ</div>`}</div>
  <div style="flex:1;border-left:1px solid rgba(255,255,255,.18);padding-left:16px"><div style="font-size:15px;font-weight:700">${!r.pos?'今月の契約を1件報告すると 順位がつきます':r.pos===1?'今月は 1位です':`${r.pos-1}位まで あと<span style="color:var(--gold2);font-size:21px"> ${r.gap}件</span>`}</div>
  ${diff?`<div style="font-size:13px;margin-top:6px;color:${diff>0?'#8fe0b0':'#f3b0a6'}">${diff>0?'▲ 先月より'+diff+'つ上がりました':'▼ 先月より'+(-diff)+'つ下がりました'}</div>`:p.pos&&r.pos?'<div style="font-size:13px;margin-top:6px;color:#bfe3de">先月と同じ順位です</div>':''}</div></div>`;
- const pad=el.querySelector('.pad');if(!pad)return;const gc=pad.querySelector('.gcard');if(gc)gc.insertAdjacentHTML('beforebegin',html);
+ const pad=el.querySelector('.pad');if(!pad)return;const h1=pad.querySelector('h1');if(h1)h1.insertAdjacentHTML('afterend','<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="tag s" data-u2="scguide" style="border:0;min-height:32px">報告のしかた</button><button class="tag s" data-u2="svguide" style="border:0;min-height:32px">成績の見方</button></div>');const gc=pad.querySelector('.gcard');if(gc)gc.insertAdjacentHTML('beforebegin',html);
  if(SC.sm){const cards=[...pad.querySelectorAll('.card')],bc=cards.find(c=>c.style.borderColor);(bc||pad.lastElementChild).insertAdjacentHTML('afterend',`<div class="card" style="border-color:#e3cf8a"><div style="display:flex;gap:12px;align-items:center"><span class="ic" style="width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#fff8e6;color:var(--gt)"><svg viewBox="0 0 24 24" style="width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round" aria-hidden="true">${U2I.idea}</svg></span><div style="flex:1"><h3>アプリへのアイデア</h3><p class="small">Statesman だけの意見交換の場です</p></div></div><button class="sub" data-u2="ideas" style="margin-top:10px">アイデアを見る・書く</button></div>`)}
 };
 /* アイデア欄（Statesman と竹田） */
@@ -1616,7 +1625,7 @@ function u2IdDraw(){
   go.onclick=()=>{const t=ta.value.trim();if(!t)return;go.disabled=true;if(own)u2IdCall('aqAdminIdea',[u2Key(),id,null,t],u2IdDraw);else u2IdCall('aqIdeaAdd',[S.name,(S.prof||{}).mail,t,id],u2IdDraw)}});
 }
 /* わたし：ガイドをもう一度 */
-const _renderMe=renderMe;renderMe=function(){_renderMe();const v=$('vMe');const pad=v&&v.querySelector('.pad');if(pad&&!v.querySelector('[data-u2="tour"]')){const c=pad.querySelector('.gcard');(c||pad.firstElementChild).insertAdjacentHTML('afterend',`<div class="card"><h3>使い方ガイド</h3><p class="small">アプリの使い方を 吹き出しで順番にご案内します</p><button class="sub" data-u2="tour" style="margin-top:10px">使い方ガイドを見る</button></div>`)}};
+const _renderMe=renderMe;renderMe=function(){_renderMe();const v=$('vMe');const pad=v&&v.querySelector('.pad');if(pad&&!v.querySelector('[data-u2="tour"]')){const c=pad.querySelector('.gcard');(c||pad.firstElementChild).insertAdjacentHTML('afterend',`<div class="card"><h3>使い方ガイド</h3><p class="small">アプリの使い方を 吹き出しで順番にご案内します</p><button class="sub" data-u2="tour" style="margin-top:10px">アプリ全体の使い方</button><button class="sub" data-u2="scguide" style="margin-top:8px">契約の報告のしかた</button><button class="sub" data-u2="svguide" style="margin-top:8px">成績の見方</button></div>`)}};
 /* 使い方ガイド（吹き出し） */
 const U2T=[
  ['#u2Next','つぎの一歩','いまやることが ここに1つだけ出ます 迷ったら「はじめる」を押すだけで大丈夫です'],
@@ -1627,33 +1636,78 @@ const U2T=[
  ['#nav [data-v="vScore"]','成績','チームの順位と 一つ上まで あと何件かが分かります Statesman は仲間の推移も比べられます'],
  ['#nav [data-v="vMe"]','わたし','プロフィールや資格の記録です このガイドも ここから何度でも見られます']
 ];
-function u2Tour(force){
- if(!force){try{if(localStorage.getItem(U2.tourKey))return}catch(e){return}}
+function u2Tour(force){u2Run(U2T,U2.tourKey,force,'vHome')}
+const u2h3=t=>[...document.querySelectorAll('#over h3,.view.on h3,.view.on h2')].find(h=>h.textContent.trim().startsWith(t));
+const u2after=t=>()=>{const h=u2h3(t);return h&&h.nextElementSibling};
+const u2card=t=>()=>{const h=u2h3(t);return h&&h.closest('.card,.gcard')};
+const U2SC=[
+ [u2after('いつの契約'),'いつの契約','まず いつの契約かを選びます 今月か先月です'],
+ [u2after('会社'),'会社を選ぶ','ハンサード ITA SunLife CTF Life その他 から選びます'],
+ [u2after('商品'),'商品を選ぶ','グローバルアクセスは積立 アップストリームは一括です ITAなども同じようにタップで選べます'],
+ ['#scWho','契約者のお名前','イニシャルでも大丈夫です あなたと竹田だけが見られます'],
+ [()=>{const h=u2h3('払い方')||u2h3('一括の金額');return h&&h.nextElementSibling},'払い方 金額','払い方を選んで 1回の金額を入れます ドル建てのときは 先に「ドル」を選びます'],
+ [()=>{const h=u2h3('年数');return h&&h.nextElementSibling},'年数','−＋か 年数のボタンで合わせます'],
+ [()=>{const x=$('scTot');return x&&x.closest('.gcard')},'総額は自動で計算','入れた内容から 総額が自動で出ます 計算はしなくて大丈夫です'],
+ ['#scGo','報告する','最後にこれを押せば完了です 成績表と あなたのチームの実績に すぐ反映されます']
+];
+const U2SV=[
+ ['.u2rank','チームの順位','あなたのチーム（本人＋傘下の代理店）が全体で何位か 1つ上まであと何件かが出ます'],
+ [()=>{const x=document.querySelector('.view.on .u2rank');return x&&x.nextElementSibling},'今月の実績','チームの件数と金額 本人の目標まであと何件かです 契約の報告もここから'],
+ [u2card('トップ5'),'トップ5','チーム単位の順位です 件数と金額 今月と年間を切り替えられます'],
+ [u2card('この6か月の推移'),'6か月の推移','棒が月ごとの件数 金色の線が累計です 伸びが一目で分かります'],
+ [u2card('Statesman の成績'),'Statesman の比較','Statesman だけが見られます 仲間の今月と年間の数字を並べて比べられます'],
+ [u2card('わたしの報告'),'わたしの報告','報告した契約の一覧です 間違えたときは取り消して 入れ直してください']
+];
+function u2Run(steps,key,force,view){
+ if(!force){try{if(localStorage.getItem(key))return}catch(e){return}}
  if(document.querySelector('.u2tour'))return;
- goView('vHome');const app=document.querySelector('.app');let i=0;
+ if(view)goView(view);const app=document.querySelector('.app');let i=0;
  const w=document.createElement('div');w.className='u2tour';w.setAttribute('role','dialog');w.setAttribute('aria-label','使い方ガイド');
  w.innerHTML='<div class="u2hole"></div><div class="u2tip"><span class="ar"></span><div class="small" style="font-size:12px;font-weight:700;color:var(--gt)" id="u2tN"></div><h3 id="u2tH"></h3><p id="u2tP"></p><div style="display:flex;gap:10px;margin-top:14px;align-items:center"><button id="u2tS" class="small" style="min-height:44px;padding:0 6px">スキップ</button><button id="u2tB" class="sub" style="width:auto;min-height:44px;padding:0 16px;margin-left:auto">もどる</button><button id="u2tG" class="main" style="width:auto;min-height:44px;padding:0 22px">つぎへ</button></div></div>';
  app.appendChild(w);
- const end=()=>{w.remove();try{localStorage.setItem(U2.tourKey,'1')}catch(e){}};
- const show=()=>{const [sel,h,p]=U2T[i],el=document.querySelector(sel);if(!el){i++;if(i<U2T.length)show();else end();return}
-  if(el.closest('.view'))el.scrollIntoView({block:'center'});
-  const A=app.getBoundingClientRect(),R=el.getBoundingClientRect(),pad=6;
-  const x=R.left-A.left-pad,y=R.top-A.top-pad,wd=R.width+pad*2,ht=R.height+pad*2,hole=w.querySelector('.u2hole'),tip=w.querySelector('.u2tip'),ar=tip.querySelector('.ar');
+ const end=()=>{w.remove();try{localStorage.setItem(key,'1')}catch(e){}};
+ const find=sel=>typeof sel==='function'?sel():document.querySelector(sel);
+ const show=(dir)=>{const [sel,h,p]=steps[i],el=find(sel);if(!el||!el.getBoundingClientRect().height){i+=dir||1;if(i>=0&&i<steps.length)show(dir);else end();return}
+  el.scrollIntoView({block:'center'});
+  setTimeout(()=>{const A=app.getBoundingClientRect(),R=el.getBoundingClientRect(),pad=6;
+  const x=Math.max(4,R.left-A.left-pad),y=R.top-A.top-pad,wd=Math.min(R.width+pad*2,A.width-8),ht=R.height+pad*2,hole=w.querySelector('.u2hole'),tip=w.querySelector('.u2tip'),ar=tip.querySelector('.ar');
   Object.assign(hole.style,{left:x+'px',top:y+'px',width:wd+'px',height:ht+'px'});
-  $('u2tN').textContent=(i+1)+' / '+U2T.length;$('u2tH').textContent=h;$('u2tP').textContent=p;$('u2tB').style.visibility=i?'visible':'hidden';$('u2tG').textContent=i===U2T.length-1?'はじめる':'つぎへ';
+  $('u2tN').textContent=(i+1)+' / '+steps.length;$('u2tH').textContent=h;$('u2tP').textContent=p;$('u2tB').style.visibility=i?'visible':'hidden';$('u2tG').textContent=i===steps.length-1?'わかった':'つぎへ';
   const below=y+ht+16+tip.offsetHeight<A.height-8;
   tip.style.top=(below?y+ht+14:Math.max(8,y-14-tip.offsetHeight))+'px';
   const cx=Math.min(Math.max(x+wd/2-16-8,14),tip.offsetWidth-30);
   Object.assign(ar.style,below?{top:'-7px',bottom:'auto',left:cx+'px'}:{bottom:'-7px',top:'auto',left:cx+'px'});
-  $('u2tG').focus();};
- w.querySelector('#u2tG').onclick=()=>{i++;if(i>=U2T.length){end();return}show()};
- w.querySelector('#u2tB').onclick=()=>{if(i>0){i--;show()}};
+  $('u2tG').focus()},140)};
+ w.querySelector('#u2tG').onclick=()=>{i++;if(i>=steps.length){end();return}show(1)};
+ w.querySelector('#u2tB').onclick=()=>{if(i>0){i--;show(-1)}};
  w.querySelector('#u2tS').onclick=end;
  w.addEventListener('keydown',e=>{if(e.key==='Escape')end()});
- setTimeout(show,80);
+ setTimeout(()=>show(1),80);
 }
+/* 契約の報告フォームを初めて開いたとき 報告のしかたを吹き出しで */
+const _scForm=scForm;scForm=function(f){_scForm(f);if(!document.querySelector('.u2tour'))setTimeout(()=>u2Run(U2SC,'aqTourSc',!!(f&&f.__tour)),350)};
+function u2ScTour(force){goView('vScore');const go=()=>u2Run(U2SV,'aqTourSv',force);if(SC||isOwner())setTimeout(go,300);else scLoad(()=>{renderScore();setTimeout(go,300)})}
 const _render=render;render=function(){_render();if(S.name&&S.name.trim()&&S.done&&(S.done.reg||isOwner())&&!O().innerHTML)setTimeout(()=>{if(!O().innerHTML)u2Tour(false)},700)};
 render();
+/* 管理画面：やることを一番上に タブを大きく 講師を名前で探す アイデアへの入口 */
+const _adminView=adminView;adminView=function(k,d,tab){
+ _adminView(k,d,tab);tab=tab||'sum';
+ const seg=O().querySelector('.seg');if(!seg)return;
+ seg.style.gridTemplateColumns='repeat(4,1fr)';seg.querySelectorAll('button').forEach(b=>{b.style.minHeight='44px';b.style.fontSize='13px'});
+ seg.insertAdjacentHTML('beforeend','<button data-u2="ideas" style="min-height:44px;font-size:13px">アイデア</button><button data-u2a="close" style="min-height:44px;font-size:13px">アプリへ</button>');
+ seg.querySelector('[data-u2a="close"]').onclick=closeO;
+ const box=seg.nextElementSibling;if(!box)return;
+ if(tab==='sum'){
+  const pend=(d.req||[]).filter(r=>!(r.st||{})[r.id]).length,evq=(d.cal||[]).filter(e=>e.st==='申請中').length,vn=(d.voice||[]).filter(v=>!v.done).length;
+  const row=(n,l,t,c)=>`<button data-u2t="${t}" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 4px;border-top:1px solid var(--line);min-height:52px"><b style="min-width:44px;height:36px;border-radius:10px;display:grid;place-items:center;background:${n?c:'#eef2f1'};color:${n?'#3a2b08':'var(--mute)'}">${n}</b><span style="flex:1;font-weight:700">${l}</span><span class="small">›</span></button>`;
+  box.insertAdjacentHTML('afterbegin',`<div class="card" style="margin-top:12px;border-color:#e3cf8a"><h3>今日やること</h3><p class="small">数字が付いているものから片づけてください</p><div style="margin-top:6px">${row(pend,'確認待ち（面談 完コピ 契約）','req','linear-gradient(90deg,#f0d48a,#e3c06a)')}${row(evq,'予定の申請','cal','linear-gradient(90deg,#f0d48a,#e3c06a)')}${row(vn,'アプリへの声','voice','linear-gradient(90deg,#f0d48a,#e3c06a)')}${row('→','成績（全員のチーム実績）','sc','#e6f7f4')}</div></div>`);
+  box.querySelectorAll('[data-u2t]').forEach(b=>b.onclick=()=>adminView(k,d,b.dataset.u2t));
+ }
+ if(tab==='ppl'){
+  box.insertAdjacentHTML('afterbegin','<input type="search" id="u2q" placeholder="名前で探す" style="margin-top:12px">');
+  $('u2q').oninput=()=>{const q=$('u2q').value.replace(/\s|　/g,'');box.querySelectorAll(':scope > .card').forEach(c=>{const h=c.querySelector('h3');c.style.display=!q||(h&&h.textContent.replace(/\s|　/g,'').includes(q))?'':'none'})};
+ }
+};
 }
 </script>
 </body>
