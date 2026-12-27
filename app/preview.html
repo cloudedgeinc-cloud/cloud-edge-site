@@ -1964,10 +1964,10 @@ const _adminView4=adminView;adminView=function(k,d,tab){_adminView4(k,d,tab);con
 /* ===== 日報の提出状況 ===== */
 const u2Lock=()=>new Date().getDate()>23;
 function u2Dots(a,o){o=o||{};const z=o.z||9,g=o.g||3;return `<span style="display:inline-flex;${o.wrap?"flex-wrap:wrap;":""}gap:${g}px;align-items:center;vertical-align:middle">${(a||[]).map((v,i)=>`<i style="display:block;width:${z}px;height:${z}px;border-radius:${o.sq?2:z}px;background:${v?'#0b8a7f':'#e3e9e8'};${i===a.length-1?'outline:1.5px solid #c9a24a;outline-offset:1px':''}"></i>`).join('')}</span>`}
-function u2HistLine(h){if(!h)return '';return `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px">${u2Dots(h.d14,{z:7,g:2})}<span style="font-size:11px;color:${h.st>=3?'#0b6b66':'#7b898b'};font-weight:700">${h.st?'連続'+h.st+'日':'連続なし'}</span><span style="font-size:11px;color:#7b898b">今月 ${h.sub}／${h.mm.length}日</span></div>`}
+function u2HistLine(h){if(!h)return '';return `<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px">${u2Dots(h.d14,{z:7,g:2})}<span style="font-size:11px;color:${h.st>=3?'#0b6b66':'#7b898b'};font-weight:700">${h.st?'連続'+h.st+'日':'連続なし'}</span><span style="font-size:11px;color:#7b898b">${h.mr==null?'提出率は1月1日から':`今月 ${h.sub}／${h.mm.length}日`}</span></div>`}
 /* 自分の成績カード：提出状況と 23日の締め */
 const _u2Goal=u2Goal;u2Goal=function(){let h=_u2Goal();if(!h||!U2D)return h;const m=U2D.me,H=m.h;
- const blk=`<div style="margin-top:12px;padding:10px 12px;border-radius:12px;background:#f3f8f7"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:14px">日報の提出</b><span style="font-size:13px">今月 <b style="font-size:18px;color:${H&&H.mr>=90?'#0b6b66':H&&H.mr>=60?'#a2701a':'#c0453a'}">${H?H.mr:0}%</b></span></div>
+ const blk=`<div style="margin-top:12px;padding:10px 12px;border-radius:12px;background:#f3f8f7"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:14px">日報の提出</b><span style="font-size:13px">${H&&H.mr!=null?`今月 <b style="font-size:18px;color:${H.mr>=90?'#0b6b66':H.mr>=60?'#a2701a':'#c0453a'}">${H.mr}%</b>`:'<small>提出率は1月1日から数えます</small>'}</span></div>
  ${H?`<div style="margin-top:6px">${u2Dots(H.d14,{z:14,g:4})}</div><p class="small" style="font-size:12px;margin-top:4px">直近14日 一番右が今日　${H.st?`<b style="color:#0b6b66">${H.st}日連続</b> で出しています`:'今日から連続を作りましょう'}</p>`:''}</div>
  <p class="small" style="font-size:12px;margin-top:8px">${u2Lock()?'今月の目標は確定しました（目標の変更は毎月23日まで）':`目標の変更は今月23日まで　あと${23-new Date().getDate()}日`}</p>`;
  return h.replace(/<button class="main[^"]*" data-u2="daily"/,blk+'$&')};
@@ -1978,29 +1978,29 @@ const _u2DForm=u2DForm;u2DForm=function(){_u2DForm();if(!u2Lock()||!$('dr_s'))re
 const _renderScore5=renderScore;renderScore=function(){_renderScore5();const B=$('u2Board');if(!B||!U2D||isOwner())return;
  B.querySelectorAll('[data-u2dp]').forEach(row=>{const x=U2D.board.find(z=>z.n===row.dataset.u2dp);if(!x||!x.h||row.querySelector('.u2hl'))return;const w=document.createElement('div');w.className='u2hl';w.innerHTML=u2HistLine(x.h);row.children[1].appendChild(w)})};
 /* 個人の日報ページ：提出状況を上に */
-const _u2DPersonDraw=u2DPersonDraw;u2DPersonDraw=function(r){_u2DPersonDraw(r);const b=(U2D&&U2D.board||[]).find(x=>x.n===r.n);if(!b||!b.h)return;const h2=O().querySelector('.scr h2');
+const _u2DPersonDraw=u2DPersonDraw;u2DPersonDraw=function(r){_u2DPersonDraw(r);const b=(U2D&&U2D.board||[]).find(x=>x.n===r.n);if(!b||!b.h||b.h.mr==null)return;const h2=O().querySelector('.scr h2');
  if(h2)h2.insertAdjacentHTML('afterend',`<div style="margin-top:8px;padding:10px 12px;border-radius:12px;background:#f3f8f7"><div style="display:flex;justify-content:space-between"><b style="font-size:13px">今月の日報</b><b style="font-size:13px;color:#0b6b66">${b.h.sub}／${b.h.mm.length}日（${b.h.mr}%）</b></div><div style="margin-top:6px">${u2Dots(b.h.mm,{z:12,g:3,sq:1,wrap:1})}</div><p class="small" style="font-size:11px;margin-top:4px">1日から今日まで 1マスが1日です${b.h.st?`　いま${b.h.st}日連続`:''}</p></div>`)};
 /* 管理：日報と達成率の分析 */
 var U2DA=null,U2DS='mr';
 var u2ADList=function(){const k=u2Key();if(!k){adminOpen();return}over('日報と達成率',`<p class="small" style="margin-top:20px;text-align:center">読み込んでいます…</p>`,'',null,true);
  GS().withSuccessHandler(r=>{if(!r||!r.ok){toast('読み込めませんでした');closeO();return}U2DA=r;U2D={board:r.list};u2ADDraw()}).withFailureHandler(()=>{toast('読み込めませんでした');closeO()}).aqAdminDaily(k)};
 function u2ADDraw(){const r=U2DA,L=r.list.slice(),N=L.length,dn=L.filter(x=>x.today).length,avg=a=>a.length?Math.round(a.reduce((p,q)=>p+q,0)/a.length):0;
- const mr=avg(L.map(x=>x.h?x.h.mr:0)),rt=L.filter(x=>x.rate!=null),ar=avg(rt.map(x=>x.rate)),ng=N-rt.length,day=new Date().getDate();
- const key={mr:x=>x.h?x.h.mr:0,rate:x=>x.rate==null?-1:x.rate,st:x=>x.h?x.h.st:0,cnt:x=>x.cnt,pa:x=>x.pa};L.sort((a,b)=>key[U2DS](b)-key[U2DS](a)||b.cnt-a.cnt);
+ const mrL=L.filter(x=>x.h&&x.h.mr!=null),mr=mrL.length?avg(mrL.map(x=>x.h.mr)):null,rt=L.filter(x=>x.rate!=null),ar=avg(rt.map(x=>x.rate)),ng=N-rt.length,day=new Date().getDate();
+ const key={mr:x=>x.h&&x.h.mr!=null?x.h.mr:-1,rate:x=>x.rate==null?-1:x.rate,st:x=>x.h?x.h.st:0,cnt:x=>x.cnt,pa:x=>x.pa};L.sort((a,b)=>key[U2DS](b)-key[U2DS](a)||b.cnt-a.cnt);
  const kpi=(v,l,c)=>`<div style="background:#f3f8f7;border-radius:12px;padding:10px 6px;text-align:center"><b style="font-size:22px;color:${c||'#0b4f4c'}">${v}</b><div class="small" style="font-size:11px">${l}</div></div>`;
  const col=v=>v>=90?'#0b6b66':v>=60?'#a2701a':'#c0453a';
  const row=x=>{const h=x.h||{mm:[],st:0,sub:0,mr:0};return `<button data-u2dp="${esc(x.n)}" style="display:block;width:100%;text-align:left;padding:11px 4px;border-top:1px solid #eef2f1">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><span><b style="font-size:15px">${esc(x.n)}</b> <span style="font-size:10px;font-weight:700;padding:0 6px;border-radius:6px;background:#0e3f3c;color:#f0d48a">PA${x.pa}</span>${x.add?` <span style="font-size:10px;font-weight:800;padding:0 6px;border-radius:6px;background:linear-gradient(90deg,#f0d48a,#c9a24a);color:#3a2b08">+${x.add}</span>`:''}</span>
   <span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;background:${x.today?'#e6f7f4':'#fdecea'};color:${x.today?'#0b6b66':'#b0413a'}">${x.today?'今日 ✓':'今日 まだ'}</span></div>
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:6px;font-size:11px;text-align:center">
-   <span style="background:#f6f8f8;border-radius:8px;padding:4px 2px">提出率<br><b style="font-size:15px;color:${col(h.mr)}">${h.mr}%</b></span>
+   <span style="background:#f6f8f8;border-radius:8px;padding:4px 2px">提出率<br><b style="font-size:15px;color:${h.mr==null?'#9aa6a8':col(h.mr)}">${h.mr==null?'1月〜':h.mr+'%'}</b></span>
    <span style="background:#f6f8f8;border-radius:8px;padding:4px 2px">連続<br><b style="font-size:15px">${h.st}日</b></span>
    <span style="background:#f6f8f8;border-radius:8px;padding:4px 2px">達成率<br><b style="font-size:15px;color:${x.rate==null?'#9aa6a8':col(x.rate)}">${x.rate==null?'目標なし':x.rate+'%'}</b></span>
    <span style="background:#f6f8f8;border-radius:8px;padding:4px 2px">今月／目標<br><b style="font-size:15px">${x.cnt}</b>／${x.gl?x.gl.s+x.gl.a:'—'}</span></div>
-  <div style="margin-top:6px">${u2Dots(h.mm,{z:8,g:2,sq:1})}</div>
+  <div style="margin-top:6px">${h.mm.length?u2Dots(h.mm,{z:8,g:2,sq:1}):`${u2Dots(h.d14,{z:8,g:2})} <span style="font-size:10px;color:#7b898b">直近14日</span>`}</div>
   <div class="small" style="font-size:11px;margin-top:3px">過去最高 月${x.best}件${x.gl&&x.gl.n>1?` ／ 目標を${x.gl.n-1}回変更（直近 ${x.gl.d>0?'+':''}${x.gl.d}）`:''}</div></button>`};
  over('日報と達成率',`<h2>日報と達成率</h2><p class="small">${r.mo.replace('-','年')}月 ${day}日時点 ／ 締め切りは毎日23時30分 ／ 目標の変更は23日まで</p>
- <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px">${kpi(dn+'<small style="font-size:12px">／'+N+'</small>','今日の提出',dn===N?'#0b6b66':'#c0453a')}${kpi(mr+'%','今月の提出率',col(mr))}${kpi(ar+'%','平均達成率',col(ar))}${kpi(ng,'目標なし',ng?'#c0453a':'#0b6b66')}</div>
+ <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px">${kpi(dn+'<small style="font-size:12px">／'+N+'</small>','今日の提出',dn===N?'#0b6b66':'#c0453a')}${mr==null?kpi('1月〜','提出率の集計','#9aa6a8'):kpi(mr+'%','今月の提出率',col(mr))}${kpi(ar+'%','平均達成率',col(ar))}${kpi(ng,'目標なし',ng?'#c0453a':'#0b6b66')}</div>
  ${L.filter(x=>!x.today).length?`<div style="margin-top:10px;padding:10px 12px;border-radius:12px;background:#fdecea;font-size:13px"><b>今日まだの人</b>　${L.filter(x=>!x.today).map(x=>esc(x.n)).join('　')}</div>`:''}
  <div class="seg" style="grid-template-columns:repeat(5,1fr);margin-top:12px">${[['mr','提出率'],['rate','達成率'],['st','連続'],['cnt','今月'],['pa','PA']].map(([k,l])=>`<button type="button" data-dsort="${k}" aria-pressed="${U2DS===k}" style="min-height:40px;font-size:12px">${l}</button>`).join('')}</div>
  <div style="margin-top:6px">${L.map(row).join('')}</div><p class="small" style="font-size:11px;margin-top:8px">マスは1日から今日まで 緑が提出した日です 名前を押すと日報を読んでコメントできます</p>`,`<button class="sub" id="oC">とじる</button>`,null,true);
