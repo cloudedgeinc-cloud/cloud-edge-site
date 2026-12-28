@@ -81,10 +81,26 @@ html{scroll-behavior:smooth}
 .tru{font-size:clamp(15px,1.7vw,20px);margin-left:4px}
 .trk{font-size:clamp(20px,2.6vw,30px);line-height:1.6}
 .trl{margin:0;font-size:clamp(12px,1.25vw,15px);font-weight:700;color:#12302E;line-height:1.5}
-.cb{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.2em;align-items:center;gap:12px;font-size:14px;font-weight:700;padding:5px 0}
+.cb{display:grid;grid-template-columns:12.5em minmax(0,1fr) 5.2em;align-items:center;gap:12px;font-size:14px;font-weight:700;padding:5px 0}
 .cbt{height:14px;border-radius:7px;background:#E3F1EF;overflow:hidden}
 .cbt i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#0B4F4C,#0FA8A3)}
 .cbv{text-align:right;white-space:nowrap}.cbv .en{font-size:26px;font-weight:600}
+.yr{margin-top:16px;display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.yr div{padding:10px 6px;border-radius:10px;background:rgba(255,255,255,.1);text-align:center;line-height:1.2}
+.yr b{font-size:30px;font-weight:600}.yr span{font-size:12px}.yr small{display:block;font-size:12px;color:#CDEDEB;margin-top:2px}
+.rb{display:grid;grid-template-columns:var(--rbw,6.6em) minmax(0,1fr) 3.6em;align-items:center;gap:10px;font-size:13px;font-weight:700;padding:4px 0;min-height:32px}
+.rbt{height:12px;border-radius:6px;background:#E3F1EF;overflow:hidden}
+.rbt i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#7FBDB8,#4FA39D)}
+.rb.hl .rbt i{background:linear-gradient(90deg,#0B4F4C,#0FA8A3)}
+.rb.hl{color:#0B4F4C}.rb.hl .rbl:after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#C29A3C;margin-left:6px;vertical-align:middle}
+.rbv{text-align:right;white-space:nowrap;font-size:12px}.rbv .en{font-size:24px;font-weight:600;margin-right:1px}
+.cbh{margin:0 0 4px;font-size:14px;font-weight:700;color:#0B4F4C;padding-bottom:4px;border-bottom:1px solid #CFE9E5}
+.cbl small{display:block;font-size:11px;font-weight:400;color:#5B666D;line-height:1.4}
+.cbt i.g{background:linear-gradient(90deg,#8A6A1E,#C29A3C)}
+.cbs{margin-top:12px;padding-top:10px;border-top:2px solid #0B4F4C;display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:16px}
+.cbs .en{font-size:clamp(56px,7vw,84px);font-weight:600;line-height:1}
+.nl{margin:0;padding:0;list-style:none;font-size:15px;display:flex;flex-direction:column;gap:8px}
+.nl li{padding-left:22px;position:relative}.nl li:before{content:"";position:absolute;left:0;top:.72em;width:12px;height:2px;background:#C29A3C}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media (max-width:900px){.g3{grid-template-columns:minmax(0,1fr)}}
 .zc{flex:1 1 440px;padding:26px 28px;display:flex;gap:22px;align-items:center}
@@ -97,7 +113,7 @@ html{scroll-behavior:smooth}
  .tr{gap:8px;margin-top:30px}
  .trc{flex-direction:column;gap:8px;padding:14px 6px;text-align:center}
  .zc{flex-direction:column;align-items:flex-start;gap:10px}
- .cb{grid-template-columns:7.2em minmax(0,1fr) 4.6em;gap:8px;font-size:12px}.cbv .en{font-size:21px}
+ .cb{grid-template-columns:8.6em minmax(0,1fr) 4.6em;gap:8px;font-size:12px}.cbv .en{font-size:21px}
 }
 a{color:#0B6B66}a:hover{color:#0A4A48}
 input,select,textarea{font:inherit}
@@ -193,27 +209,64 @@ input:focus,select:focus,textarea:focus,a:focus-visible{outline:3px solid #0FA8A
 
 <section style="padding: 44px 0 56px; background: linear-gradient(180deg,#ffffff,#EEF8F6)">
 <div class="wrap">
-<p data-reveal class="eb">その流出は いくらの損失か</p>
-<h2 data-reveal class="mi h2"><span class="nw">1人が2年で辞めると</span><br><span class="nw">会社は</span><span class="gg nw">およそ800万円を</span><span class="nw">失います</span></h2>
+<p data-reveal class="eb">まず 数字で見る　新卒の離職</p>
+<h2 data-reveal class="mi h2"><span class="nw">大卒の3人に1人が</span><br><span class="nw"><span class="gt">3年以内</span>に辞めています</span></h2>
 <div style="margin-top: 30px; display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
 <div data-reveal class="card" style="flex: 1 1 300px; padding: 28px; background: linear-gradient(150deg,#0E2A2A 0%,#0A4A48 55%,#0A7A76 100%); color: #ffffff; border-color: #0A4A48">
 <p style="margin: 0 0 6px; font-size: 13px; letter-spacing: .16em; color: #F0D48A; font-weight: 700">大卒の3年以内離職率</p>
 <div class="en" style="font-size: clamp(88px,11vw,136px); font-weight: 600; line-height: 0.9; color: #F0D48A"><span data-count="31.2" data-dec="1">31.2</span><span style="font-size: 0.34em">%</span></div>
-<p class="mi" style="margin: 14px 0 8px; font-size: 22px; line-height: 1.55">3人に1人が<br>3年以内に辞めています</p>
-<p style="margin: 0 0 10px; font-size: 15px; color: #CDEDEB"><span class="ph">30人未満の事業所では</span> <span class="ph">5割を超えます</span></p>
-<p style="margin: 0; font-size: 11px; color: #9DC9C5"><span class="ph">厚生労働省</span> <span class="ph">新規学卒就職者の離職状況</span> <span class="ph">（2023年3月卒業者）</span></p>
+<div class="yr"><div><b class="en">11.0</b><span>%</span><small>1年目</small></div><div><b class="en">10.9</b><span>%</span><small>2年目</small></div><div><b class="en">9.3</b><span>%</span><small>3年目</small></div></div>
+<p style="margin: 14px 0 8px; font-size: 15px; color: #CDEDEB"><span class="ph">毎年ほぼ同じ割合で</span> <span class="ph">3年かけて抜けていきます</span> <span class="ph">高卒は36.9%です</span></p>
+<p style="margin: 0; font-size: 11px; color: #9DC9C5"><span class="ph">厚生労働省</span> <span class="ph">新規学卒就職者の離職状況</span> <span class="ph">（2023年3月卒業者 2026年10月公表）</span></p>
 </div>
-<div data-reveal data-delay="1" class="card" style="flex: 1.5 1 420px; padding: 28px">
-<p style="margin: 0 0 4px; font-size: 13px; letter-spacing: .16em; color: #8A6A1E; font-weight: 700">新卒1人に 入社から2年でかかる費用の概算</p>
-<p style="margin: 0 0 16px"><span class="en gt" style="font-size: clamp(64px,8vw,96px); font-weight: 600; line-height: 1">818</span><span class="mi" style="font-size: 24px; margin-left: 6px">万円</span></p>
-<div class="cb"><span class="cbl">採用の費用</span><span class="cbt"><i style="width: 15%"></i></span><span class="cbv"><b class="en">94</b> 万円</span></div>
+<div data-reveal data-delay="1" class="card" style="flex: 1 1 320px; padding: 26px 28px">
+<p class="mi" style="margin: 0 0 2px; font-size: 21px">会社の規模で見ると</p>
+<p style="margin: 0 0 12px; font-size: 14px; color: #46515A"><span class="ph">小さい会社ほど</span> <span class="ph">定着が難しくなります</span></p>
+<div class="rb"><span class="rbl">5人未満</span><span class="rbt"><i style="width: 97.0%"></i></span><span class="rbv"><b class="en">58.2</b>%</span></div>
+<div class="rb hl"><span class="rbl">5〜29人</span><span class="rbt"><i style="width: 84.3%"></i></span><span class="rbv"><b class="en">50.6</b>%</span></div>
+<div class="rb hl"><span class="rbl">30〜99人</span><span class="rbt"><i style="width: 66.2%"></i></span><span class="rbv"><b class="en">39.7</b>%</span></div>
+<div class="rb"><span class="rbl">100〜499人</span><span class="rbt"><i style="width: 52.8%"></i></span><span class="rbv"><b class="en">31.7</b>%</span></div>
+<div class="rb"><span class="rbl">500〜999人</span><span class="rbt"><i style="width: 48.3%"></i></span><span class="rbv"><b class="en">29.0</b>%</span></div>
+<div class="rb"><span class="rbl">1000人以上</span><span class="rbt"><i style="width: 40.3%"></i></span><span class="rbv"><b class="en">24.2</b>%</span></div>
+<p class="mi" style="margin: 12px 0 0; font-size: 17px; line-height: 1.6; color: #0B4F4C"><span class="ph">30〜99人の会社では</span> <span class="ph">10人採って4人が</span> <span class="ph">3年以内に辞める計算です</span></p>
+</div>
+<div data-reveal data-delay="2" class="card" style="flex: 1 1 320px; padding: 26px 28px">
+<p class="mi" style="margin: 0 0 2px; font-size: 21px">業種で見ると</p><div style="--rbw: 11.5em; display: contents">
+<p style="margin: 0 0 12px; font-size: 14px; color: #46515A"><span class="ph">離職率の高い</span> <span class="ph">上位5つの産業</span></p>
+<div class="rb"><span class="rbl">宿泊・飲食サービス</span><span class="rbt"><i style="width: 83.2%"></i></span><span class="rbv"><b class="en">49.9</b>%</span></div>
+<div class="rb"><span class="rbl">生活関連サービス・娯楽</span><span class="rbt"><i style="width: 83.0%"></i></span><span class="rbv"><b class="en">49.8</b>%</span></div>
+<div class="rb"><span class="rbl">教育・学習支援</span><span class="rbt"><i style="width: 70.5%"></i></span><span class="rbv"><b class="en">42.3</b>%</span></div>
+<div class="rb"><span class="rbl">医療・福祉</span><span class="rbt"><i style="width: 65.2%"></i></span><span class="rbv"><b class="en">39.1</b>%</span></div>
+<div class="rb"><span class="rbl">小売</span><span class="rbt"><i style="width: 63.5%"></i></span><span class="rbv"><b class="en">38.1</b>%</span></div>
+</div><p style="margin: 12px 0 0; font-size: 11px; color: #5B666D"><span class="ph">いずれも大卒</span> <span class="ph">厚生労働省 同調査</span> <span class="ph">「その他」を除く上位5産業</span></p>
+</div>
+</div>
+
+<p data-reveal class="eb" style="margin-top: 56px">その流出は いくらの損失か</p>
+<h2 data-reveal class="mi h2"><span class="nw">1人が2年で辞めると</span><br><span class="nw">会社は</span><span class="gg nw">1000万円近くを</span><span class="nw">失います</span></h2>
+<div style="margin-top: 30px; display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+<div data-reveal class="card" style="flex: 1.4 1 420px; padding: 28px">
+<p style="margin: 0 0 14px; font-size: 13px; letter-spacing: .16em; color: #8A6A1E; font-weight: 700">新卒1人が2年で辞めた場合の概算</p>
+<p class="cbh">辞めるまでに 払ってきた費用</p>
+<div class="cb"><span class="cbl">採用の費用<small>求人広告 説明会 選考の人件費</small></span><span class="cbt"><i style="width: 15%"></i></span><span class="cbv"><b class="en">94</b> 万円</span></div>
 <div class="cb"><span class="cbl">2年分の給与</span><span class="cbt"><i style="width: 100%"></i></span><span class="cbv"><b class="en">630</b> 万円</span></div>
 <div class="cb"><span class="cbl">社会保険の会社負担</span><span class="cbt"><i style="width: 15%"></i></span><span class="cbv"><b class="en">94</b> 万円</span></div>
-<p style="margin: 14px 0 0; font-size: 15px; color: #12302E; font-weight: 700"><span class="ph">賞与</span> <span class="ph">研修費</span> <span class="ph">教える先輩の時間は</span> <span class="ph">この外にあります</span></p>
-<p style="margin: 8px 0 0; font-size: 11px; color: #5B666D"><span class="ph">当社概算</span> <span class="ph">採用の費用は就職みらい研究所 就職白書2020の1人あたり平均93.6万円</span> <span class="ph">給与は厚生労働省 令和7年賃金構造基本統計調査の大卒新規学卒者 月26.23万円の24か月分</span> <span class="ph">社会保険の会社負担は給与の15%と仮定</span> <span class="ph">会社ごとに異なります</span></p>
+<div class="cb"><span class="cbl">研修の費用</span><span class="cbt"><i style="width: 1.5%"></i></span><span class="cbv"><b class="en">7</b> 万円</span></div>
+<p class="cbh" style="margin-top: 14px">辞めたあと 穴を埋める費用</p>
+<div class="cb"><span class="cbl">人材紹介会社への手数料<small>年収400万円の人を採る場合</small></span><span class="cbt"><i class="g" style="width: 22%"></i></span><span class="cbv"><b class="en">140</b> 万円</span></div>
+<div class="cbs"><span>合計</span><span><b class="en gg">965</b><span class="mi" style="font-size: 20px; margin-left: 6px">万円</span></span></div>
+<p style="margin: 10px 0 0; font-size: 11px; color: #5B666D"><span class="ph">当社概算</span> <span class="ph">採用の費用は就職みらい研究所 就職白書2020の新卒1人あたり平均93.6万円</span> <span class="ph">給与は厚生労働省 令和7年賃金構造基本統計調査の大卒新規学卒者 月26.23万円の24か月分</span> <span class="ph">社会保険の会社負担は給与の15%と仮定</span> <span class="ph">研修は産労総合研究所 2025年度調査の1人あたり年3.6万円の2年分</span> <span class="ph">紹介手数料は相場とされる年収の35%で計算</span> <span class="ph">会社ごとに異なります</span></p>
+</div>
+<div data-reveal data-delay="1" style="flex: 1 1 300px; display: flex; flex-direction: column; gap: 20px">
+<div class="card" style="padding: 26px 28px; flex: 1">
+<p class="mi" style="margin: 0 0 10px; font-size: 21px; line-height: 1.5">この金額に<br>入っていないもの</p>
+<ul class="nl"><li>賞与と残業代</li><li>教える先輩と上司の時間</li><li>引き継ぎと 残った社員の負担</li><li>次の人が戦力になるまでの月日</li></ul>
+</div>
+<div class="card" style="padding: 26px 28px; background: #EEF8F6">
+<p class="mi" style="margin: 0; font-size: clamp(18px,2vw,23px); line-height: 1.65"><span class="ph">戦力になる前の流出は</span> <span class="ph">費用だけでなく</span> <span class="ph"><span class="gt">会社全体の生産性</span>を</span> <span class="ph">下げます</span></p>
 </div>
 </div>
-<p data-reveal class="mi" style="margin: 24px 0 0; font-size: clamp(19px,2.3vw,27px); line-height: 1.6"><span class="ph">戦力になる前の流出は</span> <span class="ph">費用だけでなく</span> <span class="ph"><span class="gt">会社全体の生産性</span>を下げます</span></p>
+</div>
 </div>
 </section>
 
@@ -535,7 +588,7 @@ input:focus,select:focus,textarea:focus,a:focus-visible{outline:3px solid #0FA8A
 <div style="max-width: 1120px; margin: 0 auto">
 <img src="../img/brand/ce_gold_white.png" alt="CLOUD EDGE" style="height:30px;width:auto;display:block;margin:0 0 18px">
 <p style="margin: 0 0 6px"><span class="ph">出典</span>　<span class="ph">野村證券</span> <span class="ph">第5回ファイナンシャル・ウェルネス調査</span><span class="ph">（2025年）</span>　<span class="ph">J-FLEC講演資料</span><span class="ph">（2024年11月）</span>　<span class="ph">金融庁資料</span>　<span class="ph">厚生労働省</span><span class="ph">（iDeCo拠出限度額の改正）</span></p>
-<p style="margin: 0 0 6px"><span class="ph">厚生労働省 新規学卒就職者の離職状況</span> <span class="ph">厚生労働省 賃金構造基本統計調査</span> <span class="ph">就職みらい研究所 就職白書2020</span> <span class="ph">マイナビ 大学生就職意識調査ほか</span></p>
+<p style="margin: 0 0 6px"><span class="ph">厚生労働省 新規学卒就職者の離職状況</span> <span class="ph">厚生労働省 賃金構造基本統計調査</span> <span class="ph">就職みらい研究所 就職白書2020</span> <span class="ph">産労総合研究所 教育研修費用の実態調査</span> <span class="ph">マイナビ 大学生就職意識調査ほか</span></p>
 <p style="margin: 0 0 6px"><span class="ph">試算や数値は将来の成果を約束するものではありません</span>　<span class="ph">本ページは特定の金融商品の勧誘を目的としたものではありません</span></p>
 <p style="margin: 0"><span class="ph">©</span> <span class="ph">株式会社CLOUD</span> <span class="ph">EDGE</span></p>
 </div>
