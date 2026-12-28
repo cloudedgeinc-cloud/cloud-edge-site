@@ -103,8 +103,8 @@ html{scroll-behavior:smooth}
 .nl li{padding-left:22px;position:relative}.nl li:before{content:"";position:absolute;left:0;top:.72em;width:12px;height:2px;background:#C29A3C}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media (max-width:900px){.g3{grid-template-columns:minmax(0,1fr)}}
-.zc{flex:1 1 440px;padding:26px 28px;display:flex;gap:22px;align-items:center}
-.zn{font-size:clamp(72px,8.4vw,108px);font-weight:600;line-height:.9;white-space:nowrap}
+.zc{padding:26px 28px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.zn{font-size:clamp(72px,8vw,100px);font-weight:600;line-height:.9;white-space:nowrap}
 .zt{margin:0 0 6px;font-size:21px;line-height:1.5}.zd{margin:0 0 8px;font-size:15px;color:#46515A}.zs{margin:0;font-size:11px;color:#5B666D}
 @media (max-width:600px){
  .lead{padding-left:0;border-left:0;margin-top:20px}
@@ -274,9 +274,10 @@ input:focus,select:focus,textarea:focus,a:focus-visible{outline:3px solid #0FA8A
 <div class="wrap">
 <p data-reveal class="eb">なぜ辞めるのか　いまの若手を見ると</p>
 <h2 data-reveal class="mi h2"><span class="nw">求めているのは</span> <span class="nw">高い給与より</span><br><span class="gt nw">将来の見通し</span><span class="nw">です</span></h2>
-<div style="margin-top: 30px; display: flex; flex-wrap: wrap; gap: 20px">
-<div data-reveal class="card zc"><div class="en gt zn"><span data-count="51.9" data-dec="1">51.9</span><span style="font-size: 0.34em">%</span></div><div><p class="mi zt">会社選びで<br>「安定している会社」を重視</p><p class="zd"><span class="ph">7年連続の1位</span> <span class="ph">はじめて5割を超えました</span></p><p class="zs"><span class="ph">マイナビ</span> <span class="ph">2026年卒大学生就職意識調査</span></p></div></div>
-<div data-reveal data-delay="1" class="card zc"><div class="en gt zn"><span data-count="39.4" data-dec="1">39.4</span><span style="font-size: 0.34em">%</span></div><div><p class="mi zt">学生のうちから<br>老後のお金が足りないと不安</p><p class="zd"><span class="ph">入社する前から</span> <span class="ph">将来のお金を心配しています</span></p><p class="zs"><span class="ph">マイナビ</span> <span class="ph">2025年卒大学生活動実態調査</span> <span class="ph">（9月）</span></p></div></div>
+<div class="g3" style="margin-top: 30px">
+<div data-reveal data-delay="0" class="card zc"><div class="en gt zn"><span data-count="55.4" data-dec="1">55.4</span><span style="font-size: 0.34em">%</span></div><div><p class="mi zt">会社選びで<br>「安定している会社」を重視</p><p class="zd"><span class="ph">8年連続の1位</span> <span class="ph">2年続けて5割を超えました</span></p><p class="zs"><span class="ph">マイナビ</span> <span class="ph">2027年卒大学生就職意識調査</span></p></div></div>
+<div data-reveal data-delay="1" class="card zc"><div class="en gg zn"><span data-count="55.4" data-dec="1">55.4</span><span style="font-size: 0.34em">%</span></div><div><p class="mi zt">安定を感じる理由の1位は<br>「福利厚生が充実している」</p><p class="zd"><span class="ph">売上や知名度より</span> <span class="ph">働く環境の中身を見ています</span></p><p class="zs"><span class="ph">マイナビ</span> <span class="ph">2027年卒大学生キャリア意向調査3月</span></p></div></div>
+<div data-reveal data-delay="2" class="card zc"><div class="en gt zn"><span data-count="39.4" data-dec="1">39.4</span><span style="font-size: 0.34em">%</span></div><div><p class="mi zt">学生のうちから<br>老後のお金が足りないと不安</p><p class="zd"><span class="ph">入社する前から</span> <span class="ph">将来のお金を心配しています</span></p><p class="zs"><span class="ph">マイナビ</span> <span class="ph">2025年卒大学生活動実態調査</span> <span class="ph">（9月）</span></p></div></div>
 </div>
 <p data-reveal class="mi" style="margin: 26px 0 0; padding: 22px 28px; border-radius: 14px; background: #EEF8F6; border: 1px solid #CFE9E5; font-size: clamp(18px,2.2vw,26px); line-height: 1.6"><span class="ph">この会社にいて</span> <span class="ph">自分の将来は大丈夫か</span> <span class="ph">その答えが見えないと</span> <span class="ph">人は次の会社を探します</span></p>
 </div>
