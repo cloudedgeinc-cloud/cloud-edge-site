@@ -55,7 +55,7 @@ i=L.index('id="grow"');g=L[i:i+900];m=re.search(r'<h2[^>]*>.*?</h2>',g).group(0)
 r(m,re.sub(r'>.*</h2>','><span class="nw">アイディアを</span> <span class="gs nw">会社に</span><wbr><span class="gs nw">実装するまで</span></h2>',m,count=1))
 r('アイディアを ビジネスの<wbr>実行につなげる場','アイディアを 自分の会社に<wbr>実装する場')
 r('<span class="byai"></span>自分では気づかなかった ＋αと</span> <span class="nw">本業を混ぜた</span> <span class="nw">アイディアが</span> 出てきます','あなたのαで 一つ</span> <span class="nw">AIが持ちこむαで 一つ</span> <span class="nw">2つの案が</span> 出てきます')
-r('</head>','<script src="ideas.js?v=2" defer></script></head>')
+r('</head>','<script src="ideas.js?v=3" defer></script></head>')
 # ---- 仕組み
 S=L.split('\n')
 def ix(p):
