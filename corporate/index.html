@@ -3,6 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{var nav=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(!location.hash&&!(nav&&nav.type==="back_forward")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("splash");setTimeout(function(){document.documentElement.classList.remove("splash")},4500)}}catch(e){}</script>
+<style id="splash-css">
+#splash{display:none;position:fixed;inset:0;z-index:200;place-items:center;background:linear-gradient(135deg,#0DBAB5 0%,#32C6C0 50%,#78DCD6 100%);overflow:hidden;min-height:100dvh}
+html.splash #splash{display:grid}
+html.splash body{overflow:hidden;height:100vh}
+html.splash body>*:not(#splash){visibility:hidden}
+html.splash.ready body>*:not(#splash){visibility:visible}
+#splash .in{display:grid;justify-items:center;gap:clamp(18px,3vw,30px);transform:translateY(-2vh)}
+#splash .mark{width:clamp(84px,13vw,150px);height:auto;opacity:0;transform:scale(.2);filter:drop-shadow(0 16px 32px rgba(8,60,58,.28));animation:sp-pop .75s cubic-bezier(.3,1.6,.5,1) .18s forwards}
+#splash .word{width:clamp(210px,34vw,400px);height:auto;opacity:0;transform:translateY(14px);animation:sp-word .6s ease-out .7s forwards}
+#splash .ring{position:absolute;width:clamp(96px,16vw,180px);aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,255,255,.85);opacity:0;animation:sp-ring .9s ease-out .35s forwards}
+#splash.out{animation:sp-out .8s ease-in-out forwards}
+#splash.out .in{animation:sp-lift .8s ease-in-out forwards}
+@keyframes sp-pop{0%{opacity:0;transform:scale(.2)}60%{opacity:1}100%{opacity:1;transform:scale(1)}}
+@keyframes sp-word{to{opacity:1;transform:translateY(0)}}
+@keyframes sp-ring{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(2.6)}}
+@keyframes sp-out{to{opacity:0;visibility:hidden}}
+@keyframes sp-lift{to{transform:translateY(-6vh) scale(1.06);filter:blur(6px)}}
+</style>
 <title>職域の金融経済教育 法人向け｜CLOUD EDGE</title>
 <meta name="description" content="奪い合いから 創り合いへ。社員と同じ方向を向く経営のための金融経済教育。株式会社CLOUD EDGEの法人向け投資信託教育のご案内。">
 <link rel="canonical" href="https://cloud-edge.tokyo/corporate/">
@@ -34,6 +53,22 @@ p{text-wrap:pretty}
  [data-lp] .wrap{padding:0 20px}
 }
 
+[data-lp]{overflow-x:clip}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+#contact,#video,#price{scroll-margin-top:var(--hh,56px)}
+@media (max-width:600px){
+ .hd{padding:8px 14px !important;gap:8px !important}
+ .hl{height:22px !important}
+ .hc{padding:8px 12px !important;font-size:12px !important}
+ .h2{font-size:26px}
+ [data-lp] .wrap{text-align:center}
+ [data-lp] .wrap .eb{justify-content:center}
+ [data-lp] .wrap .eb:before{display:none}
+ [data-lp] .card,[data-lp] form,[data-lp] ul,[data-lp] ol,[data-lp] [data-beat] div{text-align:left}
+ .mc{justify-content:center !important}
+ [data-lp] .wrap img{margin-left:auto;margin-right:auto}
+}
 a{color:#0B6B66}a:hover{color:#0A4A48}
 input,select,textarea{font:inherit}
 input:focus,select:focus,textarea:focus,a:focus-visible{outline:3px solid #0FA8A3;outline-offset:2px}
@@ -51,8 +86,8 @@ input:focus,select:focus,textarea:focus,a:focus-visible{outline:3px solid #0FA8A
 .live [data-reveal],.live [data-step]{transition:opacity .6s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
 .sc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
 .dgw{order:2}
-.dg{position:sticky;top:64px;height:calc(var(--vh,760px)*.82);display:flex;align-items:center;justify-content:center}
-@media (max-width:820px){.sc{grid-template-columns:minmax(0,1fr);gap:0}.dgw{order:-1;position:sticky;top:58px;z-index:5;background:#EEF8F6}.dg{position:static;height:calc(var(--vh,760px)*.42)}}
+.dg{position:sticky;top:calc(var(--hh,58px) + 6px);height:calc(var(--vh,760px)*.82);display:flex;align-items:center;justify-content:center}
+@media (max-width:820px){.sc{grid-template-columns:minmax(0,1fr);gap:0}.dgw{order:-1;position:sticky;top:var(--hh,48px);z-index:5;background:#EEF8F6;border-bottom:1px solid #CFE9E5}.dg{position:static;height:calc(var(--vh,760px)*.4)}}
 .chip{padding:9px 14px;border-radius:999px;border:1px solid #8FA3A3;background:#ffffff;color:#12302E;font:inherit;font-size:13px;line-height:1.5;cursor:pointer;min-height:44px;text-align:left}
 .chip:hover{border-color:#0A7A76}
 .chip[aria-pressed="true"]{background:linear-gradient(135deg,#0B4F4C,#0A7A76);border-color:#0B4F4C;color:#ffffff}
@@ -62,13 +97,21 @@ input:focus,select:focus,textarea:focus,a:focus-visible{outline:3px solid #0FA8A
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true">
+  <span class="ring"></span>
+  <div class="in">
+    <img class="mark" src="../img/brand/mark_gold.png" alt="">
+    <img class="word" src="../img/brand/word_white.png" alt="">
+  </div>
+</div>
+
 
 <div data-lp style="width: 100%; --vh: 760px">
 
 <header style="position: sticky; top: 0; z-index: 20; background: #ffffff; border-bottom: 1px solid #E3EFED">
-<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 28px">
-<a href="/" aria-label="CLOUD EDGE トップへ" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit"><img src="../img/brand/ce_teal_dark.png" alt="CLOUD EDGE" style="height:30px;width:auto;display:block"><span style="font-weight: 500; color: #5B666D; font-size: 13px; letter-spacing: 0.02em">投資信託教育</span></a>
-<a href="#" data-survey target="_blank" rel="noopener" style="display: inline-block; padding: 10px 20px; border-radius: 6px; background: #0B4F4C; color: #ffffff; font-weight: 700; font-size: 13px; text-decoration: none; letter-spacing: 0.06em">1分アンケートへ</a>
+<div class="hd" style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 28px">
+<a href="/" aria-label="CLOUD EDGE トップへ" style="display:flex;align-items:center;text-decoration:none;color:inherit"><img class="hl" src="../img/brand/ce_gold_dark.png" alt="CLOUD EDGE" style="height:30px;width:auto;display:block"></a>
+<a class="hc" href="#contact" style="white-space: nowrap; display: inline-block; padding: 10px 20px; border-radius: 6px; background: #0B4F4C; color: #ffffff; font-weight: 700; font-size: 13px; text-decoration: none; letter-spacing: 0.06em">資料請求・お問い合わせ</a>
 </div>
 <div data-progress style="height: 2px; transform-origin: left center; background: #0A7A76"></div>
 </header>
@@ -76,20 +119,20 @@ input:focus,select:focus,textarea:focus,a:focus-visible{outline:3px solid #0FA8A
 <section style="position: relative; overflow: hidden; background: radial-gradient(60% 80% at 92% 20%,#DDF3F0 0%,rgba(221,243,240,0) 72%), #ffffff">
 <div aria-hidden="true" style="position: absolute; right: -140px; top: 50%; width: 620px; height: 620px; margin-top: -310px; border-radius: 50%; border: 1px solid #BFE3E0"></div>
 <div class="wrap" style="position: relative; padding-top: 56px; padding-bottom: 44px">
-<div style="display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: flex-end">
+<div class="mc" style="display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: flex-end">
 <div style="flex: 1.3 1 520px">
 <p class="eb"><span><span class="nw">経営者の皆さまへ</span>　<span class="nw">職域の金融経済教育</span></span></p>
 <h1 class="mi" style="margin: 0; font-size: clamp(40px,6.4vw,88px); line-height: 1.25; letter-spacing: 0.04em"><span class="nw">奪い合いから</span><br><span class="gt nw">創り合いへ</span></h1>
 <p class="mi" style="margin: 22px 0 0; font-size: clamp(18px,2.2vw,28px); line-height: 1.6"><span class="nw">社員と同じ方向を向く</span><span class="nw">経営のための</span> <span class="nw">金融経済教育</span></p>
 <p style="margin: 18px 0 0; max-width: 620px; font-size: 16px; color: #46515A"><span class="ph">給与を上げても</span> <span class="ph">社員の不安は消えない</span>　<span class="ph">その理由と</span> <span class="ph">社員と同じ方向を向くために</span> <span class="ph">経営者ができることを</span> <span class="ph">お伝えします</span></p>
-<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px">
-<a href="#" data-survey target="_blank" rel="noopener" style="display: inline-block; padding: 16px 30px; border-radius: 6px; background: #0B4F4C; color: #ffffff; font-weight: 700; font-size: 15px; text-decoration: none; letter-spacing: 0.06em">1分のアンケートに答える　→</a>
+<div class="mc" style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px">
+<a href="#contact" style="display: inline-block; padding: 16px 30px; border-radius: 6px; background: #0B4F4C; color: #ffffff; font-weight: 700; font-size: 15px; text-decoration: none; letter-spacing: 0.06em">資料請求・お問い合わせ　→</a>
 <a href="#video" style="display: inline-block; padding: 15px 30px; border-radius: 6px; border: 1px solid #0B4F4C; color: #0B4F4C; font-weight: 700; font-size: 15px; text-decoration: none; letter-spacing: 0.06em">まず動画で見る</a>
 </div>
 </div>
 <img src="img/team.png" alt="モスグリーンの上着を着た6人の講師のイラスト 胸にCLOUD EDGEのロゴ" style="flex: 1 1 340px; min-width: 0; width: 100%; max-width: 520px; height: auto">
 </div>
-<div style="margin-top: 36px; padding-top: 18px; border-top: 1px solid #CFE9E5; display: flex; flex-wrap: wrap; gap: 14px 44px; font-size: 14px; color: #46515A">
+<div class="mc" style="margin-top: 36px; padding-top: 18px; border-top: 1px solid #CFE9E5; display: flex; flex-wrap: wrap; gap: 14px 44px; font-size: 14px; color: #46515A">
 <span><span class="en gg" style="font-size: 30px; font-weight: 600; margin-right: 6px">9</span>年 投資信託の教育に取り組む</span>
 <span style="align-self: center">全国の講師陣が 初級編と中級編を開催</span>
 <span style="align-self: center">研修の場では 勧誘しません</span>
@@ -99,7 +142,7 @@ input:focus,select:focus,textarea:focus,a:focus-visible{outline:3px solid #0FA8A
 
 <section style="padding: 60px 0 28px">
 <div class="wrap">
-<div style="display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: flex-end; justify-content: space-between">
+<div class="mc" style="display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: flex-end; justify-content: space-between">
 <div style="flex: 1 1 480px">
 <p data-reveal class="eb">こんなお悩みはありませんか</p>
 <h2 data-reveal class="mi h2">社員のために手を打っているのに<br><span class="gt">手応えがない</span></h2>
@@ -195,7 +238,7 @@ input:focus,select:focus,textarea:focus,a:focus-visible{outline:3px solid #0FA8A
 
 <section id="merit" style="padding: 60px 0">
 <div class="wrap">
-<div style="display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: flex-end; justify-content: space-between">
+<div class="mc" style="display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: flex-end; justify-content: space-between">
 <div style="flex: 1 1 480px">
 <p data-reveal class="eb">導入で叶うこと</p>
 <h2 data-reveal class="mi" style="margin: 0 0 14px; font-size: clamp(34px,5.4vw,70px); line-height: 1.4; letter-spacing: 0.03em">金融教育が会社にもたらす<br><span class="gg">4つのこと</span></h2>
@@ -338,29 +381,32 @@ input:focus,select:focus,textarea:focus,a:focus-visible{outline:3px solid #0FA8A
 
 <section id="price" style="padding: 60px 0; background: linear-gradient(180deg,#ffffff,#EEF8F6)">
 <div class="wrap">
-<p data-reveal class="eb">料金のご案内</p>
+<p data-reveal class="eb">プランのご案内</p>
 <h2 data-reveal class="mi h2" style="margin-bottom: 36px"><span class="nw">どこまで一緒に歩くかで</span> <span class="gg nw">3つのプラン</span></h2>
 <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
 <div data-reveal data-delay="0" class="card" style="flex: 1 1 260px; padding: 30px 28px">
 <p style="margin: 0; color: #0B6B66; font-weight: 700; font-size: 12px; letter-spacing: 0.2em">まずは全社で</p>
 <p class="mi" style="margin: 6px 0 10px; font-size: 28px">教育プラン</p>
-<div style="padding: 14px 0; border-top: 1px solid #D5E6E4; border-bottom: 1px solid #D5E6E4"><span class="en gt" style="font-size: 64px; font-weight: 600; line-height: 1">50</span><span style="font-weight: 700"> 万円</span><div style="font-size: 12px; color: #5B666D">〜50名　51〜100名は65万円</div></div>
 <ul style="margin: 16px 0 0; padding: 0; list-style: none; font-size: 14px; display: flex; flex-direction: column; gap: 6px"><li><span class="ph">✓</span>　<span class="ph">初級編</span> <span class="ph">全社セミナー</span></li><li><span class="ph">✓</span>　<span class="ph">中級編</span> <span class="ph">希望者セミナー</span></li><li><span class="ph">✓</span>　<span class="ph">個別カウンセリング</span> <span class="ph">お一人1回</span></li><li><span class="ph">✓</span>　<span class="ph">長期投資レポート</span> <span class="ph">受講後3か月</span></li></ul>
 </div>
 <div data-reveal data-delay="1" class="card" style="flex: 1 1 260px; padding: 30px 28px">
 <p style="margin: 0; color: #0B6B66; font-weight: 700; font-size: 12px; letter-spacing: 0.2em">一人ひとりと通年で</p>
 <p class="mi" style="margin: 6px 0 10px; font-size: 28px">年間伴走</p>
-<div style="padding: 14px 0; border-top: 1px solid #D5E6E4; border-bottom: 1px solid #D5E6E4"><span class="en gt" style="font-size: 64px; font-weight: 600; line-height: 1">80</span><span style="font-weight: 700"> 万円／年</span><div style="font-size: 12px; color: #5B666D">〜50名　51〜100名は100万円</div></div>
 <ul style="margin: 16px 0 0; padding: 0; list-style: none; font-size: 14px; display: flex; flex-direction: column; gap: 6px"><li><span class="ph">✓</span>　<span class="ph">教育プランの内容すべて</span></li><li><span class="ph">✓</span>　<span class="ph">個別カウンセリングを通年で</span></li><li><span class="ph">✓</span>　<span class="ph">半年ごとのフォローアップ講座</span></li><li><span class="ph">✓</span>　<span class="ph">現場の声レポート</span> <span class="ph">年2回</span></li></ul>
 </div>
 <div data-reveal data-delay="2" style="flex: 1 1 260px; padding: 30px 28px; border-radius: 14px; background: linear-gradient(140deg,#0E2A2A,#0A4A48 50%,#0A7A76 95%); color: #ffffff; box-shadow: 0 20px 44px rgba(11,79,76,0.26)">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><p style="margin: 0; color: #CDEDEB; font-weight: 700; font-size: 12px; letter-spacing: 0.2em">経営まで伴走</p><span style="padding: 3px 14px; border-radius: 4px; border: 1px solid #CDEDEB; font-size: 11px; font-weight: 700; letter-spacing: 0.1em">おすすめ</span></div>
 <p class="mi" style="margin: 6px 0 10px; font-size: 28px">経営パートナー</p>
-<div style="padding: 14px 0; border-top: 1px solid #3E8C88; border-bottom: 1px solid #3E8C88"><span class="en" style="font-size: 64px; font-weight: 600; line-height: 1; color: #F0D48A">120</span><span style="font-weight: 700"> 万円／年</span><div style="font-size: 12px; color: #CDEDEB">〜50名　51〜100名は150万円</div></div>
 <ul style="margin: 16px 0 0; padding: 0; list-style: none; font-size: 14px; display: flex; flex-direction: column; gap: 6px"><li><span class="ph">✓</span>　<span class="ph">年間伴走の内容すべて</span></li><li><span class="ph">✓</span>　<span class="ph">経営者さまとの定例</span></li><li><span class="ph">✓</span>　<span class="ph">ビジョンを社員に届ける場づくり</span></li><li><span class="ph">✓</span>　<span class="ph">給与の見通しと制度の設計</span></li></ul>
 </div>
 </div>
-<p data-reveal style="margin: 16px 0 0; font-size: 12px; color: #5B666D"><span class="ph">表示は税別</span>　<span class="ph">100名を超える場合はご相談ください</span></p>
+<div class="card" style="margin-top: 20px; padding: 26px 30px; display: flex; flex-wrap: wrap; gap: 16px 36px; align-items: center; justify-content: space-between; border-color: #0A7A76">
+<div style="flex: 1 1 380px">
+<p class="mi" style="margin: 0 0 6px; font-size: clamp(20px,2.4vw,27px); line-height: 1.5"><span class="nw">料金と詳しい資料は</span> <span class="gg nw">お問い合わせいただいた方へ</span></p>
+<p style="margin: 0; font-size: 14px; color: #46515A"><span class="ph">社員数とご要望を伺ったうえで</span> <span class="ph">御社に合うプランと料金を</span> <span class="ph">資料でお送りします</span></p>
+</div>
+<a href="#contact" style="flex: 0 0 auto; display: inline-block; padding: 16px 30px; border-radius: 6px; background: #0B4F4C; color: #ffffff; font-weight: 700; font-size: 15px; text-decoration: none; letter-spacing: 0.06em">資料請求・お問い合わせ　→</a>
+</div>
 <div style="margin-top: 40px; padding-top: 28px; border-top: 1px solid #CFE9E5">
 <p data-reveal class="mi" style="margin: 0 0 22px; font-size: clamp(24px,3vw,36px); line-height: 1.5"><span class="nw">教育者として</span> <span class="gt nw">中立であること</span><span class="nw">を約束します</span></p>
 <div style="display: flex; flex-wrap: wrap; gap: 20px">
@@ -378,15 +424,14 @@ input:focus,select:focus,textarea:focus,a:focus-visible{outline:3px solid #0FA8A
 <p data-reveal class="en" style="margin: 0 0 6px; font-style: italic; font-size: clamp(20px,2.4vw,30px); color: #CDEDEB"><span class="ph">First</span> <span class="ph">step</span></p>
 <h2 data-reveal class="mi" style="margin: 0 0 22px; font-size: clamp(34px,5vw,62px); line-height: 1.45; letter-spacing: 0.04em">給与が育つ力を<br>社員と一緒につくる</h2>
 <ol data-reveal style="margin: 0 0 30px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; font-size: 15px">
-<li style="display: flex; gap: 14px"><span class="en" style="font-size: 24px; font-weight: 600; line-height: 1.1; color: #F0D48A">1</span><span><b>アンケートに回答</b>　<span class="ph">会社名と規模を選ぶだけ</span> <span class="ph">約1分</span></span></li>
-<li style="display: flex; gap: 14px"><span class="en" style="font-size: 24px; font-weight: 600; line-height: 1.1; color: #F0D48A">2</span><span><b>面談の日程を選択</b>　<span class="ph">オンラインでも可能です</span></span></li>
-<li style="display: flex; gap: 14px"><span class="en" style="font-size: 24px; font-weight: 600; line-height: 1.1; color: #F0D48A">3</span><span><b>御社向けのご提案</b>　<span class="ph">規模と制度に合わせて30分で</span></span></li>
+<li style="display: flex; gap: 14px"><span class="en" style="font-size: 24px; font-weight: 600; line-height: 1.1; color: #F0D48A">1</span><span><b>右のフォームに入力</b>　<span class="ph">タップで選ぶだけ</span> <span class="ph">約1分</span></span></li>
+<li style="display: flex; gap: 14px"><span class="en" style="font-size: 24px; font-weight: 600; line-height: 1.1; color: #F0D48A">2</span><span><b>詳しい資料と料金をお届け</b>　<span class="ph">御社の規模に合わせてお送りします</span></span></li>
+<li style="display: flex; gap: 14px"><span class="en" style="font-size: 24px; font-weight: 600; line-height: 1.1; color: #F0D48A">3</span><span><b>ご希望の方は面談へ</b>　<span class="ph">オンラインでも可能です</span></span></li>
 </ol>
-<a data-reveal href="#" data-survey target="_blank" rel="noopener" style="display: inline-block; padding: 18px 38px; border-radius: 6px; background: #ffffff; color: #0B4F4C; font-weight: 700; font-size: 16px; text-decoration: none; letter-spacing: 0.08em">1分のアンケートに答える　→</a>
 <p style="margin: 30px 0 0; font-size: 13px; color: #CDEDEB"><span class="ph">株式会社CLOUD</span> <span class="ph">EDGE</span>　<span class="ph">投資信託教育</span><br><a href="mailto:cloudedge.inc@gmail.com" style="color: #ffffff">cloudedge.inc@gmail.com</a></p>
 </div>
 <form data-reveal style="flex: 1 1 380px; padding: 30px; border-radius: 14px; background: #ffffff; color: #12302E; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 24px 60px rgba(0,0,0,0.28)" onsubmit="return false">
-<div><p class="mi" style="margin: 0; font-size: 22px">ご相談はタップで</p><p style="margin: 2px 0 0; font-size: 12px; color: #5B666D">選んだ内容は次のアンケートにそのまま引き継がれます</p></div>
+<div><p class="mi" style="margin: 0; font-size: 22px">資料請求・お問い合わせ</p><p style="margin: 2px 0 0; font-size: 12px; color: #5B666D">タップで選ぶだけ　選んだ内容は次の画面にそのまま引き継がれます</p></div>
 <div style="display: flex; gap: 10px; flex-wrap: wrap">
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; flex: 1 1 150px">会社名<input type="text" id="f-company" autocomplete="organization" style="padding: 12px 14px; border-radius: 6px; border: 1px solid #8FA3A3; font-weight: 400"></label>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700; flex: 1 1 150px">お名前<input type="text" id="f-person" autocomplete="name" style="padding: 12px 14px; border-radius: 6px; border: 1px solid #8FA3A3; font-weight: 400"></label>
@@ -396,8 +441,8 @@ input:focus,select:focus,textarea:focus,a:focus-visible{outline:3px solid #0FA8A
 <fieldset style="margin: 0; padding: 0; border: 0"><legend style="padding: 0; margin-bottom: 8px; font-size: 13px; font-weight: 700">ご相談したいこと<span style="font-weight: 400; color: #5B666D">（いくつでも）</span></legend>
 <div style="display: flex; flex-wrap: wrap; gap: 8px"><span id="chips-need"></span></div></fieldset>
 <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 700">そのほか一言あれば<span style="font-weight: 400; color: #5B666D; font-size: 12px">任意です</span><textarea rows="2" id="f-note" style="padding: 12px 14px; border-radius: 6px; border: 1px solid #8FA3A3; font-weight: 400; resize: vertical"></textarea></label>
-<a href="#" id="f-go" target="_blank" rel="noopener" style="display: block; text-align: center; padding: 16px 24px; border-radius: 6px; background: #0B4F4C; color: #ffffff; font-weight: 700; font-size: 15px; text-decoration: none; letter-spacing: 0.06em">この内容でアンケートへ進む　→</a>
-<p style="margin: 0; font-size: 12px; color: #5B666D"><span class="ph">次の画面で</span> <span class="ph">メールアドレスと面談のご希望日を選んで送信すると受付完了です</span></p>
+<a href="#" id="f-go" target="_blank" rel="noopener" style="display: block; text-align: center; padding: 16px 24px; border-radius: 6px; background: #0B4F4C; color: #ffffff; font-weight: 700; font-size: 15px; text-decoration: none; letter-spacing: 0.06em">この内容で申し込む　→</a>
+<p style="margin: 0; font-size: 12px; color: #5B666D"><span class="ph">次の画面で</span> <span class="ph">メールアドレスと面談のご希望日を選んで送信すると受付完了です</span>　<span class="ph">詳しい資料と料金をお送りします</span></p>
 <p id="ref-wrap" hidden style="margin: 0; padding-top: 10px; border-top: 1px solid #E3EEEC; font-size: 12px; color: #0B4F4C"><span id="ref-line"></span></p>
 </form>
 </div>
@@ -417,7 +462,7 @@ input:focus,select:focus,textarea:focus,a:focus-visible{outline:3px solid #0FA8A
 
 <footer style="padding: 28px; background: #0E2A2A; color: #9DB8B6; font-size: 12px">
 <div style="max-width: 1120px; margin: 0 auto">
-<img src="../img/brand/ce_aqua_white.png" alt="CLOUD EDGE" style="height:30px;width:auto;display:block;margin:0 0 18px">
+<img src="../img/brand/ce_gold_white.png" alt="CLOUD EDGE" style="height:30px;width:auto;display:block;margin:0 0 18px">
 <p style="margin: 0 0 6px"><span class="ph">出典</span>　<span class="ph">野村證券</span> <span class="ph">第5回ファイナンシャル・ウェルネス調査</span><span class="ph">（2025年）</span>　<span class="ph">J-FLEC講演資料</span><span class="ph">（2024年11月）</span>　<span class="ph">金融庁資料</span>　<span class="ph">厚生労働省</span><span class="ph">（iDeCo拠出限度額の改正）</span></p>
 <p style="margin: 0 0 6px"><span class="ph">試算や数値は将来の成果を約束するものではありません</span>　<span class="ph">本ページは特定の金融商品の勧誘を目的としたものではありません</span></p>
 <p style="margin: 0"><span class="ph">©</span> <span class="ph">株式会社CLOUD</span> <span class="ph">EDGE</span></p>
@@ -427,6 +472,7 @@ input:focus,select:focus,textarea:focus,a:focus-visible{outline:3px solid #0FA8A
 </div>
 
 <script>
+(function(){var sp=document.getElementById('splash'),r=document.documentElement;if(!sp||!r.classList.contains('splash'))return;requestAnimationFrame(function(){requestAnimationFrame(function(){r.classList.add('ready');});});var done=false;function end(){if(done)return;done=true;sp.classList.add('out');setTimeout(function(){r.classList.remove('splash');sp.remove();},820);}sp.addEventListener('click',end);setTimeout(end,2100);})();
 (function(){
   var REFS={"shigeta": "重田詩織", "taniguchi": "谷口晋哉", "oguma": "小熊智尋", "watanabe": "渡邊義明", "yoshikawa": "吉川大輔", "osada": "長田圭太郎", "murayama": "村山義博", "maeda": "前田利也", "usui": "碓井 月輝", "horinouchi": "堀之内渉", "fukada": "深田仁美", "abiko": "安彦 健一", "kinoshita": "木下健一", "hoshi": "星大介", "suemitsu": "末光友和", "kakui": "角井勇紀", "mitsuoka": "光岡 陵子", "yamada": "山田真人", "shibata": "柴田翔", "nagura": "名倉怜央", "ando": "安藤拓馬", "takeda-m": "竹田萌里"};
   var ref=(new URLSearchParams(location.search).get('ref')||'').trim(); if(REFS[ref])ref=REFS[ref];
@@ -439,6 +485,7 @@ input:focus,select:focus,textarea:focus,a:focus-visible{outline:3px solid #0FA8A
   var state={size:'',needs:[]};
   function chips(id,list,multi){var box=document.getElementById(id);list.forEach(function(x){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=x;b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){if(multi){var i=state.needs.indexOf(x);if(i>=0)state.needs.splice(i,1);else state.needs.push(x);}else{state.size=state.size===x?'':x;}box.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed',multi?String(state.needs.indexOf(c.textContent)>=0):String(state.size===c.textContent));});update();});box.appendChild(b);});}
   chips('chips-size',SIZES,false);chips('chips-need',NEEDS,true);
+  setTimeout(function(){document.querySelectorAll('#chips-need .chip').forEach(function(b){if(b.textContent==='料金とプランを知りたい'&&b.getAttribute('aria-pressed')!=='true')b.click();});},0);
   function v(id){var el=document.getElementById(id);return el?el.value.trim():'';}
   function update(){var q=['usp=pp_url'];function add(id,val){if(val)q.push('entry.'+id+'='+encodeURIComponent(val));}
     add('1167569993',v('f-company'));add('310911958',v('f-person'));add('546687832',state.size);state.needs.forEach(function(n){add('239743833',n);});add('1010852055',v('f-note'));add('714553719',ref);
@@ -454,7 +501,7 @@ input:focus,select:focus,textarea:focus,a:focus-visible{outline:3px solid #0FA8A
   var root=document.querySelector('[data-lp]'),io=null,raf=0,vh=760;
   var mq=window.matchMedia('(prefers-reduced-motion: reduce)');
   function countUp(c){if(c.getAttribute('data-done'))return;c.setAttribute('data-done','1');var target=Number(c.getAttribute('data-count')),dec=Number(c.getAttribute('data-dec')),t0=performance.now();(function step(now){var k=Math.min(1,(now-t0)/900);c.textContent=(target*(1-Math.pow(1-k,3))).toFixed(dec);if(k<1)requestAnimationFrame(step);})(t0);}
-  function setLive(on){vh=Math.max(480,Math.min(window.innerHeight,1000));if(on)root.style.setProperty('--vh',vh+'px');root.classList.toggle('live',on);if(io){io.disconnect();io=null;}
+  function setLive(on){vh=Math.max(480,Math.min(window.innerHeight,1000));var hd=root.querySelector('header');if(hd)root.style.setProperty('--hh',hd.offsetHeight+'px');if(on)root.style.setProperty('--vh',vh+'px');root.classList.toggle('live',on);if(io){io.disconnect();io=null;}
     var reveals=root.querySelectorAll('[data-reveal]');
     if(!on){reveals.forEach(function(el){el.style.opacity='';el.style.transform='';el.style.transitionDelay='';});root.querySelectorAll('[data-beat]').forEach(function(b){b.style.opacity='';});root.querySelectorAll('[data-step]').forEach(function(b){b.style.opacity='';b.style.transform='';b.removeAttribute('data-on');});root.querySelectorAll('[data-count]').forEach(function(c){c.textContent=Number(c.getAttribute('data-count')).toFixed(Number(c.getAttribute('data-dec')));});var bar=root.querySelector('[data-progress]');if(bar)bar.style.transform='';return;}
     io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.style.transitionDelay=(Number(e.target.getAttribute('data-delay')||0)*0.12)+'s';e.target.style.opacity='1';e.target.style.transform='none';e.target.querySelectorAll('[data-count]').forEach(countUp);io.unobserve(e.target);});},{threshold:0.15});
