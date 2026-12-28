@@ -7,4 +7,4 @@
 - `img/` … 画像（背景写真・イラスト・OGP・ファビコン）
 - `video/digest.mp4` … 初級編 1 分ダイジェスト
 - `CNAME` … 独自ドメイン設定（GitHub Pages）
-- `lab/` … 経営者向け SANDBOX LAB（https://cloud-edge.tokyo/lab/ ）。申し込みは管理台帳の「アンケート流入」に流入元 SANDBOX LAB で届く
+- `lab/` … 経営者向け SANDBOX LAB（https://cloud-edge.tokyo/lab/ ）。申し込みは管理台帳の「アンケート流入」に流入元 SANDBOX LAB で届く。申し込みは SANDBOX PLAY のみ（SESSION は PLAY 参加者へ後日案内）。`lab/index.html` が正本（2026-12-28 に全面差し替え）
