@@ -382,7 +382,7 @@ html.splash body{overflow:hidden;height:100vh}
 .fact b{display:block;font-family:var(--disp);font-size:26px;font-weight:900;color:var(--red-d);line-height:1.1}
 .fact span{font-size:12px;color:var(--mute)}
 .quote{margin-top:26px;padding:20px 24px;background:var(--grad-white);border-left:6px solid;border-image:var(--grad-red) 1;font-family:var(--min);font-size:16px;line-height:1.9}
-@media (max-width:860px){.teacher .grid{grid-template-columns:1fr}.photo{max-width:320px}.facts{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.teacher .grid{grid-template-columns:1fr;gap:28px}.photo{width:min(300px,100%);margin-inline:auto}.facts{grid-template-columns:1fr 1fr 1fr;gap:10px}.fact b{font-size:19px;white-space:nowrap}.fact span{font-size:11px}}
 </style>
 <section class="sec teacher" id="teacher">
   <div class="wrap">
@@ -471,9 +471,9 @@ html.splash body{overflow:hidden;height:100vh}
 .apply .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
 .cta-box{background:var(--grad-red);color:#fff;border-radius:6px;padding:40px 36px;display:grid;gap:14px;align-content:start;box-shadow:0 24px 50px rgba(216,27,35,.3);align-self:stretch}
 .courses{display:grid;gap:10px;margin:6px 0 4px}
-.course{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:14px 16px;border-radius:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35)}
-.course b{font-size:15px;font-weight:700;line-height:1.3}.course b small{display:block;font-size:11.5px;font-weight:500;opacity:.85;margin-top:2px}
-.course .yen{font-family:var(--disp);font-weight:900;font-size:22px;line-height:1;white-space:nowrap}.course .yen small{font-size:11px;font-weight:700;margin-left:2px;opacity:.9}
+.crow{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;padding:14px 16px;border-radius:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35)}
+.crow b{font-size:15px;font-weight:700;line-height:1.3}.crow b small{display:block;font-size:11.5px;font-weight:500;opacity:.85;margin-top:2px}
+.crow .yen{font-family:var(--disp);font-weight:900;font-size:22px;line-height:1;white-space:nowrap}.crow .yen small{font-size:11px;font-weight:700;margin-left:2px;opacity:.9}
 .cta-box .cflow{display:grid;gap:6px;margin:4px 0 0;padding:0;list-style:none;font-size:13px;opacity:.95}.cta-box .cflow li{display:grid;grid-template-columns:20px 1fr;gap:8px;align-items:start}.cta-box .cflow i{width:20px;height:20px;border-radius:50%;background:#fff;color:var(--red);display:grid;place-items:center;font-style:normal;font-family:var(--disp);font-weight:900;font-size:11px}
 .cta-box .ch{font-family:var(--min);letter-spacing:.3em;font-size:13px;opacity:.9}
 .cta-box h2{font-size:clamp(24px,3vw,32px);font-weight:900;color:#fff}
@@ -506,9 +506,9 @@ html.splash body{overflow:hidden;height:100vh}
       <h2>初級編を受講する<span style="display:block;font-size:15px;font-weight:700;opacity:.9;margin-top:6px">動画視聴のお申込み</span></h2>
       <p>フォームで講座と希望の視聴日時を選んで送信してください。3 つの講座はどれも同じフォームから申し込めます。</p>
       <div class="courses">
-        <div class="course"><b>投資信託教育 初級編<small>はじめての方へ　60 分</small></b><span class="yen num">3000<small>円</small></span></div>
-        <div class="course"><b>投資信託教育 中級編<small>初級編を受けた方へ　資産配分と商品選び</small></b><span class="yen num">3000<small>円</small></span></div>
-        <div class="course"><b>金融教育家育成セミナー<small>講師を目指す方へ</small></b><span class="yen num">3000<small>円</small></span></div>
+        <div class="crow"><b>投資信託教育 初級編<small>はじめての方へ　60 分</small></b><span class="yen num">3000<small>円</small></span></div>
+        <div class="crow"><b>投資信託教育 中級編<small>初級編を受けた方へ　資産配分と商品選び</small></b><span class="yen num">3000<small>円</small></span></div>
+        <div class="crow"><b>金融教育家育成セミナー<small>講師を目指す方へ</small></b><span class="yen num">3000<small>円</small></span></div>
       </div>
       <ul class="cflow">
         <li><i>1</i><span>フォームで講座と視聴開始の日時を選ぶ（毎日受付・1 時間単位）</span></li>
