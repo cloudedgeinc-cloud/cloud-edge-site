@@ -14,7 +14,26 @@
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#d81b23">
 <link rel="preload" as="image" href="img/brand/mark_gold.png"><link rel="preload" as="image" href="img/brand/word_white.png">
-<script>try{var nav=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(!location.hash&&!(nav&&nav.type==="back_forward")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("splash")}catch(e){}</script>
+<script>try{var nav=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(!location.hash&&!(nav&&nav.type==="back_forward")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("splash");setTimeout(function(){document.documentElement.classList.remove("splash")},4500)}}catch(e){}</script>
+<style id="splash-css">
+#splash{display:none;position:fixed;inset:0;z-index:200;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#d81b23 0%,#9e1218 55%,#5a0a0e 100%);overflow:hidden}
+html.splash #splash{display:grid}
+html.splash body{overflow:hidden;height:100vh}
+html.splash body>*:not(#splash){visibility:hidden}
+html.splash.ready body>*:not(#splash){visibility:visible}
+#splash{min-height:100dvh}
+#splash .in{display:grid;justify-items:center;gap:clamp(18px,3vw,30px);transform:translateY(-2vh)}
+#splash .mark{width:clamp(96px,16vw,180px);height:auto;opacity:0;transform:scale(.2);filter:drop-shadow(0 18px 40px rgba(0,0,0,.35));animation:sp-pop .75s cubic-bezier(.3,1.6,.5,1) .18s forwards}
+#splash .word{width:clamp(220px,38vw,440px);height:auto;opacity:0;transform:translateY(14px);animation:sp-word .6s ease-out .7s forwards}
+#splash .ring{position:absolute;width:clamp(96px,16vw,180px);aspect-ratio:1;border-radius:50%;border:2px solid rgba(228,201,102,.8);opacity:0;animation:sp-ring .9s ease-out .35s forwards}
+#splash.out{animation:sp-out .8s ease-in-out forwards}
+#splash.out .in{animation:sp-lift .8s ease-in-out forwards}
+@keyframes sp-pop{0%{opacity:0;transform:scale(.2)}60%{opacity:1}100%{opacity:1;transform:scale(1)}}
+@keyframes sp-word{to{opacity:1;transform:translateY(0)}}
+@keyframes sp-ring{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(2.6)}}
+@keyframes sp-out{to{opacity:0;visibility:hidden}}
+@keyframes sp-lift{to{transform:translateY(-6vh) scale(1.06);filter:blur(6px)}}
+</style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CLOUD EDGE 投資信託教育">
 <meta property="og:title" content="投資信託教育 初級編｜貯金だけで老後は守れますか？">
@@ -43,24 +62,7 @@ img{max-width:100%;display:block}a{color:inherit}
 </head>
 <body>
 
-<!-- ===== 導入アニメーション：赤いグラデーションに金のマークが「ボーン」と現れ、ふっと消えてファーストビューへ ===== -->
-<style>
-#splash{display:none;position:fixed;inset:0;z-index:200;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#d81b23 0%,#9e1218 55%,#5a0a0e 100%);overflow:hidden}
-html.splash #splash{display:grid}
-html.splash body{overflow:hidden;height:100vh}
-#splash{min-height:100dvh}
-#splash .in{display:grid;justify-items:center;gap:clamp(18px,3vw,30px);transform:translateY(-2vh)}
-#splash .mark{width:clamp(96px,16vw,180px);height:auto;opacity:0;transform:scale(.2);filter:drop-shadow(0 18px 40px rgba(0,0,0,.35));animation:sp-pop .75s cubic-bezier(.3,1.6,.5,1) .18s forwards}
-#splash .word{width:clamp(220px,38vw,440px);height:auto;opacity:0;transform:translateY(14px);animation:sp-word .6s ease-out .7s forwards}
-#splash .ring{position:absolute;width:clamp(96px,16vw,180px);aspect-ratio:1;border-radius:50%;border:2px solid rgba(228,201,102,.8);opacity:0;animation:sp-ring .9s ease-out .35s forwards}
-#splash.out{animation:sp-out .8s ease-in-out forwards}
-#splash.out .in{animation:sp-lift .8s ease-in-out forwards}
-@keyframes sp-pop{0%{opacity:0;transform:scale(.2)}60%{opacity:1}100%{opacity:1;transform:scale(1)}}
-@keyframes sp-word{to{opacity:1;transform:translateY(0)}}
-@keyframes sp-ring{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(2.6)}}
-@keyframes sp-out{to{opacity:0;visibility:hidden}}
-@keyframes sp-lift{to{transform:translateY(-6vh) scale(1.06);filter:blur(6px)}}
-</style>
+<!-- ===== 導入アニメーション：赤いグラデーションに金のマークが「ボーン」と現れ、ふっと消えてファーストビューへ（CSS は head 先頭） ===== -->
 <div id="splash" aria-hidden="true">
   <span class="ring"></span>
   <div class="in">
@@ -814,6 +816,7 @@ for (const link of document.querySelectorAll("#formlink,#formlink2")) {
 (() => {
   const sp = document.getElementById("splash"), root = document.documentElement;
   if (!root.classList.contains("splash")) return;
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add("ready")));
   let done = false;
   const end = () => { if (done) return; done = true; sp.classList.add("out"); setTimeout(() => { root.classList.remove("splash"); sp.remove(); }, 820); };
   sp.addEventListener("click", end);
