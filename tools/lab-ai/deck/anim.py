@@ -3,7 +3,7 @@ import json
 NS='xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"'
 def apply(p,REG):
     for s in p.slides:
-        R=[(o,c,e,d) for o,c,e,d in REG if o.part is s.part]
+        R=[(o,c,e,d) for o,c,e,d in REG if o.part is s.part and c>0]
         if not R: continue
         n=[2]
         def i(): n[0]+=1; return n[0]

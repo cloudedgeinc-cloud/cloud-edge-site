@@ -31,26 +31,46 @@ def draw(f,i,k,e,q):
     elif e=='wipe': put(f,c[:,:max(1,int(w*s))],x,y,1)
     else:
         z=.6+.4*s;c2=cv2.resize(c,(max(1,int(w*z)),max(1,int(h*z))),interpolation=cv2.INTER_AREA);put(f,c2,x+(w-c2.shape[1])//2,y+(h-c2.shape[0])//2,s)
+ORB=[(415,155,-24,.55,0),(350,300,14,-.4,2),(470,222,28,.33,4),(415,155,-24,.55,3.3)]
+DOT=None
+def sparks(f,t):
+    # 軌道を回る光
+    global DOT
+    if DOT is None:
+        d=cv2.imread('a/dot.png',-1).astype(np.float32);d[...,:3]*=d[...,3:]/255
+        DOT=[cv2.resize(d,(z,z),interpolation=cv2.INTER_AREA).astype(np.uint8) for z in [44]+[int(26-k*.8) for k in range(22)]]
+    for rx,ry,rot,v,ph in ORB:
+        r=np.radians(rot)
+        for k in range(22,-1,-1):
+            D=DOT[k];z=D.shape[0];a=ph+v*(t-k*.03);x,y=rx*np.cos(a),ry*np.sin(a);X=1425+x*np.cos(r)-y*np.sin(r)-z/2;Y=505+x*np.sin(r)+y*np.cos(r)-z/2
+            x0,y0=int(X),int(Y);put(f,cv2.warpAffine(D,np.float32([[1,0,X-x0],[0,1,Y-y0]]),(z+1,z+1)),x0,y0,1 if k==0 else .38*(1-k/23))
+def bob(f,i,k,t):
+    c,x,y=layer(i,k);h,w=c.shape[:2];dy=-9*np.sin(t*2*np.pi/5.2);c=cv2.copyMakeBorder(c,12,12,0,0,cv2.BORDER_CONSTANT)
+    put(f,cv2.warpAffine(c,np.float32([[1,0,0],[0,1,dy]]),(w,h+24),flags=cv2.INTER_LINEAR),x,y-12,1)
 def frame(i,clk):   # clk: {クリック番号: 経過秒}
     f=base[i].copy()
+    if i==1: sparks(f,clk.get(0,0))
     for k,(_,c,e,d) in enumerate(O[i]):
-        if c in clk: draw(f,i,k,e,(clk[c]-d/1000)/DUR[e])
+        if e=='float': bob(f,i,k,clk.get(0,0))
+        elif c in clk: draw(f,i,k,e,(clk[c]-d/1000)/DUR[e])
     return f
 def settle(i,c): return max([d/1000+DUR[e] for _,cc,e,d in O[i] if cc==c] or [0])
-def render(tl,out,wav,stills=None):
+def render(tl,out,wav,stills=None,rng=None):
     # tl: [(slide,開始,[(click,秒)...],終わり)]  秒は全体の時刻
     ff=None
-    if stills is None: ff=subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {F} -i - -i {wav} -c:v libx264 -crf 19 -preset medium -tune animation -pix_fmt yuv420p -c:a aac -b:a 160k -ar 44100 -movflags +faststart {out}'.split(),stdin=subprocess.PIPE)
+    if stills is None: ff=subprocess.Popen(f'ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgb24 -s {W}x{H} -r {F} -i - -c:v libx264 -crf 18 -preset veryfast -pix_fmt yuv420p {out}'.split(),stdin=subprocess.PIPE)
     PU=.7;prev=None;n=0;total=round(tl[-1][3]*F)
-    frames=range(total) if stills is None else [round(t*F) for t in stills];last=None;lk=None;res=[]
+    frames=range(*(rng or (0,total))) if stills is None else [round(t*F) for t in stills];last=None;lk=None;res=[]
     for n in frames:
         t=n/F;j=max(a for a in range(len(tl)) if tl[a][1]<=t+1e-6);i,st,cl,en=tl[j]
-        clk={c:t-s for c,s in cl if t>=s};key=(i,)+tuple((c,min(round(v,3),settle(i,c))) for c,v in clk.items())
+        clk={c:t-s for c,s in cl if t>=s};
+        if i==1: clk[0]=t
+        key=(i,)+tuple((c,round(v,3) if c==0 else min(round(v,3),settle(i,c))) for c,v in clk.items())
         q=(t-st)/PU if j else 1
         if key==lk and q>=1: f=last
         else: f=frame(i,clk)
         if q<1:
-            p=tl[j-1];pf=frame(p[0],{c:99 for c,_ in p[2]}) if prev is None or prev[0]!=j else prev[1];prev=(j,pf)
+            p=tl[j-1];pf=frame(p[0],{**{c:99 for c,_ in p[2]},0:st}) if prev is None or prev[0]!=j else prev[1];prev=(j,pf)
             z=q*q*(3-2*q);x=int(W*z);f=np.concatenate([pf[:,x:],f[:,:x]],1);lk=None
         else: last,lk=f,key
         if ff: ff.stdin.write(cv2.cvtColor(np.ascontiguousarray(f),cv2.COLOR_BGR2RGB).tobytes())
