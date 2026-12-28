@@ -37,8 +37,23 @@ button:disabled{cursor:default}
 @keyframes pop{from{transform:scale(.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-</head>
-<body>
+<script>try{var nv=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(!(nv&&nv.type==="back_forward")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("splash")}catch(e){}</script>
+<style>
+#splash{display:none;position:fixed;inset:0;z-index:2000;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#14706a 0%,#0b4f4b 55%,#06302d 100%);overflow:hidden;min-height:100dvh}
+html.splash #splash{display:grid}
+#splash .in{display:grid;justify-items:center;gap:clamp(18px,3vw,30px);transform:translateY(-2vh)}
+#splash .mark{width:clamp(96px,16vw,170px);height:auto;opacity:0;transform:scale(.2);filter:drop-shadow(0 18px 40px rgba(0,0,0,.35));animation:sp-pop .75s cubic-bezier(.3,1.6,.5,1) .18s forwards}
+#splash .word{width:clamp(220px,38vw,420px);height:auto;opacity:0;transform:translateY(14px);animation:sp-word .6s ease-out .7s forwards}
+#splash .ring{position:absolute;width:clamp(96px,16vw,170px);aspect-ratio:1;border-radius:50%;border:2px solid rgba(228,201,102,.8);opacity:0;animation:sp-ring .9s ease-out .35s forwards}
+#splash.out{animation:sp-out .8s ease-in-out forwards}#splash.out .in{animation:sp-lift .8s ease-in-out forwards}
+@keyframes sp-pop{0%{opacity:0;transform:scale(.2)}60%{opacity:1}100%{opacity:1;transform:scale(1)}}
+@keyframes sp-word{to{opacity:1;transform:translateY(0)}}
+@keyframes sp-ring{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(2.6)}}
+@keyframes sp-out{to{opacity:0;visibility:hidden}}
+@keyframes sp-lift{to{transform:translateY(-6vh) scale(1.06);filter:blur(6px)}}
+</style></head>
+<body><div id="splash" aria-hidden="true"><span class="ring"></span><div class="in"><img class="mark" src="https://cloud-edge.tokyo/img/brand/mark_gold.png" alt=""><img class="word" src="https://cloud-edge.tokyo/img/brand/word_white.png" alt="CLOUD EDGE"></div></div>
+<script>(function(){var sp=document.getElementById("splash"),r=document.documentElement;if(!r.classList.contains("splash")){sp.remove();return}var d=0;function end(){if(d)return;d=1;sp.classList.add("out");setTimeout(function(){r.classList.remove("splash");sp.remove()},820)}sp.addEventListener("click",end);setTimeout(end,2100)})();</script>
 
 <style>
 .app{position:relative;background:#fff;display:flex;flex-direction:column;overflow:hidden;height:100%;width:100%;max-width:520px;margin:0 auto}
@@ -2135,6 +2150,32 @@ const _renderHome6=renderHome;renderHome=function(){_renderHome6();if(isOwner())
  nx.insertAdjacentHTML('afterbegin',`<button data-u2="vid" style="display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#fff;border:2px solid #c9a24a;text-align:left;position:relative;z-index:2"><span style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#0e3f3c,#14605a);color:#f0d48a;display:grid;place-items:center;flex:none">▶</span><span style="flex:1"><b style="display:block;font-size:15px">まずは使い方動画を見る</b><span class="small" style="font-size:12px">約11分 見終わったら「見終わりました」を押してください</span></span></button>`)};
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-u2="vid"]');if(!t)return;e.stopPropagation();e.preventDefault();u2VidPlay(false)},true);
 setTimeout(u2VidGate,300);
+
+/* ===== パソコン用のレイアウト（横幅1000px以上） ===== */
+(function(){const st=document.createElement('style');st.id='u2Desk';st.textContent=`
+@media(min-width:1000px){
+ body{background:radial-gradient(120% 120% at 0% 0%,#e3efed,#d7e4e2 55%,#e6ead9)}
+ .app{display:grid!important;grid-template-columns:240px minmax(0,1fr);grid-template-rows:minmax(0,1fr);max-width:1320px!important;width:calc(100% - 48px)!important;height:calc(100vh - 48px)!important;max-height:none!important;margin:24px auto!important;border-radius:26px!important;box-shadow:0 30px 70px rgba(10,60,56,.20)!important;position:relative;overflow:hidden}
+ .app>*:not(#nav):not(.over):not(#over){grid-column:2;grid-row:1;min-height:0}
+ #nav{grid-column:1!important;grid-row:1!important;display:flex!important;flex-direction:column;gap:4px;border-top:0!important;padding:26px 14px!important;background:linear-gradient(180deg,#0e3f3c,#0a5450)!important;height:100%}
+ #nav::before{content:'';display:block;height:40px;margin:0 8px 26px;background:url(https://cloud-edge.tokyo/img/brand/word_white.png) left center/contain no-repeat;opacity:.95}
+ #nav button{min-height:48px!important;display:flex!important;flex-direction:row!important;align-items:center;justify-content:flex-start!important;gap:12px!important;padding:10px 16px!important;border-radius:12px;font-size:15px!important;color:#cfe3e0!important;text-align:left}
+ #nav button svg{width:22px;height:22px}
+ #nav button[aria-current="page"]{background:rgba(255,255,255,.13);color:#fff!important;font-weight:700}
+ #nav button:hover{background:rgba(255,255,255,.08)}
+ #nav .u2plus{order:-1;margin-bottom:16px;color:#3a2b08!important;background:linear-gradient(135deg,var(--gold),var(--gold2));font-weight:800;box-shadow:0 8px 18px rgba(201,162,74,.35)}
+ #nav .u2plus span{width:auto!important;height:auto!important;margin:0!important;background:none!important;box-shadow:none!important}
+ #nav .u2plus span svg{width:22px!important;height:22px!important}
+ .view{padding-bottom:40px}
+ .view>*{max-width:900px;margin-left:auto!important;margin-right:auto!important}
+ .over,#over{left:auto!important;right:0;width:min(780px,calc(100% - 240px))!important;box-shadow:-24px 0 60px rgba(10,60,56,.20);border-left:1px solid var(--line);border-radius:0}
+ .over .scr>*,#over .scr>*{max-width:720px;margin-left:auto;margin-right:auto}
+ #u2Tiles{grid-template-columns:repeat(3,1fr)}
+ #nav::before{order:-2}
+ #vHome>*:first-child{max-width:none!important;padding-left:max(24px,calc((100% - 860px)/2))!important;padding-right:max(24px,calc((100% - 860px)/2))!important}
+ .u2rank svg{max-height:220px}
+ .app>.over,.app>#over{grid-column:auto!important}
+}`;document.head.appendChild(st)})();
 render();
 }
 </script>
