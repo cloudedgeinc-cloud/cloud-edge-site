@@ -2076,6 +2076,33 @@ function u2FdAdminDraw(){const r=U2FA,N=r.ppl.length,k=u2Key();
  $('fdGo').onclick=()=>{const ti=$('fdTi').value.trim();if(!ti){$('fdE').textContent='タイトルを入れてください';return}$('fdGo').disabled=true;GS().withSuccessHandler(done).withFailureHandler(()=>done(null)).aqAdminFeed(k,{ti,u:$('fdU').value.trim(),t:$('fdT').value.trim(),kind,days:+$('fdD').value||7})};
  O().querySelectorAll('[data-fddel]').forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='もう一度押すと取り下げ';return}GS().withSuccessHandler(done).aqAdminFeed(k,{del:b.dataset.fddel})})}
 const _adminView5=adminView;adminView=function(k,d,tab){_adminView5(k,d,tab);const b=$('u2DrBtn');if(b&&!$('u2FdBtn')){b.insertAdjacentHTML('afterend','<button class="main" id="u2FdBtn" style="margin-top:8px">継続配信（動画・ボイス）</button>');$('u2FdBtn').onclick=u2FdAdmin}};
+
+/* ===== 継続配信：見逃しの集計（成績の評価に使う） ===== */
+const u2K=n=>String(n||'').replace(/[\s　]/g,'');
+function u2FdStat(A){const M={};(A.ppl||[]).forEach(n=>M[u2K(n)]={n,tg:0,dn:0,miss:0,pend:0});
+ (A.list||[]).forEach(x=>{const dn={};x.cm.forEach(c=>dn[u2K(c.n)]=1);(x.tg||A.ppl||[]).forEach(n=>{const o=M[u2K(n)];if(!o)return;o.tg++;if(dn[u2K(n)])o.dn++;else if(x.open)o.pend++;else o.miss++})});
+ Object.values(M).forEach(o=>{const ended=o.tg-o.pend;o.rate=ended?Math.round((o.dn-(o.tg-o.pend-o.miss-o.dn<0?0:0))/Math.max(1,o.dn+o.miss)*100):null});return M}
+function u2FdBadge(o){if(!o||!o.tg)return '';return `<span style="font-size:10px;font-weight:700;padding:1px 7px;border-radius:6px;background:${o.miss?'#fdecea':'#e6f7f4'};color:${o.miss?'#b0413a':'#0b6b66'}">配信 ${o.dn}／${o.tg}${o.miss?` 見逃し${o.miss}`:''}</span>`}
+/* 管理：全員×配信の表 */
+const _u2FdAdminDraw=u2FdAdminDraw;u2FdAdminDraw=function(){_u2FdAdminDraw();const A=U2FA;if(!A||!A.ppl.length||!A.list.length)return;const St=u2FdStat(A),L=A.list.slice(0,10);
+ const cell=(x,n)=>{const tg=(x.tg||A.ppl).some(z=>u2K(z)===u2K(n));if(!tg)return '<td style="color:#c5cfd0">－</td>';const d=x.cm.some(c=>u2K(c.n)===u2K(n));const rm=(x.rm||[]).some(z=>u2K(z)===u2K(n));
+  return d?'<td style="color:#0b8a7f;font-weight:900">✓</td>':x.open?`<td style="color:#c9a24a;font-weight:700">${rm?'●':'・'}</td>`:'<td style="color:#c0453a;font-weight:900">✕</td>'};
+ const P=A.ppl.slice().sort((a,b)=>(St[u2K(b)].miss-St[u2K(a)].miss)||(St[u2K(a)].dn-St[u2K(b)].dn));
+ const html=`<div class="card" style="margin-top:12px;overflow-x:auto"><h3>だれが見ているか</h3><p class="small" style="font-size:11px">✓ 感想済み　・ まだ（期間中）　● あと3日のお知らせ済み　✕ 見逃し　左が新しい配信</p>
+ <table style="border-collapse:collapse;margin-top:8px;font-size:13px;text-align:center;min-width:100%"><thead><tr><th style="text-align:left;padding:4px 6px;font-size:11px">名前</th>${L.map((x,i)=>`<th style="padding:4px;font-size:10px;color:#6c7a7c" title="${esc(x.ti)}">${i+1}</th>`).join('')}<th style="padding:4px 6px;font-size:11px">見た</th><th style="padding:4px 6px;font-size:11px">見逃し</th></tr></thead>
+ <tbody>${P.map(n=>{const o=St[u2K(n)];return `<tr style="border-top:1px solid #eef2f1"><td style="text-align:left;padding:6px;white-space:nowrap;font-weight:700">${esc(n)}</td>${L.map(x=>cell(x,n)).join('')}<td style="padding:6px">${o.dn}/${o.tg}</td><td style="padding:6px;font-weight:800;color:${o.miss?'#c0453a':'#0b6b66'}">${o.miss}</td></tr>`}).join('')}</tbody></table>
+ <ol style="margin:8px 0 0 18px;font-size:11px;color:#6c7a7c">${L.map(x=>`<li>${esc(x.ti)}（${esc(x.at)}）</li>`).join('')}</ol></div>`;
+ const h3=[...O().querySelectorAll('.scr h3')].find(e=>e.textContent==='配信した動画とボイス');if(h3)h3.insertAdjacentHTML('beforebegin',html)};
+/* 成績分析・日報と達成率に「配信」の評価を足す */
+function u2FdEnsure(cb){if(U2FA)return cb();const k=u2Key();if(!k)return;GS().withSuccessHandler(r=>{if(r&&r.ok){U2FA=r;cb()}}).withFailureHandler(()=>{}).aqAdminFeed(k,{})}
+const _u2AnDraw2=u2AnDraw;u2AnDraw=function(sel){_u2AnDraw2(sel);u2FdEnsure(()=>{const St=u2FdStat(U2FA);O().querySelectorAll('[data-ank]').forEach(b=>{if(b.querySelector('.u2fdb'))return;const o=St[u2K(b.dataset.ank)];if(!o||!o.tg)return;const w=document.createElement('span');w.className='u2fdb';w.style.marginLeft='4px';w.innerHTML=u2FdBadge(o);const t=b.querySelector('b')||b.firstElementChild;t&&t.after(w)})})};
+const _u2ADDraw2=u2ADDraw;u2ADDraw=function(){_u2ADDraw2();u2FdEnsure(()=>{const St=u2FdStat(U2FA);O().querySelectorAll('[data-u2dp]').forEach(b=>{if(b.querySelector('.u2fdb'))return;const o=St[u2K(b.dataset.u2dp)];if(!o||!o.tg)return;const sp=b.querySelector('span');if(sp)sp.insertAdjacentHTML('beforeend',' <span class="u2fdb">'+u2FdBadge(o)+'</span>')})})};
+/* 講師本人の成績にも */
+const _u2Goal2=u2Goal;u2Goal=function(){let h=_u2Goal2();if(!h||!U2F||!U2F.elig||!U2F.list.length)return h;const L=U2F.list,dn=L.filter(x=>x.done).length,ms=L.filter(x=>!x.open&&!x.done).length,pd=L.filter(x=>x.open&&!x.done).length;
+ const blk=`<div data-u2="fd" style="margin-top:10px;padding:10px 12px;border-radius:12px;background:${ms?'#fdf1ee':'#f3f8f7'};cursor:pointer"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:14px">竹田からの継続配信</b><span style="font-size:13px">見た <b style="font-size:18px;color:#0b6b66">${dn}</b>／${L.length}</span></div><p class="small" style="font-size:12px;margin-top:2px">${ms?`<b style="color:#c0453a">見逃し ${ms}本</b>　`:''}${pd?`まだ見ていない配信が${pd}本あります`:'期間中の配信はすべて見ました'}</p></div>`;
+ return h.replace(/<button class="main[^"]*" data-u2="daily"/,blk+'$&')};
+/* 本人の一覧では 見ずに終わったものを「見逃し」に */
+const _u2FdChip=u2FdChip;u2FdChip=function(x){return !x.open&&!x.done?`<span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;background:#fdecea;color:#b0413a">見逃し</span>`:_u2FdChip(x)};
 render();
 }
 </script>
