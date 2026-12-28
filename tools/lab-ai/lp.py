@@ -134,3 +134,7 @@ z("b:cut(v.alpha||b,24)","b:cut(src=='you'?b:v.alpha,24)")
 z("busy=`${A()}に 掛け合わせています`","busy=`${A()}に 掛け合わせています${AI_URL?'　30秒ほど お待ちください':''}`")
 z("busy='あなたの答えを つなげています'","busy='あなたの答えを つなげています'+(AI_URL?'　AIが 10個の案から選ぶので 全部で40秒ほどかかります':'')")
 open(P,'w').write(s)
+# 会場用リンクで開いたときは 回数を別に数える（自宅で試した人も 会場で試せる）
+s=open(P).read()
+z("K='sbx-7',","K=/[?&]pass=./.test(location.search)?'sbx-7v':'sbx-7',")
+open(P,'w').write(s)
