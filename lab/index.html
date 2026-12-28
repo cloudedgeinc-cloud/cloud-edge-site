@@ -241,7 +241,7 @@ function readMe(){const L=sel('love'),P=sel('past'),T=sel('trait'),Z=sel('lost')
  const by={};b.forEach(x=>(by[BG[x]||'C']??=[]).push(x));const o=[];while(Object.values(by).some(v=>v.length))for(const v of Object.values(by))if(v.length)o.push(v.shift());
  return {type,read:(r.length?r.join('　')+'　':'')+'どれも 同業者は持っていない あなただけの材料です',traits:tr,b:o.slice(0,10).map(w=>({w,why:''}))}}
 
-const $=i=>document.getElementById(i),K='sbx-7',MAX=2,esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $=i=>document.getElementById(i),K=/[?&]pass=./.test(location.search)?'sbx-7v':'sbx-7',MAX=2,esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const wd=s=>s.split(' ').filter(Boolean),zero=()=>({n:0,out:0,q:{},t:{},op:{},me:null,sig:'',b:'',pairs:[],pi:0});
 let S={...zero(),st:0,uid:'',spin:0,v:{},sent:0};
 try{const v=JSON.parse(localStorage.getItem(K));if(v&&v.pairs)S=Object.assign(S,v)}catch(e){}
