@@ -2168,7 +2168,7 @@ setTimeout(u2VidGate,300);
  #nav .u2plus span svg{width:22px!important;height:22px!important}
  .view{padding-bottom:40px}
  .over,#over{left:auto!important;right:0;width:min(780px,calc(100% - 240px))!important;box-shadow:-24px 0 60px rgba(10,60,56,.20);border-left:1px solid var(--line);border-radius:0}
- .over .scr>*,#over .scr>*{max-width:720px;margin-left:auto;margin-right:auto}
+ .over .scr,#over .scr{padding-left:max(28px,calc((100% - 700px)/2))!important;padding-right:max(28px,calc((100% - 700px)/2))!important}
  #u2Tiles{grid-template-columns:repeat(3,1fr)}
  #nav::before{order:-2}
  .u2rank svg{max-height:220px}
@@ -2192,9 +2192,13 @@ const u2Wide=()=>window.matchMedia('(min-width:1000px)').matches;
  .u2dk .card,.u2dk .gcard,.u2dk .u2rank,.u2dk .u2next{box-shadow:0 6px 20px rgba(14,63,60,.07)}
  .u2dk .main{max-width:none}
  .u2sec{font-size:12px;font-weight:800;letter-spacing:.12em;color:#6f8a87;margin:6px 2px -6px}
- #vScore .top,#vLearn .top,#vMe .top{max-width:1120px;margin:0 auto;padding:22px 32px 0}
+ #vScore .top{max-width:1120px;margin:0 auto;padding:22px 32px 0}
+ #vLearn .top,#vMe .top{padding:22px 0 0}
  #vScore .u2dkh{padding-top:8px}
- #vLearn>.pad,#vMe>.pad,#vLearn>*:not(.top),#vMe>*:not(.top){max-width:820px;margin-left:auto;margin-right:auto}
+ #vLearn,#vMe{padding-left:max(32px,calc((100% - 840px)/2))!important;padding-right:max(32px,calc((100% - 840px)/2))!important}
+ #vLearn>*,#vMe>*{margin-left:0!important;margin-right:0!important;max-width:none!important}
+ #vLearn .pad,#vMe .pad,#vLearn .u2road{padding-left:0!important;padding-right:0!important}
+ .seg button{text-align:center!important;justify-content:center!important}
  .u2rank svg{max-height:170px}
  #vLearn .pad,#vMe .pad{padding-top:24px}
 }`;document.head.appendChild(st)})();
