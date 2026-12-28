@@ -3,7 +3,7 @@ import cv2,numpy as np,subprocess,base64
 from playwright.sync_api import sync_playwright as P
 W,H,F,D=1920,1080,30,5.0
 R='/home/claude/cloud-edge-site/';e=lambda f:base64.b64encode(open(f,'rb').read()).decode()
-SRC='vo/src_v4.mp4'
+SRC='vo/src_v5.mp4'
 with P() as p:
     b=p.chromium.launch();g=b.new_page(viewport={'width':W,'height':H})
     fnt=f'<style>@font-face{{font-family:C;font-weight:700;src:url(data:font/woff2;base64,{e("end/package/files/cormorant-garamond-latin-700-normal.woff2")})}}body{{margin:0;width:{W}px;height:{H}px;position:relative;overflow:hidden}}</style>'
