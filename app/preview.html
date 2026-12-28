@@ -2167,15 +2167,54 @@ setTimeout(u2VidGate,300);
  #nav .u2plus span{width:auto!important;height:auto!important;margin:0!important;background:none!important;box-shadow:none!important}
  #nav .u2plus span svg{width:22px!important;height:22px!important}
  .view{padding-bottom:40px}
- .view>*{max-width:900px;margin-left:auto!important;margin-right:auto!important}
  .over,#over{left:auto!important;right:0;width:min(780px,calc(100% - 240px))!important;box-shadow:-24px 0 60px rgba(10,60,56,.20);border-left:1px solid var(--line);border-radius:0}
  .over .scr>*,#over .scr>*{max-width:720px;margin-left:auto;margin-right:auto}
  #u2Tiles{grid-template-columns:repeat(3,1fr)}
  #nav::before{order:-2}
- #vHome>*:first-child{max-width:none!important;padding-left:max(24px,calc((100% - 860px)/2))!important;padding-right:max(24px,calc((100% - 860px)/2))!important}
  .u2rank svg{max-height:220px}
  .app>.over,.app>#over{grid-column:auto!important}
 }`;document.head.appendChild(st)})();
+
+/* ===== パソコン：2列のダッシュボード ===== */
+const u2Wide=()=>window.matchMedia('(min-width:1000px)').matches;
+(function(){const st=document.createElement('style');st.textContent=`
+@media(min-width:1000px){
+ .view{background:linear-gradient(180deg,#f6faf9,#eef4f3)}
+ .u2dk{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:start;max-width:1120px;margin:0 auto;padding:0 32px 40px}
+ .u2dk>div{display:flex;flex-direction:column;gap:16px;min-width:0}
+ .u2dk>div>*{margin-left:0!important;margin-right:0!important;width:auto!important;max-width:none!important}
+ .u2dk .pad{padding:0!important}
+ .u2dkh{max-width:1120px;margin:0 auto;padding:28px 32px 18px}
+ #vHome .u2band{border-radius:22px;margin:0!important;padding:26px 30px!important;min-height:0!important;box-shadow:0 14px 34px rgba(14,63,60,.18)}
+ #vHome [data-u2="nt"]{margin:0!important;box-shadow:0 6px 18px rgba(14,63,60,.08)!important}
+ #vHome .u2next{margin:0!important}
+ #vHome .u2tiles{grid-template-columns:1fr 1fr 1fr!important;margin:0!important;padding:0!important}
+ .u2dk .card,.u2dk .gcard,.u2dk .u2rank,.u2dk .u2next{box-shadow:0 6px 20px rgba(14,63,60,.07)}
+ .u2dk .main{max-width:none}
+ .u2sec{font-size:12px;font-weight:800;letter-spacing:.12em;color:#6f8a87;margin:6px 2px -6px}
+ #vScore .top,#vLearn .top,#vMe .top{max-width:1120px;margin:0 auto;padding:22px 32px 0}
+ #vScore .u2dkh{padding-top:8px}
+ #vLearn>.pad,#vMe>.pad,#vLearn>*:not(.top),#vMe>*:not(.top){max-width:820px;margin-left:auto;margin-right:auto}
+ .u2rank svg{max-height:170px}
+ #vLearn .pad,#vMe .pad{padding-top:24px}
+}`;document.head.appendChild(st)})();
+function u2DeskHome(){if(!u2Wide())return;const v=$('vHome');if(!v||v.querySelector('.u2dk'))return;const kids=[...v.children];if(!kids.length)return;
+ const band=v.querySelector('.u2band'),L=[],R=[];kids.forEach(k=>{if(k===band)return;if(k.matches('[data-u2="nt"],#u2Next,[data-u2="fd"]'))L.push(k);else if(k.matches('#u2Tiles,.pad'))R.push(k);else if(k.textContent.trim())R.push(k);});
+ const h=document.createElement('div');h.className='u2dkh';if(band)h.appendChild(band);
+ const g=document.createElement('div');g.className='u2dk';const l=document.createElement('div'),r=document.createElement('div');
+ l.insertAdjacentHTML('beforeend','<div class="u2sec">いまやること</div>');L.forEach(e=>l.appendChild(e));
+ r.insertAdjacentHTML('beforeend','<div class="u2sec">わたしの状況</div>');R.forEach(e=>r.appendChild(e));g.append(l,r);v.prepend(h);h.after(g)}
+function u2DeskScore(){if(!u2Wide())return;const v=$('vScore');if(!v||v.querySelector('.u2dk'))return;const pad=v.querySelector(':scope>.pad');if(!pad)return;
+ const kids=[...pad.children],L=[],R=[],H=[];let body=false;
+ kids.forEach(k=>{if(!body&&(k.matches('h1,.small')||k.querySelector&&k.querySelector('[data-u2="scguide"]'))&&!k.matches('.card,.u2rank')){H.push(k);return}body=true;
+  if(k.matches('.u2rank,#u2Goal,.gcard,#u2Stairs'))L.push(k);else R.push(k)});
+ const h=document.createElement('div');h.className='u2dkh';H.forEach(e=>h.appendChild(e));
+ const g=document.createElement('div');g.className='u2dk';const l=document.createElement('div'),r=document.createElement('div');
+ l.insertAdjacentHTML('beforeend','<div class="u2sec">わたしの成績</div>');L.forEach(e=>l.appendChild(e));r.insertAdjacentHTML('beforeend','<div class="u2sec">仲間と報告</div>');R.forEach(e=>r.appendChild(e));g.append(l,r);
+ pad.replaceWith(h);h.after(g)}
+const _renderHome7=renderHome;renderHome=function(){_renderHome7();u2DeskHome()};
+const _renderScore6=renderScore;renderScore=function(){_renderScore6();u2DeskScore()};
+let u2wasWide=u2Wide();window.addEventListener('resize',()=>{const w=u2Wide();if(w!==u2wasWide){u2wasWide=w;render()}});
 render();
 }
 </script>
