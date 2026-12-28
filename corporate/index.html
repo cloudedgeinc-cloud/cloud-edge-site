@@ -180,6 +180,7 @@ html.film-open body{overflow:hidden}
 #film .skip{position:fixed;z-index:2;right:max(16px,env(safe-area-inset-right));top:16px;height:44px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.75);background:rgba(8,40,40,.55);color:#fff;font:700 15px/1 "Noto Sans JP",sans-serif;cursor:pointer}
 #film .fmark{position:absolute;left:20px;top:18px;height:34px;width:auto}
 #film.on #fplay{display:none}
+.hv{position:relative;display:block;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 30px 70px rgba(11,79,76,.22),0 0 0 2px #CFE9E5;text-decoration:none}.hv video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.hvp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:rgba(11,79,76,.82);box-shadow:0 10px 30px rgba(11,79,76,.35)}.hvp svg{margin-left:4px}.hvl{position:absolute;left:14px;bottom:14px;padding:9px 16px;border-radius:999px;background:rgba(11,79,76,.9);color:#fff;font-size:14px;font-weight:700;letter-spacing:.04em}.hv:hover .hvp{background:#0B4F4C}
 #film .fn{margin:0;font-size:12px;line-height:1.6;opacity:.85;text-align:center}
 @media (max-width:700px){#film .fi{width:calc(100% - 24px);gap:14px;padding-top:76px}#film .go{display:grid}#film .go button,#film .go a{width:100%}}
 @media (max-height:560px) and (orientation:landscape){#film .fi{padding-top:12px;width:min(100% - 32px,(100dvh - 90px)*1.78)}#film h2,#film .fmark,#film .fn{display:none}}
@@ -231,15 +232,18 @@ html.film-open body{overflow:hidden}
 <p class="sub"><span class="ph">育てた社員が辞めていく</span> <span class="ph">その理由と</span> <span class="ph">経営者にできることを</span> <span class="ph">データでお伝えします</span></p>
 <div class="mc" style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px">
 <a href="#contact" style="display: inline-block; padding: 16px 30px; border-radius: 6px; background: #0B4F4C; color: #ffffff; font-weight: 700; font-size: 15px; text-decoration: none; letter-spacing: 0.06em">資料請求・お問い合わせ　→</a>
-<a href="#video" style="display: inline-block; padding: 15px 30px; border-radius: 6px; border: 1px solid #0B4F4C; color: #0B4F4C; font-weight: 700; font-size: 15px; text-decoration: none; letter-spacing: 0.06em">まず動画で見る</a>
+<a href="#video" data-film style="display: inline-block; padding: 15px 30px; border-radius: 6px; border: 1px solid #0B4F4C; color: #0B4F4C; font-weight: 700; font-size: 15px; text-decoration: none; letter-spacing: 0.06em">まず動画で見る</a>
 </div>
 </div>
-<img src="img/team.png" alt="モスグリーンの上着を着た6人の講師のイラスト 胸にCLOUD EDGEのロゴ" style="flex: 1 1 340px; min-width: 0; width: 100%; max-width: 520px; height: auto">
+<div style="flex: 1 1 380px; min-width: 0; max-width: 600px; align-self: center">
+<a href="#video" data-film class="hv" aria-label="入口動画を音声つきで見る（3分44秒）"><video src="video/intro_loop.mp4" poster="img/intro_poster.jpg" muted loop playsinline autoplay preload="metadata"></video><span class="hvp" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 34 34"><path d="M11 6 L29 17 L11 28 Z" fill="#ffffff"></path></svg></span><span class="hvl">▶ 入口動画を見る　3分44秒</span></a>
+<p style="margin: 12px 0 0; font-size: 13px; color: #5B666D; text-align: center">育てた社員がなぜ辞めるのか　金融経済教育で何が変わるのか</p>
+</div>
 </div>
 <div class="tr">
-<div class="trc"><p class="trn"><span class="en gg">9</span><span class="mi tru">年</span></p><p class="trl">投資信託の教育<br>ひとすじ</p></div>
-<div class="trc"><p class="trn"><span class="en gg">1</span><span class="mi tru">万人超</span></p><p class="trl">セミナーの<br>受講者</p></div>
-<div class="trc"><p class="trn"><span class="mi gt trk">勧誘なし</span></p><p class="trl">研修の場は<br>教育だけ</p></div>
+<div class="trc"><p class="trn"><span class="en gg">9</span><span class="mi tru">年</span></p><p class="trl">全国でセミナーを<br>開催してきた実績</p></div>
+<div class="trc"><p class="trn"><span class="en gg">1</span><span class="mi tru">万人超</span></p><p class="trl">これまでの<br>受講者</p></div>
+<div class="trc"><p class="trn"><span class="mi gt trk" style="white-space:nowrap;font-size:clamp(17px,1.9vw,25px)">要点を端的に</span></p><p class="trl">社員の貴重な時間を<br>大切にする講座</p></div>
 </div>
 </div>
 </section>
@@ -657,6 +661,7 @@ document.getElementById('fplay').onclick=start;document.getElementById('fskip').
 document.getElementById('fdoc').onclick=function(){close()};
 v.addEventListener('ended',function(){if(f.classList.contains('on')){if(document.fullscreenElement)document.exitFullscreen();}});
 addEventListener('keydown',function(e){if(e.key==='Escape'&&r.classList.contains('film-open')&&!document.fullscreenElement)close()});
+Array.prototype.forEach.call(document.querySelectorAll('[data-film]'),function(b){b.addEventListener('click',function(e){e.preventDefault();r.classList.add('film-open');f.classList.remove('bye');f.scrollTop=0;start()})});
 if(r.classList.contains('film-open')){seen();v.loop=true;var go=function(){var p=v.play();if(p&&p.catch)p.catch(function(){})};setTimeout(go,2300)}
 })();
 (function(){var sp=document.getElementById('splash'),r=document.documentElement;if(!sp||!r.classList.contains('splash'))return;requestAnimationFrame(function(){requestAnimationFrame(function(){r.classList.add('ready');});});var done=false;function end(){if(done)return;done=true;sp.classList.add('out');setTimeout(function(){r.classList.remove('splash');sp.remove();},820);}sp.addEventListener('click',end);setTimeout(end,2100);})();
