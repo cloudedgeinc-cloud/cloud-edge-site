@@ -40,6 +40,14 @@ function setup() {
   console.log('記録シート：' + ss.getUrl()); console.log(p.getProperty('ANTHROPIC_API_KEY') ? 'APIキー：入っています' : 'APIキー：まだ入っていません');
 }
 
+// 会場用リンク　日付を直して実行すると 合言葉が新しくなり その日の終わりに無効になる
+const PLAY_DAY = '2027-01-26';
+function makePass() {
+  const p = props(), w = Utilities.getUuid().replace(/-/g, '').slice(0, 10);
+  p.setProperties({ PASS: w, PASS_END: String(new Date(PLAY_DAY + 'T23:59:59+09:00').getTime()) });
+  console.log('会場用リンク（' + PLAY_DAY + 'まで）：https://cloud-edge.tokyo/lab/?pass=' + w + '#try');
+}
+
 function doGet() { return out({ ok: true, name: 'SANDBOX LAB' }); }
 const out = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 
@@ -50,7 +58,7 @@ function doPost(e) {
     if (q.act === 'log') { if (!take('log_' + id, 4, 0)) return out({ ok: false, code: 'limit' }); (Array.isArray(q.pair) ? q.pair : []).slice(0, 2).forEach(x => save(id, q, clean(x || {}), '見本')); return out({ ok: true }); }
     if (q.act === 'apply') { mark(id, 18, now()); return out({ ok: true }); }
     if (!['read', 'pair'].includes(q.act)) return out({ ok: false, code: 'act' });
-    const pass = props().getProperty('PASS'), free = pass && q.pass === pass, ip = free ? '' : ipKey(q.ip);  // 会場は同じIPになるので ?pass= 付きのリンクで外せる
+    const pass = props().getProperty('PASS'), free = pass && q.pass === pass && Date.now() < +(props().getProperty('PASS_END') || 0), ip = free ? '' : ipKey(q.ip);  // 会場は同じIPになるので ?pass= 付きのリンクで外せる
     if (ip && ipCount(ip) >= MAX_PER_IP) return out({ ok: false, code: 'limit' });
     if (!take(q.act + '_' + id, q.act === 'pair' ? MAX_IDEA_PER_ID : 3, 1)) return out({ ok: false, code: 'limit' });
     const d = ask(q.act, text(q));
