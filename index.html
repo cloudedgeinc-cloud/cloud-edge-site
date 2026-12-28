@@ -181,6 +181,8 @@ html.film-open #film{display:grid}
 .hero-side .stat:first-child{border-top:0;padding-top:0}
 @media (max-width:860px){.hero{padding:40px 0 56px}.hero .wrap{grid-template-columns:1fr}.panel{padding:34px 26px}.hero-side{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}.hero-side .stat{border-top:0;padding:8px 0}}
 .hero .wrap:has(.hero-film){grid-template-columns:1fr 1fr}
+@media (min-width:861px){.hero .h1{font-size:clamp(28px,3.4vw,46px)}.hero .h1 em{white-space:nowrap}}
+@media (min-width:1001px) and (max-width:1160px){.hd .wrap{gap:14px}.nav{gap:12px;font-size:13px}.hd .btn{white-space:nowrap;padding:10px 14px}}
 .fcard{display:block;width:100%;padding:0;border:0;border-radius:14px;overflow:hidden;background:#fff;color:var(--ink);text-align:left;cursor:pointer;font:inherit;box-shadow:0 30px 60px rgba(60,0,0,.4),0 0 0 3px rgba(228,201,102,.75);transition:transform .2s}
 .fcard:hover{transform:translateY(-3px)}
 .fv{display:block;position:relative;aspect-ratio:1920/950;overflow:hidden}.fv video{display:block;width:100%;height:auto}
