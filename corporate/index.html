@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var nav=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(!location.hash&&!(nav&&nav.type==="back_forward")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("splash");try{if(!localStorage.getItem("ce_corp_film_seen"))document.documentElement.classList.add("film-open")}catch(e){}setTimeout(function(){document.documentElement.classList.remove("splash")},4500)}}catch(e){}</script>
 <style id="splash-css">
-#splash{display:none;position:fixed;inset:0;z-index:200;place-items:center;background:linear-gradient(135deg,#07A6A1 0%,#12BDB7 30%,#5FD6CF 62%,#C9F3EF 100%);overflow:hidden;min-height:100dvh}
+#splash{display:none;position:fixed;inset:0;z-index:200;place-items:center;background:linear-gradient(135deg,#0A3A39 0%,#0B5C59 45%,#0E8C86 100%);overflow:hidden;min-height:100dvh}
 html.splash #splash{display:grid}
 html.splash body{overflow:hidden;height:100vh}
 html.splash body>*:not(#splash){visibility:hidden}
 html.splash.ready body>*:not(#splash){visibility:visible}
 #splash .in{display:grid;justify-items:center;gap:clamp(18px,3vw,30px);transform:translateY(-2vh)}
-#splash .mark{width:clamp(84px,13vw,150px);height:auto;opacity:0;transform:scale(.2);filter:drop-shadow(0 16px 32px rgba(8,60,58,.28));animation:sp-pop .75s cubic-bezier(.3,1.6,.5,1) .18s forwards}
+#splash .mark{width:clamp(84px,13vw,150px);height:auto;opacity:0;transform:scale(.2);filter:drop-shadow(0 16px 32px rgba(0,0,0,.35));animation:sp-pop .75s cubic-bezier(.3,1.6,.5,1) .18s forwards}
 #splash .word{width:clamp(210px,34vw,400px);height:auto;opacity:0;transform:translateY(14px);animation:sp-word .6s ease-out .7s forwards}
 #splash .ring{position:absolute;width:clamp(96px,16vw,180px);aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,255,255,.85);opacity:0;animation:sp-ring .9s ease-out .35s forwards}
 #splash.out{animation:sp-out .8s ease-in-out forwards}
