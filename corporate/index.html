@@ -69,6 +69,36 @@ html{scroll-behavior:smooth}
  .mc{justify-content:center !important}
  [data-lp] .wrap img{margin-left:auto;margin-right:auto}
 }
+.lead{margin:26px 0 0;padding-left:20px;border-left:3px solid #C29A3C}
+.lead1{margin:0;font-size:clamp(24px,3.3vw,42px);line-height:1.4;letter-spacing:.04em}
+.lead2{margin:4px 0 0;font-size:clamp(17px,2vw,24px);line-height:1.6;color:#0B4F4C;letter-spacing:.08em}
+.lead2b{margin-left:.5em}
+.sub{margin:20px 0 0;max-width:620px;font-size:clamp(16px,1.5vw,19px);font-weight:500;color:#12302E;line-height:1.9}
+.tr{margin-top:40px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.trc{padding:18px 20px;border-radius:14px;background:#ffffff;border:1px solid #CFE9E5;box-shadow:0 12px 30px rgba(11,79,76,.07);display:flex;align-items:center;gap:16px;text-align:left}
+.trn{margin:0;white-space:nowrap;line-height:1}
+.trn .en{font-size:clamp(44px,5.4vw,64px);font-weight:600}
+.tru{font-size:clamp(15px,1.7vw,20px);margin-left:4px}
+.trk{font-size:clamp(20px,2.6vw,30px);line-height:1.6}
+.trl{margin:0;font-size:clamp(12px,1.25vw,15px);font-weight:700;color:#12302E;line-height:1.5}
+.cb{display:grid;grid-template-columns:9.5em minmax(0,1fr) 5.2em;align-items:center;gap:12px;font-size:14px;font-weight:700;padding:5px 0}
+.cbt{height:14px;border-radius:7px;background:#E3F1EF;overflow:hidden}
+.cbt i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#0B4F4C,#0FA8A3)}
+.cbv{text-align:right;white-space:nowrap}.cbv .en{font-size:26px;font-weight:600}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media (max-width:900px){.g3{grid-template-columns:minmax(0,1fr)}}
+.zc{flex:1 1 440px;padding:26px 28px;display:flex;gap:22px;align-items:center}
+.zn{font-size:clamp(72px,8.4vw,108px);font-weight:600;line-height:.9;white-space:nowrap}
+.zt{margin:0 0 6px;font-size:21px;line-height:1.5}.zd{margin:0 0 8px;font-size:15px;color:#46515A}.zs{margin:0;font-size:11px;color:#5B666D}
+@media (max-width:600px){
+ .lead{padding-left:0;border-left:0;margin-top:20px}
+ .lead:before{content:"";display:block;width:44px;height:2px;margin:0 auto 14px;background:linear-gradient(90deg,#8A6A1E,#C29A3C)}
+ .lead2b{display:block;margin-left:0}
+ .tr{gap:8px;margin-top:30px}
+ .trc{flex-direction:column;gap:8px;padding:14px 6px;text-align:center}
+ .zc{flex-direction:column;align-items:flex-start;gap:10px}
+ .cb{grid-template-columns:7.2em minmax(0,1fr) 4.6em;gap:8px;font-size:12px}.cbv .en{font-size:21px}
+}
 a{color:#0B6B66}a:hover{color:#0A4A48}
 input,select,textarea{font:inherit}
 input:focus,select:focus,textarea:focus,a:focus-visible{outline:3px solid #0FA8A3;outline-offset:2px}
@@ -123,8 +153,11 @@ input:focus,select:focus,textarea:focus,a:focus-visible{outline:3px solid #0FA8A
 <div style="flex: 1.3 1 520px">
 <p class="eb"><span><span class="nw">経営者の皆さまへ</span>　<span class="nw">職域の金融経済教育</span></span></p>
 <h1 class="mi" style="margin: 0; font-size: clamp(40px,6.4vw,88px); line-height: 1.25; letter-spacing: 0.04em"><span class="nw">奪い合いから</span><br><span class="gt nw">創り合いへ</span></h1>
-<p class="mi" style="margin: 22px 0 0; font-size: clamp(18px,2.2vw,28px); line-height: 1.6"><span class="nw">社員と同じ方向を向く</span><span class="nw">経営のための</span> <span class="nw">金融経済教育</span></p>
-<p style="margin: 18px 0 0; max-width: 620px; font-size: 16px; color: #46515A"><span class="ph">給与を上げても</span> <span class="ph">社員の不安は消えない</span>　<span class="ph">その理由と</span> <span class="ph">社員と同じ方向を向くために</span> <span class="ph">経営者ができることを</span> <span class="ph">お伝えします</span></p>
+<div class="lead">
+<p class="mi lead1"><span class="nw">社員と<span class="gg">同じ方向</span>を向く</span></p>
+<p class="mi lead2"><span class="nw">経営のための</span><span class="nw lead2b">金融経済教育</span></p>
+</div>
+<p class="sub"><span class="ph">育てた社員が辞めていく</span> <span class="ph">その理由と</span> <span class="ph">経営者にできることを</span> <span class="ph">データでお伝えします</span></p>
 <div class="mc" style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 14px">
 <a href="#contact" style="display: inline-block; padding: 16px 30px; border-radius: 6px; background: #0B4F4C; color: #ffffff; font-weight: 700; font-size: 15px; text-decoration: none; letter-spacing: 0.06em">資料請求・お問い合わせ　→</a>
 <a href="#video" style="display: inline-block; padding: 15px 30px; border-radius: 6px; border: 1px solid #0B4F4C; color: #0B4F4C; font-weight: 700; font-size: 15px; text-decoration: none; letter-spacing: 0.06em">まず動画で見る</a>
@@ -132,10 +165,10 @@ input:focus,select:focus,textarea:focus,a:focus-visible{outline:3px solid #0FA8A
 </div>
 <img src="img/team.png" alt="モスグリーンの上着を着た6人の講師のイラスト 胸にCLOUD EDGEのロゴ" style="flex: 1 1 340px; min-width: 0; width: 100%; max-width: 520px; height: auto">
 </div>
-<div class="mc" style="margin-top: 36px; padding-top: 18px; border-top: 1px solid #CFE9E5; display: flex; flex-wrap: wrap; gap: 14px 44px; font-size: 14px; color: #46515A">
-<span><span class="en gg" style="font-size: 30px; font-weight: 600; margin-right: 6px">9</span>年 投資信託の教育に取り組む</span>
-<span style="align-self: center">全国の講師陣が 初級編と中級編を開催</span>
-<span style="align-self: center">研修の場では 勧誘しません</span>
+<div class="tr">
+<div class="trc"><p class="trn"><span class="en gg">9</span><span class="mi tru">年</span></p><p class="trl">投資信託の教育<br>ひとすじ</p></div>
+<div class="trc"><p class="trn"><span class="en gg">1</span><span class="mi tru">万人超</span></p><p class="trl">セミナーの<br>受講者</p></div>
+<div class="trc"><p class="trn"><span class="mi gt trk">勧誘なし</span></p><p class="trl">研修の場は<br>教育だけ</p></div>
 </div>
 </div>
 </section>
@@ -145,16 +178,82 @@ input:focus,select:focus,textarea:focus,a:focus-visible{outline:3px solid #0FA8A
 <div class="mc" style="display: flex; flex-wrap: wrap; gap: 16px 40px; align-items: flex-end; justify-content: space-between">
 <div style="flex: 1 1 480px">
 <p data-reveal class="eb">こんなお悩みはありませんか</p>
-<h2 data-reveal class="mi h2">社員のために手を打っているのに<br><span class="gt">手応えがない</span></h2>
+<h2 data-reveal class="mi h2"><span class="nw">せっかく育てた社員が</span><br><span class="gt nw">数年で辞めていく</span></h2>
 </div>
 <img data-reveal src="img/pair_q.png" alt="首をかしげて考え込む2人の社員のイラスト" style="flex: 0 1 112px; width: 112px; height: auto">
 </div>
 <div data-seq style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 16px">
-<div data-step class="card" style="flex: 1 1 440px; padding: 24px 28px; display: flex; gap: 18px; align-items: flex-start"><span class="en gt" style="font-size: 40px; font-weight: 600; line-height: 1">1</span><div><p class="mi" style="margin: 0 0 4px; font-size: 22px; line-height: 1.5">昇給しても 将来への不安が消えない</p><p style="margin: 0; font-size: 14px; color: #46515A"><span class="ph">額面は増えても</span> <span class="ph">手取りと老後の見通しが分からないまま</span></p></div></div>
-<div data-step class="card" style="flex: 1 1 440px; padding: 24px 28px; display: flex; gap: 18px; align-items: flex-start"><span class="en gt" style="font-size: 40px; font-weight: 600; line-height: 1">2</span><div><p class="mi" style="margin: 0 0 4px; font-size: 22px; line-height: 1.5">採用で 条件の良い会社に競り負ける</p><p style="margin: 0; font-size: 14px; color: #46515A"><span class="ph">給与額だけの勝負では</span> <span class="ph">選ばれる理由をつくりにくい</span></p></div></div>
-<div data-step class="card" style="flex: 1 1 440px; padding: 24px 28px; display: flex; gap: 18px; align-items: flex-start"><span class="en gt" style="font-size: 40px; font-weight: 600; line-height: 1">3</span><div><p class="mi" style="margin: 0 0 4px; font-size: 22px; line-height: 1.5">経営の想いが 現場まで届かない</p><p style="margin: 0; font-size: 14px; color: #46515A"><span class="ph">会社の利益と自分の給与が</span> <span class="ph">別のものに見えている</span></p></div></div>
-<div data-step class="card" style="flex: 1 1 440px; padding: 24px 28px; display: flex; gap: 18px; align-items: flex-start"><span class="en gt" style="font-size: 40px; font-weight: 600; line-height: 1">4</span><div><p class="mi" style="margin: 0 0 4px; font-size: 22px; line-height: 1.5">制度を入れても 使われていない</p><p style="margin: 0; font-size: 14px; color: #46515A"><span class="ph">確定拠出年金やiDeCoの案内が</span> <span class="ph">一度きりで終わっている</span></p></div></div>
+<div data-step class="card" style="flex: 1 1 440px; padding: 24px 28px; display: flex; gap: 18px; align-items: flex-start"><span class="en gt" style="font-size: 44px; font-weight: 600; line-height: 1">1</span><div><p class="mi" style="margin: 0 0 4px; font-size: 22px; line-height: 1.5">育てた社員が 数年で辞めていく</p><p style="margin: 0; font-size: 15px; color: #46515A"><span class="ph">仕事を覚えて</span> <span class="ph">これからという時に</span> <span class="ph">退職の話が出る</span></p></div></div>
+<div data-step class="card" style="flex: 1 1 440px; padding: 24px 28px; display: flex; gap: 18px; align-items: flex-start"><span class="en gt" style="font-size: 44px; font-weight: 600; line-height: 1">2</span><div><p class="mi" style="margin: 0 0 4px; font-size: 22px; line-height: 1.5">採用しても 定着しない</p><p style="margin: 0; font-size: 15px; color: #46515A"><span class="ph">採用と教育にかけた費用を</span> <span class="ph">回収する前に</span> <span class="ph">人が入れ替わる</span></p></div></div>
+<div data-step class="card" style="flex: 1 1 440px; padding: 24px 28px; display: flex; gap: 18px; align-items: flex-start"><span class="en gt" style="font-size: 44px; font-weight: 600; line-height: 1">3</span><div><p class="mi" style="margin: 0 0 4px; font-size: 22px; line-height: 1.5">昇給しても 引き止めきれない</p><p style="margin: 0; font-size: 15px; color: #46515A"><span class="ph">給与額の勝負では</span> <span class="ph">より条件の良い会社に</span> <span class="ph">競り負ける</span></p></div></div>
+<div data-step class="card" style="flex: 1 1 440px; padding: 24px 28px; display: flex; gap: 18px; align-items: flex-start"><span class="en gt" style="font-size: 44px; font-weight: 600; line-height: 1">4</span><div><p class="mi" style="margin: 0 0 4px; font-size: 22px; line-height: 1.5">辞める本当の理由が 見えない</p><p style="margin: 0; font-size: 15px; color: #46515A"><span class="ph">面談では出てこない本音が</span> <span class="ph">退職の時に</span> <span class="ph">はじめて分かる</span></p></div></div>
 </div>
+</div>
+</section>
+
+<section style="padding: 44px 0 56px; background: linear-gradient(180deg,#ffffff,#EEF8F6)">
+<div class="wrap">
+<p data-reveal class="eb">その流出は いくらの損失か</p>
+<h2 data-reveal class="mi h2"><span class="nw">1人が2年で辞めると</span><br><span class="nw">会社は</span><span class="gg nw">およそ800万円を</span><span class="nw">失います</span></h2>
+<div style="margin-top: 30px; display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+<div data-reveal class="card" style="flex: 1 1 300px; padding: 28px; background: linear-gradient(150deg,#0E2A2A 0%,#0A4A48 55%,#0A7A76 100%); color: #ffffff; border-color: #0A4A48">
+<p style="margin: 0 0 6px; font-size: 13px; letter-spacing: .16em; color: #F0D48A; font-weight: 700">大卒の3年以内離職率</p>
+<div class="en" style="font-size: clamp(88px,11vw,136px); font-weight: 600; line-height: 0.9; color: #F0D48A"><span data-count="31.2" data-dec="1">31.2</span><span style="font-size: 0.34em">%</span></div>
+<p class="mi" style="margin: 14px 0 8px; font-size: 22px; line-height: 1.55">3人に1人が<br>3年以内に辞めています</p>
+<p style="margin: 0 0 10px; font-size: 15px; color: #CDEDEB"><span class="ph">30人未満の事業所では</span> <span class="ph">5割を超えます</span></p>
+<p style="margin: 0; font-size: 11px; color: #9DC9C5"><span class="ph">厚生労働省</span> <span class="ph">新規学卒就職者の離職状況</span> <span class="ph">（2023年3月卒業者）</span></p>
+</div>
+<div data-reveal data-delay="1" class="card" style="flex: 1.5 1 420px; padding: 28px">
+<p style="margin: 0 0 4px; font-size: 13px; letter-spacing: .16em; color: #8A6A1E; font-weight: 700">新卒1人に 入社から2年でかかる費用の概算</p>
+<p style="margin: 0 0 16px"><span class="en gt" style="font-size: clamp(64px,8vw,96px); font-weight: 600; line-height: 1">818</span><span class="mi" style="font-size: 24px; margin-left: 6px">万円</span></p>
+<div class="cb"><span class="cbl">採用の費用</span><span class="cbt"><i style="width: 15%"></i></span><span class="cbv"><b class="en">94</b> 万円</span></div>
+<div class="cb"><span class="cbl">2年分の給与</span><span class="cbt"><i style="width: 100%"></i></span><span class="cbv"><b class="en">630</b> 万円</span></div>
+<div class="cb"><span class="cbl">社会保険の会社負担</span><span class="cbt"><i style="width: 15%"></i></span><span class="cbv"><b class="en">94</b> 万円</span></div>
+<p style="margin: 14px 0 0; font-size: 15px; color: #12302E; font-weight: 700"><span class="ph">賞与</span> <span class="ph">研修費</span> <span class="ph">教える先輩の時間は</span> <span class="ph">この外にあります</span></p>
+<p style="margin: 8px 0 0; font-size: 11px; color: #5B666D"><span class="ph">当社概算</span> <span class="ph">採用の費用は就職みらい研究所 就職白書2020の1人あたり平均93.6万円</span> <span class="ph">給与は厚生労働省 令和7年賃金構造基本統計調査の大卒新規学卒者 月26.23万円の24か月分</span> <span class="ph">社会保険の会社負担は給与の15%と仮定</span> <span class="ph">会社ごとに異なります</span></p>
+</div>
+</div>
+<p data-reveal class="mi" style="margin: 24px 0 0; font-size: clamp(19px,2.3vw,27px); line-height: 1.6"><span class="ph">戦力になる前の流出は</span> <span class="ph">費用だけでなく</span> <span class="ph"><span class="gt">会社全体の生産性</span>を下げます</span></p>
+</div>
+</section>
+
+<section style="padding: 56px 0">
+<div class="wrap">
+<p data-reveal class="eb">なぜ辞めるのか　いまの若手を見ると</p>
+<h2 data-reveal class="mi h2"><span class="nw">求めているのは</span> <span class="nw">高い給与より</span><br><span class="gt nw">将来の見通し</span><span class="nw">です</span></h2>
+<div style="margin-top: 30px; display: flex; flex-wrap: wrap; gap: 20px">
+<div data-reveal class="card zc"><div class="en gt zn"><span data-count="51.9" data-dec="1">51.9</span><span style="font-size: 0.34em">%</span></div><div><p class="mi zt">会社選びで<br>「安定している会社」を重視</p><p class="zd"><span class="ph">7年連続の1位</span> <span class="ph">はじめて5割を超えました</span></p><p class="zs"><span class="ph">マイナビ</span> <span class="ph">2026年卒大学生就職意識調査</span></p></div></div>
+<div data-reveal data-delay="1" class="card zc"><div class="en gt zn"><span data-count="39.4" data-dec="1">39.4</span><span style="font-size: 0.34em">%</span></div><div><p class="mi zt">学生のうちから<br>老後のお金が足りないと不安</p><p class="zd"><span class="ph">入社する前から</span> <span class="ph">将来のお金を心配しています</span></p><p class="zs"><span class="ph">マイナビ</span> <span class="ph">2025年卒大学生活動実態調査</span> <span class="ph">（9月）</span></p></div></div>
+</div>
+<p data-reveal class="mi" style="margin: 26px 0 0; padding: 22px 28px; border-radius: 14px; background: #EEF8F6; border: 1px solid #CFE9E5; font-size: clamp(18px,2.2vw,26px); line-height: 1.6"><span class="ph">この会社にいて</span> <span class="ph">自分の将来は大丈夫か</span> <span class="ph">その答えが見えないと</span> <span class="ph">人は次の会社を探します</span></p>
+</div>
+</section>
+
+<section style="padding: 20px 0 60px">
+<div class="wrap">
+<p data-reveal class="eb">では 社員は会社に何を望んでいるのか</p>
+<h2 data-reveal class="mi h2"><span class="nw">お金を学べる場が</span><br><span class="gt nw">会社に残る理由</span><span class="nw">になります</span></h2>
+<div class="g3" style="margin-top: 30px">
+<div data-reveal data-delay="0" class="card" style="flex: 1 1 300px; padding: 28px">
+<div class="en gt" style="font-size: clamp(84px,10vw,128px); font-weight: 600; line-height: 0.9"><span data-count="79.1" data-dec="1">79.1</span><span style="font-size: 0.34em">%</span></div>
+<p class="mi" style="margin: 14px 0 8px; font-size: 21px; line-height: 1.55">資産形成の研修がある会社は<br>志望度が高まると答えた学生</p>
+<p style="margin: 0 0 10px; font-size: 14px; color: #46515A"><span class="ph">福利厚生としての学びが</span> <span class="ph">選ばれる理由になります</span></p>
+<p style="margin: 0; font-size: 11px; color: #5B666D"><span class="ph">金融庁の大学生向け授業ほかのアンケート</span><span class="ph">（J-FLEC講演資料</span> <span class="ph">2024年11月）</span></p>
+</div>
+<div data-reveal data-delay="1" class="card" style="flex: 1 1 300px; padding: 28px">
+<div class="en gt" style="font-size: clamp(84px,10vw,128px); font-weight: 600; line-height: 0.9"><span data-count="36" data-dec="0">36</span><span style="font-size: 0.34em">%</span></div>
+<p class="mi" style="margin: 14px 0 8px; font-size: 21px; line-height: 1.55">お金のことが原因で<br>仕事に集中できない従業員</p>
+<p style="margin: 0 0 10px; font-size: 14px; color: #46515A"><span class="ph">不安は</span> <span class="ph">生産性の問題でもあります</span></p>
+<p style="margin: 0; font-size: 11px; color: #5B666D"><span class="ph">野村證券</span> <span class="ph">第5回ファイナンシャル・ウェルネス調査</span><span class="ph">（2025年）</span></p>
+</div>
+<div data-reveal data-delay="2" class="card" style="flex: 1 1 300px; padding: 28px">
+<div class="en gg" style="font-size: clamp(84px,10vw,128px); font-weight: 600; line-height: 0.9"><span data-count="11.9" data-dec="1">11.9</span><span style="font-size: 0.34em">%</span></div>
+<p class="mi" style="margin: 14px 0 8px; font-size: 21px; line-height: 1.55">確定拠出年金の継続教育を<br>継続的に受けた加入者</p>
+<p style="margin: 0 0 10px; font-size: 14px; color: #46515A"><span class="ph">求められているのに</span> <span class="ph">届いていません</span></p>
+<p style="margin: 0; font-size: 11px; color: #5B666D"><span class="ph">J-FLEC講演資料</span><span class="ph">（2024年11月）</span></p>
+</div>
+</div>
+<p data-reveal class="mi" style="margin: 28px 0 0; padding: 22px 28px; border-radius: 14px; background: linear-gradient(120deg,#0E2A2A,#0A4A48 55%,#0A7A76); color: #ffffff; font-size: clamp(18px,2.2vw,26px); line-height: 1.6"><span class="ph">望まれているのに</span> <span class="ph">届いていない</span> <span class="ph">そこで</span> <span class="ph"><span style="color:#F0D48A">社内で金融経済教育を実行すると</span></span></p>
 </div>
 </section>
 
@@ -179,7 +278,7 @@ input:focus,select:focus,textarea:focus,a:focus-visible{outline:3px solid #0FA8A
 </div></div>
 <div>
 <div data-beat>
-<p class="eb">いま 多くの会社で</p>
+<p class="eb">ここまでをまとめると　いま多くの会社で</p>
 <p class="mi" style="margin: 0 0 16px; font-size: clamp(28px,3.6vw,44px); line-height: 1.5">給与は<br>奪い合う固定費に<br>なっています</p>
 <p style="margin: 0; font-size: 16px; color: #46515A"><span class="ph">会社の利益は限られたパイ</span>　<span class="ph">給与を増やせば利益が減る</span>　<span class="ph">経営者と社員が</span> <span class="ph">向かい合って引っ張り合う構図です</span></p>
 </div>
@@ -207,34 +306,6 @@ input:focus,select:focus,textarea:focus,a:focus-visible{outline:3px solid #0FA8A
 </div>
 </section>
 
-
-<section style="padding: 44px 0 60px">
-<div class="wrap">
-<p data-reveal class="eb">データで見る いま起きていること</p>
-<h2 data-reveal class="mi h2">お金の不安は 個人の問題ではなく<br><span class="gt">経営の問題</span>です</h2>
-<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 20px">
-<div data-reveal data-delay="0" class="card" style="flex: 1 1 300px; padding: 28px">
-<div class="en gt" style="font-size: clamp(84px,10vw,128px); font-weight: 600; line-height: 0.9"><span data-count="36" data-dec="0">36</span><span style="font-size: 0.34em">%</span></div>
-<p class="mi" style="margin: 14px 0 8px; font-size: 21px; line-height: 1.55">お金のことが原因で<br>仕事に集中できない従業員</p>
-<p style="margin: 0 0 10px; font-size: 14px; color: #46515A"><span class="ph">不安は</span> <span class="ph">生産性の問題でもあります</span></p>
-<p style="margin: 0; font-size: 11px; color: #5B666D"><span class="ph">野村證券</span> <span class="ph">第5回ファイナンシャル・ウェルネス調査</span><span class="ph">（2025年）</span></p>
-</div>
-<div data-reveal data-delay="1" class="card" style="flex: 1 1 300px; padding: 28px">
-<div class="en gt" style="font-size: clamp(84px,10vw,128px); font-weight: 600; line-height: 0.9"><span data-count="79.1" data-dec="1">79.1</span><span style="font-size: 0.34em">%</span></div>
-<p class="mi" style="margin: 14px 0 8px; font-size: 21px; line-height: 1.55">資産形成の研修がある会社は<br>志望度が高まると答えた学生</p>
-<p style="margin: 0 0 10px; font-size: 14px; color: #46515A"><span class="ph">学びの場は</span> <span class="ph">採用の武器になります</span></p>
-<p style="margin: 0; font-size: 11px; color: #5B666D"><span class="ph">金融庁の大学生向け授業ほかのアンケート</span><span class="ph">（J-FLEC講演資料</span> <span class="ph">2024年11月）</span></p>
-</div>
-<div data-reveal data-delay="2" class="card" style="flex: 1 1 300px; padding: 28px">
-<div class="en gg" style="font-size: clamp(84px,10vw,128px); font-weight: 600; line-height: 0.9"><span data-count="11.9" data-dec="1">11.9</span><span style="font-size: 0.34em">%</span></div>
-<p class="mi" style="margin: 14px 0 8px; font-size: 21px; line-height: 1.55">確定拠出年金の継続教育を<br>継続的に受けた加入者</p>
-<p style="margin: 0 0 10px; font-size: 14px; color: #46515A"><span class="ph">求められているのに</span> <span class="ph">届いていません</span></p>
-<p style="margin: 0; font-size: 11px; color: #5B666D"><span class="ph">J-FLEC講演資料</span><span class="ph">（2024年11月）</span></p>
-</div>
-</div>
-<p data-reveal class="mi" style="margin: 28px 0 0; padding: 22px 28px; border-radius: 14px; background: linear-gradient(120deg,#0E2A2A,#0A4A48 55%,#0A7A76); color: #ffffff; font-size: clamp(18px,2.2vw,26px); line-height: 1.6">止まっている理由は 意欲ではなく「伝え方」と「手間」　ここを外部の教育者が担えます</p>
-</div>
-</section>
 
 <section id="merit" style="padding: 60px 0">
 <div class="wrap">
@@ -464,6 +535,7 @@ input:focus,select:focus,textarea:focus,a:focus-visible{outline:3px solid #0FA8A
 <div style="max-width: 1120px; margin: 0 auto">
 <img src="../img/brand/ce_gold_white.png" alt="CLOUD EDGE" style="height:30px;width:auto;display:block;margin:0 0 18px">
 <p style="margin: 0 0 6px"><span class="ph">出典</span>　<span class="ph">野村證券</span> <span class="ph">第5回ファイナンシャル・ウェルネス調査</span><span class="ph">（2025年）</span>　<span class="ph">J-FLEC講演資料</span><span class="ph">（2024年11月）</span>　<span class="ph">金融庁資料</span>　<span class="ph">厚生労働省</span><span class="ph">（iDeCo拠出限度額の改正）</span></p>
+<p style="margin: 0 0 6px"><span class="ph">厚生労働省 新規学卒就職者の離職状況</span> <span class="ph">厚生労働省 賃金構造基本統計調査</span> <span class="ph">就職みらい研究所 就職白書2020</span> <span class="ph">マイナビ 大学生就職意識調査ほか</span></p>
 <p style="margin: 0 0 6px"><span class="ph">試算や数値は将来の成果を約束するものではありません</span>　<span class="ph">本ページは特定の金融商品の勧誘を目的としたものではありません</span></p>
 <p style="margin: 0"><span class="ph">©</span> <span class="ph">株式会社CLOUD</span> <span class="ph">EDGE</span></p>
 </div>
