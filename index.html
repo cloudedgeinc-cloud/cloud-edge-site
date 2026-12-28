@@ -90,7 +90,7 @@ html.splash body{overflow:hidden;height:100vh}
 <header class="hd">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="CLOUD EDGE トップへ">
-      <img src="img/brand/ce_gold_dark.png" alt="CLOUD EDGE" style="height:34px;width:auto">
+      <img src="img/brand/ce_gold_dark.png" alt="CLOUD EDGE" width="183" height="34" style="height:34px;width:183px">
       <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4c966"/><stop offset=".55" stop-color="#c7a22e"/><stop offset="1" stop-color="#a8861a"/></linearGradient></defs></svg>
     </a>
     <nav class="nav" aria-label="ページ内">
@@ -171,7 +171,7 @@ html.splash body{overflow:hidden;height:100vh}
 .card .src{display:block;margin-top:12px;font-size:11px;color:var(--mute)}
 .card .ill{position:absolute;right:18px;top:18px;width:52px;height:52px;object-fit:contain;opacity:.9}
 .reality .pointbar{margin-top:30px}
-@media (max-width:860px){.sec{padding:60px 0}.cards{grid-template-columns:1fr}}
+@media (max-width:860px){.sec{padding:60px 0}.cards{grid-template-columns:1fr}.wrap>*,.wrap>*>*,.wrap>*>*>*{min-width:0;max-width:100%}}
 </style>
 <section class="sec reality" id="reality">
   <div class="wrap">
@@ -234,7 +234,7 @@ html.splash body{overflow:hidden;height:100vh}
 .chap:hover{transform:translateY(-4px)}
 .chap::after{content:"";position:absolute;right:0;bottom:0;width:52px;height:52px;background:url("data:image/svg+xml;utf8,<svg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 56 56%27><defs><linearGradient id=%27g%27 x1=%270%27 y1=%271%27 x2=%271%27 y2=%270%27><stop offset=%270%27 stop-color=%27%23a8861a%27/><stop offset=%27.55%27 stop-color=%27%23c7a22e%27/><stop offset=%271%27 stop-color=%27%23e4c966%27/></linearGradient></defs><polygon points=%2756,0 56,56 0,56%27 fill=%27url(%23g)%27/><g transform=%27translate(26,24) scale(.3)%27 fill=%27%23fff%27><polygon points=%2762,2 8,58 36,54%27/><polygon points=%2744,46 84,38 30,98%27/></g></svg>") no-repeat;background-size:52px 52px}
 .chap .ico{height:88px;display:grid;place-items:start}
-.chap .ico img{height:88px;width:auto;object-fit:contain}
+.chap .ico img{height:88px;width:88px;object-fit:contain}
 .chap .n{font-family:var(--min);font-size:12px;letter-spacing:.3em;color:var(--gold-d);font-weight:600}
 .chap .n b{display:block;font-family:var(--disp);font-size:40px;line-height:1;letter-spacing:0;background:var(--grad-red);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:2px}
 .chap h3{font-size:19px;font-weight:900;line-height:1.35}
@@ -245,9 +245,9 @@ html.splash body{overflow:hidden;height:100vh}
 .get{position:relative;padding:34px 26px 28px;border-radius:8px;background:#fff;border:1px solid var(--line);text-align:center;display:grid;gap:8px;justify-items:center}
 .get .badge{position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;background:var(--grad-red);color:#fff;display:grid;place-items:center;font-family:var(--disp);font-weight:900;font-size:15px;box-shadow:0 6px 14px rgba(216,27,35,.3)}
 .get .ox{display:flex;gap:14px;align-items:center;height:92px}
-.get .ox img{height:72px}
+.get .ox img{height:72px;width:72px}
 .get .ox b{font-family:var(--disp);font-size:14px;color:var(--mute)}
-.get img.one{height:92px;width:auto}
+.get img.one{height:92px;width:92px}
 .get h3{font-size:19px;font-weight:900}
 .get p{margin:0;font-size:14px;color:var(--mute);max-width:24em}
 .gets-h{margin-top:72px;text-align:center}
@@ -419,7 +419,7 @@ html.splash body{overflow:hidden;height:100vh}
 .step h3{font-size:22px;font-weight:900;margin-top:6px}
 .step .big{font-family:var(--disp);font-weight:700;font-size:15px;color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 16px}
 .step p{margin:0;font-size:14px;color:#e8dcdc;max-width:26em;line-height:1.8}
-.step .ico{height:54px;width:auto;filter:brightness(0) invert(1);opacity:.9}
+.step .ico{height:54px;width:54px;object-fit:contain;filter:brightness(0) invert(1);opacity:.9}
 .flow .after{margin-top:48px;display:flex;flex-wrap:wrap;justify-content:center;gap:12px 28px;font-size:14px;color:#e8dcdc}
 .flow .after b{color:var(--gold-l)}
 @media (max-width:860px){.steps{grid-template-columns:1fr;gap:40px}.steps::before{display:none}}
@@ -576,8 +576,8 @@ html.splash body{overflow:hidden;height:100vh}
 .corp-side .vcap{font-size:13px;color:var(--mute);display:grid;gap:4px;line-height:1.6}
 .corp-side .vcap b{color:#0A4A48;font-size:13px}
 .corp .ill{display:flex;align-items:flex-end;gap:10px}
-.corp .ill img.b{height:124px;width:auto}
-.corp .ill img.p{height:142px;width:auto}
+.corp .ill img.b{height:124px;width:137px}
+.corp .ill img.p{height:142px;width:85px}
 .lab{display:grid;grid-template-columns:auto 1fr auto;gap:18px 32px;align-items:center;margin-top:28px;padding:22px 28px;border-radius:14px;color:#fff;text-decoration:none;background:linear-gradient(110deg,#0E2A2A 0%,#0A4A48 50%,#0A7A76 100%);box-shadow:0 14px 32px rgba(10,74,72,.26);transition:transform .15s,box-shadow .15s}
 .lab:hover{transform:translateY(-1px);box-shadow:0 18px 38px rgba(10,74,72,.34)}
 .lab .k{font-family:var(--disp);font-size:11px;letter-spacing:.14em;color:#E9C56A;font-weight:700}
@@ -586,7 +586,7 @@ html.splash body{overflow:hidden;height:100vh}
 .lab .d{font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.9);margin:0;border-left:1px solid rgba(255,255,255,.25);padding-left:28px}
 .lab .d b{color:#E9C56A;font-weight:700}
 .lab .go{white-space:nowrap;font-family:var(--disp);font-weight:700;font-size:14px;padding:11px 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);color:#fff}
-@media (max-width:860px){.corp-grid{grid-template-columns:1fr;gap:22px}.corp-card{padding:26px 22px}.corp .under{grid-template-columns:1fr;justify-items:center;text-align:center}.corp .ill img.b{height:120px}.corp .ill img.p{height:136px}.lab{grid-template-columns:1fr;gap:14px;padding:22px}.lab .d{border-left:0;padding-left:0}.lab .t{white-space:normal}}
+@media (max-width:860px){.corp-grid{grid-template-columns:1fr;gap:22px}.corp-card{padding:26px 22px}.corp .under{grid-template-columns:1fr;justify-items:center;text-align:center}.corp .ill img.b{height:120px;width:133px}.corp .ill img.p{height:136px;width:82px}.corp-grid>*,.corp-side>*,.corp .under>*,.corp .ill{min-width:0;max-width:100%}.lab{grid-template-columns:1fr;gap:14px;padding:22px}.lab .d{border-left:0;padding-left:0}.lab .t{white-space:normal}}
 </style>
 <section class="sec corp" id="corp">
   <div class="wrap">
@@ -766,7 +766,7 @@ html.splash body{overflow:hidden;height:100vh}
 <footer class="ft">
   <div class="wrap">
     <div>
-      <a class="logo" href="#top" aria-label="CLOUD EDGE"><img src="img/brand/ce_gold_white.png" alt="CLOUD EDGE" style="height:36px;width:auto"></a>
+      <a class="logo" href="#top" aria-label="CLOUD EDGE"><img src="img/brand/ce_gold_white.png" alt="CLOUD EDGE" width="194" height="36" style="height:36px;width:194px"></a>
       <p style="margin-top:14px">日本に適正な投資信託教育の機会をつくり、各家庭でお金の教育を受けられる社会を実現する。</p>
     </div>
     <div>
