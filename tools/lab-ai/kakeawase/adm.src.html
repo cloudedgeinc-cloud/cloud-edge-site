@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>SANDBOX 掛け合わせ台</title>
+<meta name="claude:search" content="SANDBOX LABの主宰者が使う 掛け合わせの作業台。本業とαを自由に打ち込むと AIが本業×α×AIのマーケティング案を3つ出す。αはガチャを回しても決められる。αをいくつも並べたり AIに任せたり 案を保存して見返したりできる。ティファニーブルーのグラデーションと金。アイディア出し 大喜利 ブレスト 管理画面。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#062C31);--ink:light-dark(#0A2E33,#EAF8F6);--sub:light-dark(#46515A,#A9CBCA);--moss:light-dark(#07666C,#7FE0DA);--line:light-dark(#CFE9E5,#1C5A5F);--mist:light-dark(#EBFAF8,#0A3D43);--card:light-dark(#fff,#0A383E);--gold:light-dark(#80601A,#F0D48A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 "Noto Sans JP","Hiragino Sans",sans-serif;word-break:keep-all;overflow-wrap:anywhere;line-break:strict;overflow-x:clip}
+h1,h2,h3,p,dl,dd{margin:0}.mi{font-family:Georgia,"Hiragino Mincho ProN","Noto Serif JP",serif;font-weight:700;line-height:1.45;text-wrap:balance}
+.w{max-width:1160px;margin:0 auto;padding:0 clamp(16px,3vw,28px)}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px}button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid #0ABAB5;outline-offset:2px}
+.tl{padding:6px 8px;color:var(--moss);text-decoration:underline;font-size:15px}.bt{min-height:52px;padding:12px 26px;border-radius:8px;font-weight:700;background:#07666C;color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:radial-gradient(120% 130% at 50% 0%,#3CCFC8 0%,#0A9DA0 48%,#04515A 100%);color:#fff;padding:22px 0 34px}
+.br{display:flex;align-items:center;gap:12px;font:600 24px/1 "Cormorant Garamond",serif;letter-spacing:.08em}.br svg{width:40px;height:44px}
+header h1{margin:22px 0 20px;font-size:clamp(27px,4.4vw,44px)}
+.fm{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.25fr) 28px auto;gap:8px 10px;align-items:start}.fm>i{font:600 34px/56px "Cormorant Garamond",serif;text-align:center;color:#FFF1BE}
+.fd{background:#fff;color:#0A2E33;border-radius:12px;padding:10px 14px 12px;box-shadow:0 14px 34px rgba(0,50,55,.22)}.fd label{display:block;font-size:14px;font-weight:700;color:#80601A}.fd input{width:100%;border:0;outline:0;background:none;font-size:19px;font-weight:700;min-height:40px;padding:0}.fd input::placeholder{color:#7C8B90;font-weight:400;font-size:16px}.fd:focus-within{box-shadow:0 0 0 3px #F0D48A}
+.fm{align-items:start}.ai{background:linear-gradient(135deg,#FFF1BE,#D3A440);color:#3A2A05;border-radius:12px;font:600 30px/1 "Cormorant Garamond",serif;padding:22px 24px;height:74px}
+#as{display:flex;flex-wrap:wrap;gap:6px}#as button{min-height:36px;padding:4px 12px;border-radius:18px;background:#07666C;color:#fff;font-size:15px;font-weight:700}.gc{display:flex;gap:10px;align-items:center;margin-top:8px;padding-top:10px;border-top:1px solid #D5EAE7}#gz{flex:none;min-height:46px;padding:8px 18px;border-radius:24px;background:linear-gradient(120deg,#FFF1BE,#D9AE4C);color:#3A2A05;font-weight:700;box-shadow:0 4px 0 #9A741F;transition:transform .1s,box-shadow .1s}#gz:active{transform:translateY(4px);box-shadow:none}#rl{flex:1;height:46px;overflow:hidden;position:relative;border-radius:10px;background:linear-gradient(180deg,#CFEDEA,#fff 35%,#fff 65%,#CFEDEA);box-shadow:inset 0 0 0 2px #E6C878}#rl span{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:19px;white-space:nowrap;color:#07666C}#rl.sp span{animation:rl .11s linear}#rl.hit{animation:ht .6s}#rl.hit span{color:#80601A}@keyframes rl{from{transform:translateY(-100%);filter:blur(2px)}to{transform:none}}@keyframes ht{30%{transform:scale(1.07);box-shadow:inset 0 0 0 2px #D9AE4C,0 0 26px #F0D48A}}#wy{font-size:14px;color:#46515A;line-height:1.6}#wy:not(:empty){margin-top:8px}#as button::after{content:" ×";font-weight:400}#as:not(:empty){margin:4px 0 2px}
+.hp{margin-top:12px;font-size:15px}.pk{margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 18px}.pk button{color:#fff;text-decoration:underline;padding:6px 0;font-size:15px}
+#pan{margin-top:8px;background:#fff;color:#0A2E33;border-radius:12px;padding:12px 16px 16px;max-height:320px;overflow:auto}#pan p{font-size:14px;color:#80601A;font-weight:700;margin:10px 0 4px}#pan div{display:flex;flex-wrap:wrap;gap:8px}#pan button{border:1px solid #9BD6D1;border-radius:22px;padding:6px 14px;font-size:15px;background:#fff}#pan button[aria-pressed=true]{background:#07666C;color:#fff}
+.more{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}.more input{width:100%;min-height:52px;border:1px solid rgba(255,255,255,.65);border-radius:8px;background:rgba(255,255,255,.14);color:#fff;padding:0 14px}.more input::placeholder{color:#E3F7F5}.gd{background:linear-gradient(120deg,#FFF1BE,#D9AE4C);color:#3A2A05;font-size:17px;padding:12px 34px}
+#msg{min-height:26px;margin-top:10px;font-size:15px}
+@media(max-width:760px){.fm{grid-template-columns:minmax(0,1fr)}.fm>i{line-height:20px;font-size:26px}.ai{height:auto;padding:12px;text-align:center}.more{grid-template-columns:minmax(0,1fr)}.gd{width:100%}}
+</style>
+<header><div class="w"><div class="br"><!--MARK-->SANDBOX LAB</div>
+<h1 class="mi">本業に 何を掛けますか</h1>
+<div class="fm"><div class="fd"><label for="a">本業</label><input id="a" maxlength="60" placeholder="例 弁護士" autocomplete="off" enterkeyhint="next"></div><i aria-hidden="true">×</i>
+<div class="fd"><label for="b">α　打ちこむか ガチャで決める</label><div id="as"></div><input id="b" maxlength="60" placeholder="例 釣り" autocomplete="off" enterkeyhint="done"><div class="gc"><button type="button" id="gz">ガチャを回す</button><div id="rl" role="status"><span>？</span></div></div><p id="wy"></p></div><i aria-hidden="true">×</i><div class="ai" aria-hidden="true">AI</div></div>
+<p class="hp">αは 自由に打ちこんでも ガチャで決めても大丈夫です　1つなら3案　5つまで並べると それぞれ1案出ます</p>
+<div class="pk"><button type="button" data-pan="a" aria-expanded="false">本業を 一覧から選ぶ</button><button type="button" data-pan="b" aria-expanded="false">αを 一覧から選ぶ</button><button type="button" data-do="clear">空にする</button></div><div id="pan" hidden></div>
+<div class="more"><input id="c" maxlength="200" aria-label="お客様や困りごと" placeholder="お客様や 困りごと　書かなくても大丈夫です" autocomplete="off"><button type="button" class="bt gd" id="go">掛け合わせる</button></div><p id="msg" role="status"></p></div></header>
+<style>
+main{padding:30px 0 70px}.bar{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-bottom:14px}.bar h2{font-size:clamp(22px,3vw,30px);margin-right:auto}
+.tb{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:24px}.tb button{padding:8px 16px;font-weight:700;color:var(--sub);border-bottom:3px solid transparent}.tb [aria-selected=true]{color:var(--moss);border-color:#0ABAB5}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;align-items:start}
+.cd{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 12px 30px rgba(11,79,76,.08)}.cd .tp{background:linear-gradient(120deg,var(--mist),transparent);padding:18px 20px 14px}.fx{font-size:14px;font-weight:700;color:var(--gold)}.cd h3{font-size:26px;margin:6px 0 4px;color:var(--moss)}.cd .ct{font-size:16px;font-weight:700}
+.cd dl{padding:4px 20px 0}.cd dt{font-size:14px;font-weight:700;color:var(--gold);margin-top:14px}.cd dd{font-size:15.5px}.cd details{margin:14px 20px 0}.cd summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--moss);font-weight:700;font-size:15px}.cd details dl{padding:0}.cd .ac{display:flex;flex-wrap:wrap;gap:2px 8px;padding:8px 12px 12px}
+.wt{padding:34px 20px;text-align:center;color:var(--moss)}.wt i{display:block;width:44px;height:44px;margin:0 auto 14px;border:4px solid var(--line);border-top-color:#0ABAB5;border-radius:50%;animation:r 1s linear infinite}@keyframes r{to{transform:rotate(1turn)}}
+.em{max-width:640px;color:var(--sub)}.tw{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.tw button{border:1px solid var(--moss);color:var(--moss);border-radius:8px;padding:8px 18px;font-weight:700}
+</style>
+<main><div class="w"><div class="tb" role="tablist"><button type="button" role="tab" data-tab="now" aria-selected="true">いまの案</button><button type="button" role="tab" data-tab="keep" aria-selected="false">残した案</button></div><section id="out" aria-live="polite"></section></div></main>
+<script>
+/*SEG*/
+{
+const THINK="@@THINK@@",JOBS='@@JOBS@@',ALPHA='#見る・聞く 音楽 ライブ 映画 漫画 ゲーム 現代アート 写真 お笑い 落語 #体を動かす 野球 ゴルフ 格闘技 筋トレ ランニング 登山 サーフィン #出かける 旅行 キャンプ サウナ 釣り 鉄道 神社めぐり #集める 古着 スニーカー 時計 車 レコード トレーディングカード #味わう 料理 ワイン コーヒー 駄菓子 #知る 歴史 お城 宇宙 占い 哲学 #突飛なもの プロレスの入場 忍者 お化け屋敷 天気予報 選挙ポスター 校内放送 宝くじ 探偵 卒業アルバム 実況中継 オークション 時刻表';
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let S={a:'',b:'',c:'',al:[],res:[],all:[],tab:'now'},busy='',keep=null,db=null,ctl=null,sample,kerr='';
+const F=[['title','企画の名前 12字まで'],['catch','お客様が思わず聞き返す一言 28字まで'],['product','誰に 何を いつ どう渡すのか 目に浮かぶように 130字まで'],['bridge','本業のお客様の口に出さない気持ちと αに人が夢中になる仕掛けが どこで同じ形をしているか 100字まで'],['mk','それを見た他人が どんな道筋で本業に問い合わせるのか 100字まで'],['ai','AIに任せる仕事 60字まで'],['first','明日できる最初の一歩 50字まで'],['caution','気をつけること 60字まで']];
+const LB={product:'渡すもの',bridge:'なぜ面白いのか',mk:'お客様が増える道筋',ai:'AIに任せること',first:'明日の一歩',caution:'気をつけること'};
+const save=()=>{try{localStorage.setItem('sbx-adm',JSON.stringify({a:S.a,b:S.b,c:S.c,al:S.al,gl:S.gl,pool:S.pool,used:S.used,res:S.res,all:S.all.slice(-40)}))}catch(e){}};
+const wr=e=>{try{wrapJ(e)}catch(_){}};
+function card(x,i,k){const r=f=>x[f]?`<dt>${LB[f]}</dt><dd>${esc(x[f])}</dd>`:'';const on=keep?.some(y=>y.title==x.title&&y.alpha==x.alpha);
+return `<article class="cd"><div class="tp"><p class="fx">${esc(x.a)} × ${esc(x.alpha)} × AI</p><h3 class="mi">${esc(x.title)}</h3><p class="ct">${esc(x.catch)}</p></div><dl>${r('product')+r('bridge')+r('mk')}</dl><details><summary>始め方を見る</summary><dl>${r('ai')+r('first')+r('caution')}</dl></details><div class="ac">${k?`<button type="button" class="tl" data-del="${esc(x.id)}">消す</button>`:`<button type="button" class="tl" data-keep="${i}" ${on?'disabled':''}>${on?'残しました':'この案を残す'}</button>`}<button type="button" class="tl" data-copy="${i}" data-k="${k?1:''}">コピー</button><button type="button" class="tl" data-deep="${i}" data-k="${k?1:''}">この案を さらに磨く</button></div></article>`}
+function draw(){document.querySelectorAll('[data-tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab==S.tab));const o=$('out');
+if(S.tab=='keep')o.innerHTML=keep===null?`<p class="em">${esc(kerr||'読みこんでいます')}</p>`:keep.length?`<div class="gr">${keep.map((x,i)=>card(x,i,1)).join('')}</div>`:'<p class="em">まだ ありません　気に入った案の「この案を残す」を押すと ここに並びます　スマホでもパソコンでも見られます</p>';
+else o.innerHTML=busy?`<div class="wt"><i></i><p class="mi">${esc(busy)}</p><p><button type="button" class="tl" data-do="stop">やめる</button></p></div>`:S.res.length?`<div class="gr">${S.res.map((x,i)=>card(x,i)).join('')}</div><div class="tw"><button type="button" data-tw="別の切り口で">別の案を出す</button><button type="button" data-tw="もっと突飛に 思わず笑うくらい外して">もっと突飛に</button><button type="button" data-tw="もっと現実的に 来週お客様に見せられるくらい具体的に">もっと現実的に</button><button type="button" data-tw="ai">AIのαで出す</button></div>`:'<p class="em">本業とαを決めて「掛け合わせる」を押すと 案が並びます</p>';
+wr(o);$('go').disabled=!!busy}
+function chips(){$('as').innerHTML=S.al.map((x,i)=>`<button type="button" data-rm="${i}" aria-label="${esc(x)}を外す">${esc(x)}</button>`).join('');$('b').placeholder=S.al.length?'もう一つ 足す':'例 釣り'}
+const add=v=>{for(const x of String(v).split(/[、,\n]/).map(x=>x.trim()).filter(Boolean))if(!S.al.includes(x)&&S.al.length<5)S.al.push(x);chips()};
+function pan(k){const p=$('pan'),same=!p.hidden&&p.dataset.k==k;document.querySelectorAll('[data-pan]').forEach(b=>b.setAttribute('aria-expanded',!same&&b.dataset.pan==k));p.hidden=same;if(same)return;p.dataset.k=k;fillPan()}
+function fillPan(){const k=$('pan').dataset.k;let h='',o=0;for(const x of (k=='a'?JOBS:ALPHA).split(' ')){if(x[0]=='#'){h+=(o?'</div>':'')+`<p>${x.slice(1)}</p><div>`;o=1}else h+=`<button type="button" data-v="${x}" aria-pressed="${k=='a'?S.a==x:S.al.includes(x)}">${x}</button>`}$('pan').innerHTML=h+'</div>'}
+const why=e=>({not_granted:'AIを使う許可が まだありません　もう一度押して 許可してください',rate_limited:'少し混み合っています　1分ほどおいて もう一度押してください'}[e?.code]||'うまく出せませんでした　もう一度 押してください');
+// ガチャ　回っているあいだに 本業と相性の良いαを AIが選ぶ　一度選んだ分は しばらく使い回す
+let gz=0;const FAR='通知表 お見合い写真 天気予報 記者会見 プロレスの入場 時刻表 卒業アルバム 校内放送 深夜ラジオ 取扱説明書 指名手配 名探偵 おみくじ 裁判 交換日記 実況中継 お化け屋敷 駅伝のたすき 通販番組 母子手帳 秘密結社 怪談 号外 弟子入り 株主総会 転校生'.split(' ');
+async function gacha(){if(gz||busy)return;gz=1;$('gz').disabled=true;$('msg').textContent='';$('wy').textContent='';const job=$('a').value.trim(),o=$('rl'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;S.a=job;
+S.pool??={};const P=S.pool[job]??=[];let got=P.shift(),err=0;const show=(w,c)=>{o.className='';const e=document.createElement('span');e.textContent=w;o.replaceChildren(e);void o.offsetWidth;o.className=c||''};
+let on=1;const t0=Date.now();(async()=>{let i=Math.random()*26|0;while(on){show(FAR[i++%26],'sp');await new Promise(r=>setTimeout(r,calm?600:110))}})();
+if(!got&&job)try{sample??=await claude.use('sample');if(!sample)throw {code:'none'};const L=await sample.json(`${THINK}\n\n■ お題\n本業：${job}\nこの本業に掛けると面白い企画になりそうなαを8つ選んでください。上の「考える順番」の1から3が成り立つものだけ。同業者が思いつかない世界から選び、8つは互いに離すこと。趣味、行事、職業、昔の遊び、番組の決まりごと、学校や役所や駅の風景など、日本人なら絵が浮かぶ短い言葉にする。${(S.used||[]).length?`使用済みなので避ける：${S.used.slice(-40).join('、')}\n`:''}\n次の形のJSON配列だけを返してください。[{"w":"α 10字まで","why":"本業のどんな気持ちと どこが似ているか 40字まで"}]`,{cache:false,modelTier:'default'});for(const x of Array.isArray(L)?L:[])if(x?.w)P.push({w:String(x.w).slice(0,24),why:String(x.why||'').slice(0,90)});got=P.shift()}catch(e){err=e?.code||1}
+if(!got){const F=FAR.filter(x=>!S.al.includes(x));got={w:F[Math.random()*F.length|0],why:!job?'本業を入れると 相性の良いαが出ます':err?'AIにつながらなかったので 用意したαから選びました':''}}
+await new Promise(r=>setTimeout(r,Math.max(0,(calm?0:1500)-(Date.now()-t0))));on=0;await new Promise(r=>setTimeout(r,120));
+if(!calm)for(const d of [170,240,330]){show(FAR[Math.random()*26|0],'sp');await new Promise(r=>setTimeout(r,d))}
+show(got.w,'hit');$('wy').textContent=got.why;wr($('wy'));S.al=S.al.filter(x=>x!=S.gl);S.gl=got.w;if(S.al.length>4)S.al.pop();add(got.w);(S.used??=[]).push(got.w);S.used=S.used.slice(-60);if(!$('pan').hidden)fillPan();$('gz').textContent='もう一度 回す';$('gz').disabled=false;gz=0;save()}
+async function run(tw,base){if(busy||gz)return;add($('b').value);$('b').value=S.b='';S.a=$('a').value.trim();S.c=$('c').value.trim();if(!S.a){$('msg').textContent='本業を 入れてください';$('a').focus();return}
+const free=tw=='ai'||(!S.al.length&&!base),al=free?[]:S.al;S.tab='now';$('msg').textContent='';busy=base?`「${base.title}」を 磨いています`:free?`${S.a}に掛ける αを 探しています`:`${S.a} × ${al.join('・')} × AI を 組み立てています`;draw();$('out').scrollIntoView({behavior:'smooth',block:'start'});
+try{sample??=await claude.use('sample');if(!sample)throw {code:'none'};ctl=new AbortController();
+const ask=base?`次の案を磨いてください。芯は残し、弱い所を直した案を3つ。1つ目は渡す物をもっと欲しくなる形に、2つ目は人に広まる仕掛けを強く、3つ目は思い切って外した形に。\n元の案：${JSON.stringify(base)}`:free?'αはまだ決まっていません。あなたがαを3つ持ち込み、1つずつ案にしてください。本人も同業者も思いつかない世界から選び、3つは互いに遠く離すこと。宇宙、占い、落語、ゲーム、音楽のような誰でも出すαは避ける。職業、行事、昔の遊び、役所の書類、駅や学校の風景、番組の決まりごとなど、日本人なら絵が浮かぶものがよい。':al.length>1?`αごとに1案ずつ、合わせて${al.length}案。α：${al.map(x=>`「${x}」`).join('')}`:`α：「${al[0]}」。このαで3案。1つ目はお客様に渡す物、2つ目は参加する場や催し、3つ目は試して遊べるもの。使うαの仕掛けも3つとも変える。`;
+const t=`${THINK}\n\n■ お題\n本業：${base?.a||S.a}\n${S.c?`お客様や困りごと：${S.c}\n`:''}${ask}\n${tw&&tw!='ai'?`注文：${tw}\n`:''}${S.all.length?`すでに出した案。似たものは出さない：${S.all.slice(-14).join(' / ')}\n`:''}\n次の形のJSON配列だけを返してください。alphaは掛けたαの名前。\n[{"alpha":"αの名前 14字まで",${F.map(([k,d])=>`"${k}":"${d}"`).join(',')}}]`;
+const v=await sample.json(t,{cache:false,modelTier:'default',signal:ctl.signal}),L=(Array.isArray(v)?v:[v]).filter(x=>x&&x.title).slice(0,5);if(!L.length)throw {code:'shape'};
+S.res=L.map(x=>({a:base?.a||S.a,alpha:String(x.alpha||base?.alpha||al[0]||'').slice(0,40),...Object.fromEntries(F.map(([k])=>[k,String(x[k]??'').slice(0,400)]))}));S.all.push(...S.res.map(x=>`${x.alpha}「${x.title}」`))}
+catch(e){$('msg').textContent=ctl?.signal.aborted?'':e?.code=='none'?'ここではAIを使えません　Claudeにログインした画面で開いてください':why(e)}
+busy='';draw();save()}
+const cp=(t,b)=>navigator.clipboard.writeText(t).then(()=>b.textContent='コピーしました',()=>b.textContent='コピーできませんでした');
+const txt=x=>`${x.a} × ${x.alpha} × AI\n【${x.title}】${x.catch}\n${F.slice(2).map(([k])=>`\n${LB[k]}\n${x[k]}`).join('\n')}`;
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,L=d.k?keep:S.res;
+if(b.id=='go')run();else if(b.id=='gz')gacha();else if(d.tw)run(d.tw);else if(d.deep)run('',L[d.deep]);else if(d.do=='stop')ctl?.abort();
+else if(d.do=='clear'){Object.assign(S,{a:'',b:'',c:'',al:[],gl:''});$('wy').textContent='';$('rl').innerHTML='<span>？</span>';for(const i of 'abc')$(i).value='';chips();if(!$('pan').hidden)fillPan();save()}
+else if(d.pan)pan(d.pan);else if(d.v){if($('pan').dataset.k=='a'){S.a=$('a').value=d.v}else if(S.al.includes(d.v))S.al=S.al.filter(x=>x!=d.v);else add(d.v);chips();const y=$('pan').scrollTop;fillPan();$('pan').scrollTop=y;save()}
+else if(d.rm){S.al.splice(+d.rm,1);chips();if(!$('pan').hidden)fillPan();save()}else if(d.tab){S.tab=d.tab;draw()}else if(d.copy)cp(txt(L[d.copy]),b);
+else if(d.keep){const x=S.res[d.keep];b.disabled=true;b.textContent='残しています';try{if(!db)throw 0;await db.collection('ideas').doc('i'+Date.now().toString(36)).set({...x,at:Date.now()});b.textContent='残しました'}catch(_){b.disabled=false;b.textContent='残せませんでした　もう一度'}}
+else if(d.del){if(!d.sure){d.sure=1;b.textContent='本当に消す';return}try{await db.doc('ideas/'+d.del).delete()}catch(_){b.textContent='消せませんでした'}}});
+for(const i of 'abc')$(i).addEventListener('input',e=>{S[i]=e.target.value;save()});
+document.addEventListener('keydown',e=>{if(e.key!='Enter'||e.isComposing)return;if(e.target.id=='b'){e.preventDefault();if($('b').value.trim()){add($('b').value);$('b').value=S.b='';save()}else run()}else if(e.target.id=='a')$('b').focus();else if(e.target.id=='c')run()});
+const boot=d=>{let o={};try{o=JSON.parse(localStorage.getItem('sbx-adm'))||{}}catch(e){}Object.assign(S,o,d?.a!==undefined?d:{});for(const i of 'abc')$(i).value=S[i]||'';chips();draw()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({...S}));hot?.ready?hot.ready(boot):boot(hot?.data);
+(async()=>{const T=setTimeout(()=>{if(keep===null){kerr='いまは読みこめません　開き直してください';if(S.tab=='keep')draw()}},10000);try{db=await window.claude?.use?.('db');if(!db)throw 0;db.collection('ideas').orderBy('at','desc').limit(200).onSnapshot(s=>{clearTimeout(T);keep=s.docs.map(x=>({...x.data(),id:x.id}));if(!busy)draw()},()=>{kerr='残した案を 読みこめませんでした';draw()})}catch(e){}})();
+}
+</script></body></html>
