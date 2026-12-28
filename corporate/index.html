@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>try{var nav=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(!location.hash&&!(nav&&nav.type==="back_forward")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("splash");setTimeout(function(){document.documentElement.classList.remove("splash")},4500)}}catch(e){}</script>
+<script>try{var nav=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(!location.hash&&!(nav&&nav.type==="back_forward")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("splash");try{if(!localStorage.getItem("ce_corp_film_seen"))document.documentElement.classList.add("film-open")}catch(e){}setTimeout(function(){document.documentElement.classList.remove("splash")},4500)}}catch(e){}</script>
 <style id="splash-css">
 #splash{display:none;position:fixed;inset:0;z-index:200;place-items:center;background:linear-gradient(135deg,#07A6A1 0%,#12BDB7 30%,#5FD6CF 62%,#C9F3EF 100%);overflow:hidden;min-height:100dvh}
 html.splash #splash{display:grid}
@@ -163,6 +163,41 @@ input:focus,select:focus,textarea:focus,a:focus-visible{outline:3px solid #0FA8A
 </style>
 </head>
 <body>
+<style>
+#film{display:none;position:fixed;inset:0;z-index:190;color:#fff;background:radial-gradient(110% 90% at 50% 30%,#0C8A84 0%,#0A4A48 55%,#0E2A2A 100%);overflow:auto;overscroll-behavior:contain}
+html.film-open #film{display:grid}
+html.film-open body{overflow:hidden}
+#film.bye{opacity:0;transition:opacity .5s}
+#film .fi{margin:auto;width:min(1080px,100% - 32px,(100dvh - 300px)*1.78);min-width:min(100% - 32px,320px);padding:72px 0 28px;display:grid;gap:18px}
+#film h2{margin:0;font-family:Georgia,"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;font-size:clamp(22px,3.2vw,36px);font-weight:700;text-align:center;line-height:1.4}
+#film h2 em{font-style:normal;background:linear-gradient(100deg,#F7E3A8,#E2C272);-webkit-background-clip:text;background-clip:text;color:transparent}
+#film .scr{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.45),0 0 0 3px rgba(226,194,114,.85)}
+#film .scr video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#fff}
+#film .go{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+#film .go button,#film .go a{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border-radius:8px;font:700 17px/1.2 "Noto Sans JP",sans-serif;cursor:pointer;text-decoration:none}
+#film .w{background:#fff;color:#0B4F4C;border:0;box-shadow:0 10px 26px rgba(0,0,0,.25)}
+#film .l{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7)}
+#film .skip{position:fixed;z-index:2;right:max(16px,env(safe-area-inset-right));top:16px;height:44px;padding:0 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.75);background:rgba(8,40,40,.55);color:#fff;font:700 15px/1 "Noto Sans JP",sans-serif;cursor:pointer}
+#film .fmark{position:absolute;left:20px;top:18px;height:34px;width:auto}
+#film.on #fplay{display:none}
+#film .fn{margin:0;font-size:12px;line-height:1.6;opacity:.85;text-align:center}
+@media (max-width:700px){#film .fi{width:calc(100% - 24px);gap:14px;padding-top:76px}#film .go{display:grid}#film .go button,#film .go a{width:100%}}
+@media (max-height:560px) and (orientation:landscape){#film .fi{padding-top:12px;width:min(100% - 32px,(100dvh - 90px)*1.78)}#film h2,#film .fmark,#film .fn{display:none}}
+</style>
+<div id="film" role="dialog" aria-modal="true" aria-label="動画 社員と共につくる経営">
+  <img class="fmark" src="../img/brand/ce_gold_white.png" alt="CLOUD EDGE">
+  <button type="button" class="skip" id="fskip">スキップ</button>
+  <div class="fi">
+    <h2>育てた社員が辞めていく <em>その理由と 打ち手</em></h2>
+    <div class="scr"><video id="fmain" src="video/intro.mp4" poster="img/intro_poster.jpg" muted playsinline preload="metadata"></video></div>
+    <p class="fn">金額は当社概算　年6%は仮定の試算で 将来の成果を約束するものではなく 元本を下回ることもあります</p>
+    <div class="go">
+      <button type="button" class="w" id="fplay">▶ 音声つきで見る（約3分50秒）</button>
+      <a class="l" id="fdoc" href="#contact">資料請求・お問い合わせ</a>
+      <button type="button" class="l" id="fsite">ページを見る</button>
+    </div>
+  </div>
+</div>
 <div id="splash" aria-hidden="true">
   <span class="ring"></span>
   <div class="in">
@@ -413,14 +448,13 @@ input:focus,select:focus,textarea:focus,a:focus-visible{outline:3px solid #0FA8A
 <div class="wrap" style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center">
 <div style="flex: 1 1 300px">
 <p data-reveal class="eb">動画でご覧ください</p>
-<h2 data-reveal class="mi h2">ここまでの考え方を<br><span class="gt">13分の動画</span>で</h2>
-<p data-reveal style="margin: 0; font-size: 15px; color: #46515A"><span class="ph">商品のご案内ではなく</span> <span class="ph">経営の考え方として</span> <span class="ph">社員の皆さまに金融経済教育を届ける意味をお伝えします</span></p>
+<h2 data-reveal class="mi h2">まずは<span class="gt">4分の動画</span>で</h2>
+<p data-reveal style="margin: 0; font-size: 15px; color: #46515A"><span class="ph">育てた社員がなぜ辞めるのか</span> <span class="ph">金融経済教育で何が変わるのかを</span> <span class="ph">データでお伝えします</span></p>
 </div>
-<a data-reveal href="https://youtu.be/5z_CN-GTN3Q" target="_blank" rel="noopener" aria-label="解説動画 奪い合いから創り合いへ をYouTubeで再生する（13分37秒）" style="flex: 2 1 480px; position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; text-decoration: none; color: #ffffff; box-shadow: 0 30px 70px rgba(11,79,76,0.2)">
-<img src="img/video_cover.jpg" alt="解説動画 奪い合いから創り合いへ の表紙" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block">
-<span style="position: absolute; right: 9%; top: 50%; transform: translateY(-50%); display: flex; align-items: center; justify-content: center; width: 92px; height: 92px; border-radius: 50%; background: rgba(255,255,255,0.16); border: 1.5px solid rgba(255,255,255,0.85); backdrop-filter: blur(4px)"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M11 6 L29 17 L11 28 Z" fill="#ffffff"></path></svg></span>
-<span style="position: absolute; right: 18px; bottom: 16px; padding: 7px 14px; border-radius: 999px; background: rgba(10,40,40,0.55); font-size: 13px; font-weight: 700; letter-spacing: 0.06em">YouTubeで再生　13分37秒</span>
-</a>
+<div data-reveal style="flex: 2 1 480px">
+<div style="position: relative; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; background: #ffffff; box-shadow: 0 30px 70px rgba(11,79,76,0.2)"><video id="vcard" src="video/intro.mp4" poster="img/intro_poster.jpg" controls playsinline preload="none" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: #ffffff"></video></div>
+<p style="margin: 14px 0 0; font-size: 15px; text-align: center"><a href="https://youtu.be/5z_CN-GTN3Q" target="_blank" rel="noopener" style="font-weight: 700">さらに詳しく　13分の解説動画をYouTubeで見る　→</a></p>
+</div>
 </div>
 </section>
 
@@ -615,6 +649,16 @@ input:focus,select:focus,textarea:focus,a:focus-visible{outline:3px solid #0FA8A
 </div>
 
 <script>
+(function(){var r=document.documentElement,f=document.getElementById('film'),v=document.getElementById('fmain');if(!f||!v)return;
+function seen(){try{localStorage.setItem('ce_corp_film_seen','1')}catch(e){}}
+function close(){v.pause();f.classList.add('bye');seen();setTimeout(function(){r.classList.remove('film-open');f.classList.remove('bye','on')},480)}
+function start(){f.classList.add('on');v.muted=false;v.loop=false;v.controls=true;v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){})}
+document.getElementById('fplay').onclick=start;document.getElementById('fskip').onclick=close;document.getElementById('fsite').onclick=close;
+document.getElementById('fdoc').onclick=function(){close()};
+v.addEventListener('ended',function(){if(f.classList.contains('on')){if(document.fullscreenElement)document.exitFullscreen();}});
+addEventListener('keydown',function(e){if(e.key==='Escape'&&r.classList.contains('film-open')&&!document.fullscreenElement)close()});
+if(r.classList.contains('film-open')){seen();v.loop=true;var go=function(){var p=v.play();if(p&&p.catch)p.catch(function(){})};setTimeout(go,2300)}
+})();
 (function(){var sp=document.getElementById('splash'),r=document.documentElement;if(!sp||!r.classList.contains('splash'))return;requestAnimationFrame(function(){requestAnimationFrame(function(){r.classList.add('ready');});});var done=false;function end(){if(done)return;done=true;sp.classList.add('out');setTimeout(function(){r.classList.remove('splash');sp.remove();},820);}sp.addEventListener('click',end);setTimeout(end,2100);})();
 (function(){
   var REFS={"shigeta": "重田詩織", "taniguchi": "谷口晋哉", "oguma": "小熊智尋", "watanabe": "渡邊義明", "yoshikawa": "吉川大輔", "osada": "長田圭太郎", "murayama": "村山義博", "maeda": "前田利也", "usui": "碓井 月輝", "horinouchi": "堀之内渉", "fukada": "深田仁美", "abiko": "安彦 健一", "kinoshita": "木下健一", "hoshi": "星大介", "suemitsu": "末光友和", "kakui": "角井勇紀", "mitsuoka": "光岡 陵子", "yamada": "山田真人", "shibata": "柴田翔", "nagura": "名倉怜央", "ando": "安藤拓馬", "takeda-m": "竹田萌里"};

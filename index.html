@@ -672,12 +672,12 @@ html.film-open #film{display:grid}
       </div>
       <div class="corp-side">
         <div class="vframe" data-video="corporate">
-          <img src="img/poster_corp.jpg" alt="法人向け動画のサムネイル">
+          <img src="corporate/img/intro_poster.jpg" alt="法人向け入口動画のサムネイル">
           <span class="soon">法人向け 解説動画</span>
           <span class="play" aria-hidden="true"><i></i></span>
         </div>
         <div class="under">
-          <div class="vcap"><b>法人向け 解説動画</b><span>この国の流れと制度の変化<br>なぜいま職域の金融教育なのか</span></div>
+          <div class="vcap"><b>法人向け 入口動画（約4分）</b><span>育てた社員がなぜ辞めるのか<br>金融経済教育で何が変わるのか</span></div>
           <div class="ill"><img class="b" src="img/building_green.png" alt=""><img class="p" src="img/people_pair_green.png" alt=""></div>
         </div>
       </div>
@@ -865,7 +865,7 @@ const CONFIG = {
   surveyAction: "https://script.google.com/macros/s/AKfycbwaaKhQRqsiBaQ5v6HZe7n1StCT4OxRBpHEYEaQ8n1ey7JCfrMONVSdDYhzqG2D8F7f/exec",
   surveyEntries: { q1: "q1", q2: "q2", q3: "q3", email: "email", name: "name", source: "source", ref: "ref", ua: "ua" },
   labUrl: "lab/",   // SANDBOX LAB の飛び先（差し替えはここだけ）
-  videos: { beginnerDigest: "video/digest.mp4", corporate: "https://youtu.be/5z_CN-GTN3Q" }   // YouTube の URL か mp4 の URL。入れるとサムネイルが動画に置き換わる
+  videos: { beginnerDigest: "video/digest.mp4", corporate: "corporate/video/intro.mp4" }   // YouTube の URL か mp4 の URL。入れるとサムネイルが動画に置き換わる
 };
 for (const a of document.querySelectorAll("[data-lab]")) { if (CONFIG.labUrl) a.href = CONFIG.labUrl; else a.remove(); }
 for (const f of document.querySelectorAll(".vframe[data-video]")) {
