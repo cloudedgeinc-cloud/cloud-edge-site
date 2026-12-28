@@ -2007,6 +2007,75 @@ function u2ADDraw(){const r=U2DA,L=r.list.slice(),N=L.length,dn=L.filter(x=>x.to
  $('oC').onclick=closeO;O().querySelectorAll('[data-dsort]').forEach(b=>b.onclick=()=>{U2DS=b.dataset.dsort;u2ADDraw()})}
 /* 成績分析からも開けるように */
 const _u2AnDraw=u2AnDraw;u2AnDraw=function(sel){_u2AnDraw(sel);if(sel)return;const h=O().querySelector('.scr h2');if(h&&!$('u2AnDr'))h.insertAdjacentHTML('afterend','<button class="main gold" id="u2AnDr" style="margin-top:10px;min-height:44px">日報と達成率を見る</button>'),$('u2AnDr').onclick=u2ADList};
+
+/* ===== 竹田からの継続配信（中級編完コピ＋動画トレーニング修了者） ===== */
+var U2F=null,u2FBusy=false,u2YtP=null,u2YtT=null;
+(function(){const st=document.createElement('style');st.textContent='#u2FdGo:disabled{opacity:.4;filter:grayscale(.6)}';document.head.appendChild(st)})();
+function u2FLoad(cb){const g=GS(),P=S.prof||{};if(!g||isOwner()||!P.mail||!S.name.trim()||u2FBusy)return;u2FBusy=true;
+ g.withSuccessHandler(r=>{u2FBusy=false;if(r&&r.ok){U2F=r;cb&&cb()}}).withFailureHandler(()=>{u2FBusy=false}).aqFeed(S.name,P.mail)}
+const u2FdNew=()=>U2F&&U2F.elig?U2F.list.filter(x=>x.open&&!x.done):[];
+function u2FdChip(x){return x.done?`<span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;background:#e6f7f4;color:#0b6b66">✓ 感想済み</span>`:x.open?`<span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;background:${x.left<=2?'#fdecea':'#fff3d4'};color:${x.left<=2?'#b0413a':'#7a5b16'}">あと${Math.max(0,x.left)}日</span>`:`<span style="font-size:11px;padding:3px 8px;border-radius:8px;background:#eef1f1;color:#8a9799">見られる期間は終了</span>`}
+const u2FdKind=k=>`<span style="font-size:10px;font-weight:700;padding:1px 7px;border-radius:6px;background:${k==='ボイス'?'#efe8fb':'#e3f0ff'};color:${k==='ボイス'?'#5b3c9a':'#1f5aa6'}">${k==='ボイス'?'ボイス':'動画'}</span>`;
+function u2FdList(){const L=(U2F&&U2F.list)||[];
+ over('竹田からの継続配信',`<span class="tag">中級編 完コピの先へ</span><h2 style="margin-top:6px">竹田からの継続配信</h2><p class="small">登壇の動画やボイスを 少しずつ切り出して届けます 見たら 感想を一言送ってください　公開から7日で見られなくなります</p>
+ ${L.length?L.map(x=>`<button data-fdi="${esc(x.id)}" style="display:block;width:100%;text-align:left;margin-top:10px;padding:12px 14px;border-radius:14px;border:1px solid ${x.open&&!x.done?'#e3cf8a':'#e3e9e8'};background:${x.open?'#fff':'#f7f9f9'};opacity:${x.open||x.done?1:.7}">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">${u2FdKind(x.kind)}${u2FdChip(x)}</div>
+  <b style="display:block;font-size:15px;margin-top:6px">${esc(x.ti)}</b><span class="small" style="font-size:12px">${esc(x.at)} 公開${x.open?` ／ ${esc(x.due)} まで`:''}</span></button>`).join(''):'<p class="small" style="margin-top:14px">まだ配信はありません 届いたらホームでお知らせします</p>'}`,`<button class="sub" id="oC">とじる</button>`,null,true);
+ $('oC').onclick=closeO}
+function u2YtApi(cb){if(window.YT&&YT.Player)return cb();const p=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{p&&p();cb()};if(!document.getElementById('u2yta')){const s=document.createElement('script');s.id='u2yta';s.src='https://www.youtube.com/iframe_api';document.head.appendChild(s)}}
+function u2FdStop(){if(u2YtT){clearInterval(u2YtT);u2YtT=null}try{u2YtP&&u2YtP.destroy()}catch(e){}u2YtP=null}
+function u2FdItem(id){const x=(U2F.list||[]).find(z=>z.id===id);if(!x)return;u2FdStop();
+ const key='aqFd_'+id;let pg={s:0,d:0};try{pg=JSON.parse(localStorage.getItem(key)||'{"s":0,"d":0}')}catch(e){}
+ const pct=()=>pg.d?Math.min(100,Math.round(pg.s/pg.d*100)):0,ready=()=>x.done||pct()>=80;
+ over(x.ti,`<div style="display:flex;gap:8px;align-items:center">${u2FdKind(x.kind)}${u2FdChip(x)}</div><h2 style="margin-top:6px">${esc(x.ti)}</h2>
+ ${x.t?`<p style="font-size:14px;margin-top:6px;white-space:pre-wrap">${esc(x.t)}</p>`:''}
+ ${x.yt?`<div style="position:relative;width:100%;padding-top:56.25%;margin-top:10px;border-radius:12px;overflow:hidden;background:#0e2b2a"><div id="u2Yt" style="position:absolute;inset:0"></div></div>
+ <div style="display:flex;align-items:center;gap:8px;margin-top:8px"><div style="flex:1;height:8px;border-radius:4px;background:#e8efee;overflow:hidden"><i id="u2FdBar" style="display:block;height:100%;width:${pct()}%;background:linear-gradient(90deg,#0b8a7f,#3fb6a8)"></i></div><span class="small" id="u2FdPct" style="font-size:12px">視聴 ${pct()}%</span></div>`:`<div class="card" style="margin-top:10px;text-align:center"><p class="small">見られる期間（公開から7日）が終わりました</p></div>`}
+ ${x.open||x.done?`<div class="card" style="margin-top:12px"><h3>見た感想を一言</h3><p class="small" style="font-size:12px" id="u2FdHint">${ready()?'気付いたこと 明日から使うことを 一言でどうぞ':'8割ほど見ると 感想を書けるようになります'}</p>
+ <textarea id="u2FdT" rows="3" maxlength="500" ${ready()&&x.open?'':'disabled'} style="width:100%;margin-top:6px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;font-size:16px" placeholder="例 質問への切り返し方が参考になった">${esc(x.done?x.done.t:'')}</textarea><p class="er" id="u2FdE"></p></div>`:''}`,
+ x.open?`<button class="main gold" id="u2FdGo" ${ready()?'':'disabled'}>${x.done?'感想を書き直す':'見たので感想を送る'}</button><button class="sub" id="oC">一覧へ</button>`:`<button class="sub" id="oC">一覧へ</button>`,null,true);
+ $('oC').onclick=()=>{u2FdStop();u2FdList()};
+ if(x.yt)u2YtApi(()=>{if(!$('u2Yt'))return;u2YtP=new YT.Player('u2Yt',{videoId:x.yt,width:'100%',height:'100%',playerVars:{rel:0,playsinline:1,modestbranding:1},events:{onReady:()=>{
+  u2YtT=setInterval(()=>{if(!$('u2Yt')&&!document.querySelector('#over iframe')){u2FdStop();return}try{const d=u2YtP.getDuration();if(d)pg.d=d;if(u2YtP.getPlayerState()===1){pg.s=Math.min(pg.d||1e9,pg.s+1);localStorage.setItem(key,JSON.stringify(pg))}}catch(e){}
+   const p=pct();if($('u2FdBar'))$('u2FdBar').style.width=p+'%';if($('u2FdPct'))$('u2FdPct').textContent='視聴 '+p+'%';
+   if(ready()&&x.open&&$('u2FdT')&&$('u2FdT').disabled){$('u2FdT').disabled=false;$('u2FdGo').disabled=false;$('u2FdHint').textContent='気付いたこと 明日から使うことを 一言でどうぞ'}},1000)}}})});
+ const go=$('u2FdGo');if(go)go.onclick=()=>{const t=$('u2FdT').value.trim();if(t.length<5){$('u2FdE').textContent='5文字以上で書いてください';return}go.disabled=true;
+  GS().withSuccessHandler(r=>{if(r&&r.ok){U2F=r;u2FdStop();toast('感想を送りました');u2FdList();renderHome()}else{$('u2FdE').textContent=(r&&r.msg)||'送れませんでした';go.disabled=false}}).withFailureHandler(()=>{$('u2FdE').textContent='通信がうまくいきませんでした';go.disabled=false}).aqFeedDone(S.name,(S.prof||{}).mail,id,t)};
+}
+/* ホームのカード */
+const _renderHome5=renderHome;renderHome=function(){_renderHome5();if(isOwner())return u2FdHomeOwner();if(U2F===null){U2F={elig:false,list:[]};u2FLoad(()=>{if($('vHome').classList.contains('on'))renderHome()});return}
+ if(!U2F.elig)return;const nw=u2FdNew(),nx=$('u2Next');if(!nx)return;const soon=nw.slice().sort((a,b)=>a.left-b.left)[0];
+ nx.insertAdjacentHTML('afterend',`<button data-u2="fd" style="display:block;width:calc(100% - 32px);margin:12px 16px 0;padding:14px 16px;border-radius:16px;text-align:left;background:linear-gradient(135deg,#0e3f3c,#14605a);color:#fff;box-shadow:0 8px 20px rgba(14,63,60,.18)">
+  <div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;letter-spacing:.08em;color:#f0d48a;font-weight:700">竹田からの継続配信</span>${nw.length?`<b style="min-width:22px;height:22px;border-radius:11px;background:#d2413a;color:#fff;font-size:12px;display:grid;place-items:center;padding:0 6px">${nw.length}</b>`:''}</div>
+  <b style="display:block;font-size:16px;margin-top:4px">${nw.length?`まだ見ていない配信が ${nw.length}本`:'すべて見ました'}</b>
+  <span style="font-size:12px;opacity:.85">${soon?`「${esc(soon.ti)}」は あと${Math.max(0,soon.left)}日で見られなくなります`:'新しい配信が届いたら ここに出ます'}</span></button>`)};
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-u2="fd"],[data-fdi],[data-u2="fda"]');if(!t)return;e.stopPropagation();e.preventDefault();
+ if(t.dataset.fdi)u2FdItem(t.dataset.fdi);else if(t.dataset.u2==='fda')u2FdAdmin();else u2FdList()},true);
+/* 竹田さん：配信の管理 */
+function u2FdHomeOwner(){const nx=$('u2Next');if(!nx||!u2Key()||document.querySelector('[data-u2="fda"]'))return;nx.insertAdjacentHTML('afterend',`<button data-u2="fda" style="display:block;width:calc(100% - 32px);margin:12px 16px 0;padding:14px 16px;border-radius:16px;text-align:left;background:linear-gradient(135deg,#0e3f3c,#14605a);color:#fff"><span style="font-size:11px;color:#f0d48a;font-weight:700">管理</span><b style="display:block;font-size:16px;margin-top:2px">継続配信の進み具合</b><span style="font-size:12px;opacity:.85">だれが見て 感想を入れたか</span></button>`)}
+var U2FA=null;
+function u2FdAdmin(){const k=u2Key();if(!k){toast('管理の合言葉を入れてください');return}over('継続配信',`<p class="small" style="margin-top:20px;text-align:center">読み込んでいます…</p>`,'',null,true);
+ GS().withSuccessHandler(r=>{if(r&&r.ok){U2FA=r;u2FdAdminDraw()}else{toast('読み込めませんでした');closeO()}}).withFailureHandler(()=>{toast('読み込めませんでした');closeO()}).aqAdminFeed(k,{})}
+function u2FdAdminDraw(){const r=U2FA,N=r.ppl.length,k=u2Key();
+ const item=x=>{const dn=x.cm.length,p=N?Math.round(dn/N*100):0;return `<div class="card" style="margin-top:10px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px">${u2FdKind(x.kind)}<span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;background:${x.open?'#fff3d4':'#eef1f1'};color:${x.open?'#7a5b16':'#8a9799'}">${x.open?`あと${Math.max(0,x.left)}日（${esc(x.due)}まで）`:'期間終了'}</span></div>
+  <b style="display:block;font-size:15px;margin-top:6px">${esc(x.ti)}</b><span class="small" style="font-size:12px">${esc(x.at)} 公開 ／ <a href="https://youtu.be/${esc(x.yt)}" target="_blank" rel="noopener">動画を開く</a></span>
+  <div style="display:flex;align-items:center;gap:8px;margin-top:8px"><div style="flex:1;height:10px;border-radius:5px;background:#e8efee;overflow:hidden"><i style="display:block;height:100%;width:${p}%;background:linear-gradient(90deg,#c9a24a,#f0d48a)"></i></div><b style="font-size:14px">${dn}／${N}人</b></div>
+  ${x.not.length?`<p style="font-size:12px;margin-top:6px;color:${x.open?'#a2701a':'#b0413a'}"><b>${x.open?'まだの人':'見ずに終わった人'}</b>　${x.not.map(esc).join('　')}</p>`:N?'<p style="font-size:12px;margin-top:6px;color:#0b6b66"><b>全員 感想済み</b></p>':''}
+  ${x.cm.map(c=>`<div style="margin-top:6px;padding:8px 10px;border-radius:10px;background:#f3f8f7;font-size:13px"><b>${esc(c.n)}</b> <span class="small" style="font-size:11px">${esc(c.at)}</span><div style="white-space:pre-wrap">${esc(c.t)}</div></div>`).join('')}
+  <button data-fddel="${esc(x.id)}" class="small" style="margin-top:8px;min-height:36px;color:#a23b3b">取り下げる</button></div>`};
+ over('継続配信',`<h2>継続配信</h2><p class="small">対象は 中級編の完コピ認定と動画トレーニングを終えた人（いま${N}人）　公開から決めた日数で見られなくなります</p>
+ <div class="card" style="margin-top:10px"><h3>新しく配信する</h3><div class="seg" style="grid-template-columns:1fr 1fr;margin-top:6px">${['動画','ボイス'].map((v,i)=>`<button type="button" data-fdk="${v}" aria-pressed="${i===0}">${v}</button>`).join('')}</div>
+ <input type="text" id="fdTi" maxlength="80" placeholder="タイトル（例 質問への切り返し方）" style="margin-top:8px">
+ <input type="text" id="fdU" inputmode="url" placeholder="YouTubeのURL（限定公開）" style="margin-top:8px">
+ <textarea id="fdT" rows="3" style="width:100%;margin-top:8px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;font-size:16px" placeholder="ひとこと（見どころなど）"></textarea>
+ <div style="display:flex;align-items:center;gap:8px;margin-top:8px"><span class="small">見られる日数</span><input type="number" id="fdD" value="7" min="1" max="60" style="width:80px;text-align:center"><span class="small">日</span></div><p class="er" id="fdE"></p>
+ <button class="main gold" id="fdGo" style="margin-top:8px">この内容で配信する</button></div>
+ <h3 style="margin-top:16px">配信した動画とボイス</h3>${r.list.length?r.list.map(item).join(''):'<p class="small">まだありません</p>'}`,`<button class="sub" id="oC">とじる</button>`,null,true);
+ $('oC').onclick=closeO;let kind='動画';O().querySelectorAll('[data-fdk]').forEach(b=>b.onclick=()=>{kind=b.dataset.fdk;O().querySelectorAll('[data-fdk]').forEach(z=>z.setAttribute('aria-pressed',z===b))});
+ const done=r=>{if(r&&r.ok){U2FA=r;u2FdAdminDraw();toast('更新しました')}else{$('fdE').textContent=(r&&r.msg)||'うまくいきませんでした';$('fdGo').disabled=false}};
+ $('fdGo').onclick=()=>{const ti=$('fdTi').value.trim();if(!ti){$('fdE').textContent='タイトルを入れてください';return}$('fdGo').disabled=true;GS().withSuccessHandler(done).withFailureHandler(()=>done(null)).aqAdminFeed(k,{ti,u:$('fdU').value.trim(),t:$('fdT').value.trim(),kind,days:+$('fdD').value||7})};
+ O().querySelectorAll('[data-fddel]').forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='もう一度押すと取り下げ';return}GS().withSuccessHandler(done).aqAdminFeed(k,{del:b.dataset.fddel})})}
+const _adminView5=adminView;adminView=function(k,d,tab){_adminView5(k,d,tab);const b=$('u2DrBtn');if(b&&!$('u2FdBtn')){b.insertAdjacentHTML('afterend','<button class="main" id="u2FdBtn" style="margin-top:8px">継続配信（動画・ボイス）</button>');$('u2FdBtn').onclick=u2FdAdmin}};
 render();
 }
 </script>
