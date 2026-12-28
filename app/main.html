@@ -2219,6 +2219,55 @@ function u2DeskScore(){if(!u2Wide())return;const v=$('vScore');if(!v||v.querySel
 const _renderHome7=renderHome;renderHome=function(){_renderHome7();u2DeskHome()};
 const _renderScore6=renderScore;renderScore=function(){_renderScore6();u2DeskScore()};
 let u2wasWide=u2Wide();window.addEventListener('resize',()=>{const w=u2Wide();if(w!==u2wasWide){u2wasWide=w;render()}});
+
+/* ===== いまのあなたへ：学ぶ と 実行する を いつも見えるように ===== */
+function u2CoachMsg(){const n=nextIdx(),st=n<0?9:PATH[n][0],cp=isDone('beg_copy'),sem=semN(),px=u2PractNext();const pid=px.length?px[0][0]:'';
+ if(st===0){if(!isDone('reg'))return 'まずは講師登録から 3分ほどで終わります 登録すると あなた専用の道のりが始まります';
+  if(!isDone('contract'))return '次は業務委託契約です 契約が済むと 学びの章がひらいていきます';
+  return 'いまは「知る」段階です 初級編 中級編 育成セミナーを受けて 竹田との面談で 講師としての一歩を決めましょう'}
+ if(st===1&&!cp)return '初級編を 自分の言葉で話せるまで完コピしましょう 完コピの認定が取れたら 学びと同時に実践もスタートします';
+ if(cp&&sem===0)return '完コピ おつかれさまでした ここからは学びと実践を同時に進めます まずは最初のリアルセミナーを開いてみましょう 上位代理店と一緒でも大丈夫です';
+ if(pid==='first_c')return 'セミナーの回数を重ねながら 初めてのご契約を目指しましょう 個別面談では 第4章「向き合う」が力になります';
+ if(pid==='solo_c')return '次は セミナーからご契約まで 初めて一人で担当することが目標です 学びの章で言葉を深めながら進めましょう';
+ if(st===9)return 'いよいよ最終章です 中級編を完コピして 認定講師へ 実践は月の件数を伸ばす段階です';
+ return '学びの章を1つずつ進めながら セミナーとご契約の実践も 同時に積み上げていきましょう'}
+const _renderHome8=renderHome;renderHome=function(){_renderHome8();if(isOwner())return;const nx=$('u2Next');if(!nx||nx.querySelector('.u2coach'))return;
+ if(U2D===null)u2DLoad(()=>{if($('vHome').classList.contains('on'))renderHome()});nx.style.overflow='visible';
+ const cp=isDone('beg_copy'),px=u2PractNext(),pid=px.length?px[0][0]:'',n=nextIdx();
+ const lane=(lab,col,body)=>`<div style="display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:10px 0;border-top:1px dashed #dfe8e6"><span style="font-size:11px;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:7px;background:${col[0]};color:${col[1]};white-space:nowrap">${lab}</span><div>${body}</div></div>`;
+ const daily=(U2D&&U2D.me&&U2D.board)?(!U2D.me.today?`<button data-u2="daily" style="display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left"><b style="font-size:14px">今日の日報がまだです</b><span class="small" style="color:#b0413a;font-weight:700">23時30分まで ›</span></button>`:`<span class="small" style="color:#0b6b66;font-weight:700">✓ 今日の日報は提出ずみ</span>`):'';
+ const act=cp?(pid?`<button data-go="vPract" style="display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;gap:8px"><span><b style="font-size:14px;display:block">${esc(TASKS[pid].t)}</b><span class="small" style="font-size:12px">リアルセミナー 通算${semN()}回</span></span><span class="small">›</span></button>`:'<b style="font-size:14px">実践の項目はすべてクリアしました</b>')
+  :`<span class="small" style="font-size:12.5px">初級編の完コピ認定のあとにひらきます いまは「学ぶ」に集中しましょう</span>`;
+ const coach=`<div class="u2coach" style="display:flex;gap:10px;align-items:flex-start;margin-bottom:12px"><span style="flex:none;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#0e3f3c,#14605a);display:grid;place-items:center"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#f0d48a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"/></svg></span>
+  <div style="position:relative;flex:1;background:#f3f8f7;border-radius:4px 14px 14px 14px;padding:9px 12px"><span style="display:block;font-size:11px;font-weight:800;color:#0b6b66;letter-spacing:.06em">いまのあなたへ</span><span style="font-size:13.5px;line-height:1.6;color:#22312f">${esc(u2CoachMsg())}</span></div></div>`;
+ nx.insertAdjacentHTML('afterbegin',coach);
+ const btn=nx.querySelector('button.main');const learnLab=`<span style="font-size:11px;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:7px;background:#e3f2ef;color:#0b6b66;margin-right:6px">学ぶ</span>`;
+ const tag=nx.querySelector('.tag');if(tag&&n>=0)tag.insertAdjacentHTML('beforebegin',learnLab);
+ const lanes=document.createElement('div');lanes.style.marginTop='12px';lanes.innerHTML=lane('実行する',['#fff3d4','#7a5b16'],act)+(daily?lane('毎日',['#fdecea','#b0413a'],daily):'');
+ (btn||nx.lastElementChild).after(lanes);
+ const pn=$('u2PNext');if(pn)pn.remove();
+ /* はじめての一歩には 吹き出しを1回だけ */
+ const key='aqHint_'+(n>=0?PATH[n][1]:'done');let t0=0;try{t0=+localStorage.getItem(key)||0;if(!t0){t0=Date.now();localStorage.setItem(key,String(t0))}}catch(e){}
+ if(Date.now()-t0<9000&&btn&&!document.getElementById('u2VG')){
+  const b=document.createElement('div');b.className='u2hint';b.innerHTML=`<b>次はここ</b>　${esc(n>=0?itemTitle(PATH[n][1]):'')}`;b.style.cssText='position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 10px);background:#0e3f3c;color:#fff;font-size:12.5px;padding:7px 12px;border-radius:10px;white-space:nowrap;box-shadow:0 8px 20px rgba(14,63,60,.3);animation:u2hb 1.6s ease-in-out infinite;z-index:3;pointer-events:none';
+  btn.style.position='relative';btn.appendChild(b);setTimeout(()=>b.remove(),Math.max(1000,9000-(Date.now()-t0)))}};
+(function(){const st=document.createElement('style');st.textContent='@keyframes u2hb{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-5px)}}.u2hint::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:7px solid transparent;border-top-color:#0e3f3c}';document.head.appendChild(st)})();
+
+/* ===== 竹田さん専用ルート：名前＋暗証番号 ===== */
+var u2OwnOk=function(){try{return localStorage.getItem('aqOwnerOk')==='1'}catch(e){return false}};
+isOwner=function(){try{return String(S.name||'').replace(/[\s　]/g,'')===OWNER&&!!S.owner&&u2OwnOk()}catch(e){return false}};
+function u2OwnPin(after){const g=GS();
+ over('竹田さん専用',`<h2>暗証番号を入れてください</h2><p class="small" style="margin-top:6px">竹田さんだけが知っている番号です 一度入れると この端末では次から聞きません</p><input type="password" id="u2Pin" inputmode="numeric" autocomplete="off" maxlength="12" style="margin-top:12px;font-size:22px;letter-spacing:.3em;text-align:center"><p class="er" id="u2PinE"></p>`,
+ `<button class="main" id="u2PinGo">ひらく</button><button class="sub" id="u2PinNo" style="margin-top:8px;width:100%">ちがう名前で始める</button>`,null,true);
+ $('oX').style.visibility='hidden';
+ $('u2PinNo').onclick=()=>{S.owner=0;S.name='';save();closeO();welcome()};
+ const go=()=>{const v=$('u2Pin').value.trim();if(!v)return;if(!g){$('u2PinE').textContent='いまは確かめられません 通信を確かめてください';return}
+  $('u2PinGo').disabled=true;$('u2PinE').textContent='確かめています…';
+  g.withSuccessHandler(r=>{$('u2PinGo').disabled=false;if(r&&r.ok&&r.key){try{localStorage.setItem('aqAdminKey',r.key);localStorage.setItem('aqOwnerOk','1')}catch(e){}closeO();lastLv=null;render();toast('管理者モードで開きました すべての項目を見られます');if(after)setTimeout(after,500)}else{$('u2PinE').textContent=(r&&r.msg)||'暗証番号が違います';$('u2Pin').value=''}})
+   .withFailureHandler(()=>{$('u2PinGo').disabled=false;$('u2PinE').textContent='通信のエラーです もう一度お試しください'}).aqOwnerPin(v)};
+ $('u2PinGo').onclick=go;$('u2Pin').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>{try{$('u2Pin').focus()}catch(e){}},200)}
+const _adminOpen9=adminOpen;adminOpen=function(){if(S.owner&&String(S.name||'').replace(/[\s　]/g,'')===OWNER&&!u2OwnOk()){u2OwnPin(_adminOpen9);return}_adminOpen9()};
+setTimeout(()=>{try{if(S.owner&&String(S.name||'').replace(/[\s　]/g,'')===OWNER&&!u2OwnOk()&&!document.querySelector('.over'))u2OwnPin(null)}catch(e){}},2600);
 render();
 }
 </script>
