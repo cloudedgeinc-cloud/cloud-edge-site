@@ -2268,6 +2268,89 @@ function u2OwnPin(after){const g=GS();
  $('u2PinGo').onclick=go;$('u2Pin').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>{try{$('u2Pin').focus()}catch(e){}},200)}
 const _adminOpen9=adminOpen;adminOpen=function(){if(S.owner&&String(S.name||'').replace(/[\s　]/g,'')===OWNER&&!u2OwnOk()){u2OwnPin(_adminOpen9);return}_adminOpen9()};
 setTimeout(()=>{try{if(S.owner&&String(S.name||'').replace(/[\s　]/g,'')===OWNER&&!u2OwnOk()&&!document.querySelector('.over'))u2OwnPin(null)}catch(e){}},2600);
+
+/* ===== 完コピ動画を アプリから直接提出 ===== */
+var U2VS={busy:false};
+const u2MB=b=>b>=1073741824?(b/1073741824).toFixed(1)+'GB':Math.round(b/1048576)+'MB';
+function u2VsMine(cb){const g=GS(),P=S.prof||{};if(!g||!S.name){cb&&cb(null);return}
+ g.withSuccessHandler(r=>{U2VS.mine=r&&r.ok?r.list:[];
+  /* やり直しになったら もう一度出せるように */
+  (U2VS.mine||[]).forEach(x=>{if(x.st==='やり直し'&&S.sent&&S.sent[x.kind]&&!(S.vsSeen||{})[x.at]){delete S.sent[x.kind];S.vsSeen=Object.assign(S.vsSeen||{},{[x.at]:1});save();toast(TASKS[x.kind].t.replace(' 認定','')+' の動画に 竹田からコメントが届きました')}});
+  cb&&cb(U2VS.mine)}).withFailureHandler(()=>cb&&cb(null)).aqVidMine({n:S.name,m:P.mail||''})}
+setTimeout(()=>{try{if(!isOwner())u2VsMine()}catch(e){}},4000);
+const _openSend9=openSend;openSend=function(id){_openSend9(id);if(TASKS[id].book)return;
+ const sU=$('sU');if(!sU)return;
+ /* 作り方の説明を差し替え */
+ const how=[...O().querySelectorAll('.card')].find(c=>/動画の作り方/.test(c.textContent));
+ if(how)how.outerHTML=`<div class="card"><h3>動画の出し方</h3><p class="small" style="margin-top:4px;line-height:1.8">1 スマホのカメラで自分を撮る か PCのZoomでスライドを映しながら録画する<br>2 下の「動画を選ぶ」から その動画を選ぶ<br>3「動画を提出する」を押すと 竹田に直接届きます（YouTubeへのアップは不要です）</p>
+  <p class="small" style="margin-top:8px;color:#7a5b16">スマホで撮るときは カメラの設定を「720p」にすると ファイルが小さくなり早く送れます Wi-Fiにつないで送ってください</p></div>`;
+ const box=document.createElement('div');box.id='u2Vs';
+ box.innerHTML=`<label style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;min-height:56px;border:2px dashed #9fc7c1;border-radius:14px;background:#f3f8f7;color:#0b6b66;font-weight:800;cursor:pointer"><input type="file" id="u2VsF" accept="video/*" style="display:none"><span id="u2VsL">動画を選ぶ</span></label>
+  <div id="u2VsP" hidden style="margin-top:10px"><div style="height:12px;border-radius:6px;background:#e3ecea;overflow:hidden"><i id="u2VsBar" style="display:block;height:100%;width:0;background:linear-gradient(90deg,#0b6b66,#2aa197);transition:width .3s"></i></div><p class="small" id="u2VsT" style="margin-top:6px"></p></div>
+  <details style="margin-top:10px"><summary class="small" style="cursor:pointer">YouTubeの限定公開URLで出す場合</summary></details>`;
+ sU.before(box);box.querySelector('details').appendChild(sU);
+ /* 自分の提出の状況 */
+ u2VsMine(list=>{const x=(list||[]).filter(v=>v.kind===id)[0];if(!x||!$('u2Vs'))return;
+  const col=x.st==='認定'?['#e3f2ef','#0b6b66']:x.st==='やり直し'?['#fdecea','#b0413a']:['#fff3d4','#7a5b16'];
+  $('u2Vs').insertAdjacentHTML('beforebegin',`<div style="margin-top:12px;padding:12px 14px;border-radius:14px;background:${col[0]}"><b style="color:${col[1]};font-size:13px">${esc(x.at)} に出した動画　${esc(x.st)}</b>${x.c?`<p style="margin-top:6px;font-size:14px;line-height:1.7;color:#22312f">竹田より　${esc(x.c)}</p>`:''}${x.st==='やり直し'?'<p class="small" style="margin-top:4px">撮り直して もう一度出してください</p>':''}</div>`)});
+ let file=null;const F=$('u2VsF');
+ F.onchange=()=>{file=F.files&&F.files[0];if(!file)return;$('u2VsL').textContent=file.name+'（'+u2MB(file.size)+'）';
+  if(file.size>5*1073741824){$('sE').textContent='5GBまでの動画にしてください カメラの設定を720pにして撮り直すと小さくなります';file=null}else $('sE').textContent=''};
+ const go0=$('sGo').onclick;
+ $('sGo').onclick=()=>{if(!file&&$('sU').value.trim()){go0();return}
+  if(U2VS.busy)return;const n=$('sN').value.trim(),m=$('sM').value.trim();
+  if(!n){$('sE').textContent='お名前を入れてください';return}
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){$('sE').textContent='メールアドレスを確かめてください';return}
+  if(!file){$('sE').textContent='「動画を選ぶ」から 動画を選んでください';return}
+  u2VsSend({id,n,m,msg:$('sG').value.trim(),file})}};
+async function u2VsSend(o){const g=GS();if(!g){$('sE').textContent='いまは送れません 通信を確かめてください';return}
+ U2VS.busy=true;const btn=$('sGo');btn.disabled=true;$('sE').textContent='';$('u2VsP').hidden=false;
+ const T=t=>{const e=$('u2VsT');if(e)e.textContent=t},B=p=>{const e=$('u2VsBar');if(e)e.style.width=p+'%'};
+ let lock=null;try{lock=await navigator.wakeLock.request('screen')}catch(e){}
+ const done=(ok,msg)=>{U2VS.busy=false;try{lock&&lock.release()}catch(e){}if(btn){btn.disabled=false}if(!ok){$('sE')&&($('sE').textContent=msg);btn&&(btn.textContent='続きから送る')}};
+ const f=o.file,key='aqVsUp_'+o.id;let ses=null;try{ses=JSON.parse(localStorage.getItem(key)||'null')}catch(e){}
+ if(!ses||ses.nm!==f.name||ses.sz!==f.size||Date.now()-ses.t>5*86400000){
+  T('送る準備をしています…');
+  ses=await new Promise(res=>g.withSuccessHandler(r=>res(r)).withFailureHandler(()=>res(null)).aqVidStart({n:o.n,m:o.m,kind:o.id,fname:f.name,size:f.size,type:f.type||'video/mp4'}));
+  if(!ses||!ses.ok){done(false,(ses&&ses.msg)||'送る準備ができませんでした 少し待ってから もう一度押してください');return}
+  ses={u:ses.url,nm:f.name,sz:f.size,t:Date.now()};try{localStorage.setItem(key,JSON.stringify(ses))}catch(e){}}
+ const put=(a,b,body)=>new Promise(res=>{const x=new XMLHttpRequest();x.open('PUT',ses.u,true);
+  if(body)x.setRequestHeader('Content-Range',`bytes ${a}-${b-1}/${f.size}`);else x.setRequestHeader('Content-Range',`bytes */${f.size}`);
+  x.upload.onprogress=e=>{if(body){const p=(a+e.loaded)/f.size*100;B(p.toFixed(1));T(`送っています ${Math.floor(p)}%（${u2MB(a+e.loaded)} ／ ${u2MB(f.size)}）この画面を開いたままにしてください`)}};
+  x.onload=()=>res({s:x.status,r:x.getResponseHeader('Range'),b:x.responseText});x.onerror=()=>res({s:0});x.ontimeout=()=>res({s:0});x.send(body||null)});
+ /* どこまで届いているか */
+ let off=0;{const q=await put(0,0,null);if(q.s===200||q.s===201){off=f.size}else if(q.s===308){const m=/bytes=0-(\d+)/.exec(q.r||'');off=m?+m[1]+1:0}else if(q.s===404||q.s===410){try{localStorage.removeItem(key)}catch(e){}done(false,'前の送信の期限が切れました もう一度押すと最初から送ります');return}}
+ const CH=16*1048576;let fid='',tries=0,last=null;
+ while(off<f.size){const end=Math.min(f.size,off+CH);const r=await put(off,end,f.slice(off,end));
+  if(r.s===308){const m=/bytes=0-(\d+)/.exec(r.r||'');off=m?+m[1]+1:end;tries=0;continue}
+  if(r.s===200||r.s===201){try{fid=JSON.parse(r.b).id}catch(e){}off=f.size;last=r;break}
+  if(++tries>6){done(false,'通信が切れました 電波のよい所で「続きから送る」を押してください（届いた分はそのままです）');return}
+  T('通信が途切れたので つなぎ直しています…');await new Promise(z=>setTimeout(z,2000*tries))}
+ B(100);T('届きました 竹田へ知らせています…');
+ const r=await new Promise(res=>g.withSuccessHandler(x=>res(x)).withFailureHandler(()=>res(null)).aqVidDone({n:o.n,m:o.m,kind:o.id,fid,fname:f.name,size:f.size,msg:o.msg}));
+ if(!r||!r.ok){done(false,'動画は届きましたが 記録に失敗しました もう一度押してください');return}
+ try{localStorage.removeItem(key)}catch(e){}
+ S.prof=Object.assign(S.prof||{},{mail:o.m});S.sent=Object.assign(S.sent||{},{[o.id]:today()});save();done(true);toast('動画を提出しました 竹田が確認します');closeO();render()}
+
+/* ===== 竹田さん用：完コピ提出のチェック ===== */
+const _adminView10=adminView;adminView=function(k,d,tab){_adminView10(k,d,tab);const b=$('u2FdBtn')||$('u2DrBtn')||$('u2NtBtn');if(b&&!$('u2VsBtn')){b.insertAdjacentHTML('afterend','<button class="main gold" id="u2VsBtn" style="margin-top:8px">完コピ動画のチェック</button>');$('u2VsBtn').onclick=u2VsAdmin}};
+function u2VsAdmin(){const k=u2Key();if(!k){toast('管理の合言葉を入れてください');return}over('完コピ動画',`<p class="small" style="margin-top:20px;text-align:center">読み込んでいます…</p>`,'',null,true);
+ GS().withSuccessHandler(r=>{if(r&&r.ok){U2VS.adm=r;u2VsAdminDraw()}else{toast('読み込めませんでした');closeO()}}).withFailureHandler(()=>{toast('読み込めませんでした');closeO()}).aqAdminVids(k,{})}
+function u2VsAdminDraw(){const r=U2VS.adm,q=r.q||{},pct=q.lim?Math.round(q.used/q.lim*100):0;
+ const wait=r.list.filter(x=>x.st==='確認待ち'),rest=r.list.filter(x=>x.st!=='確認待ち');
+ const row=x=>`<div class="card" style="margin-top:10px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b style="font-size:16px">${esc(x.n)}</b><span style="font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px;background:${x.st==='認定'?'#e3f2ef':x.st==='やり直し'?'#fdecea':'#fff3d4'};color:${x.st==='認定'?'#0b6b66':x.st==='やり直し'?'#b0413a':'#7a5b16'}">${esc(x.st)}</span></div>
+  <span class="small" style="font-size:12px">${esc(x.kt)} ／ ${esc(x.at)} ／ ${esc(x.mb)}${x.del?' ／ '+esc(x.del):''}</span>${x.msg?`<p style="font-size:13px;margin-top:6px">講師より　${esc(x.msg)}</p>`:''}
+  ${x.fid&&!x.del?`<a class="sub" href="https://drive.google.com/file/d/${esc(x.fid)}/view" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:8px">動画を見る</a>`:''}
+  ${x.st==='確認待ち'?`<textarea data-vc="${x.r}" rows="2" placeholder="講師へのコメント（やり直しのときは直してほしい所を）" style="width:100%;margin-top:8px;padding:10px 12px;border:2px solid var(--line);border-radius:12px;font-size:15px"></textarea>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px"><button class="main" data-vj="${x.r}" data-ok="1">認定する</button><button class="sub" data-vj="${x.r}" data-ok="0">やり直し</button></div>`:x.c?`<p style="font-size:13px;margin-top:6px;color:#4a5a58">コメント　${esc(x.c)}</p>`:''}</div>`;
+ const body=`<div class="gcard" style="padding:14px 16px;margin-top:14px"><b style="font-size:13px">ドライブの使用量　${pct}%</b><div style="height:10px;border-radius:5px;background:#e3ecea;overflow:hidden;margin-top:6px"><i style="display:block;height:100%;width:${pct}%;background:${pct>=80?'#b0413a':'linear-gradient(90deg,#0b6b66,#2aa197)'}"></i></div><p class="small" style="margin-top:4px">${u2MB(q.used||0)} ／ ${u2MB(q.lim||0)}　認定かやり直しを付けた動画は 3日後にゴミ箱へ移り その7日後に完全に消えます</p></div>
+  <h3 style="margin-top:16px">確認待ち ${wait.length}本</h3>${wait.length?wait.map(row).join(''):'<p class="small" style="margin-top:6px">いまはありません</p>'}
+  ${rest.length?`<h3 style="margin-top:18px">これまで</h3>${rest.slice(0,30).map(row).join('')}`:''}`;
+ over('完コピ動画',body,'<button class="sub" id="oC">とじる</button>',null,true);$('oC').onclick=closeO;
+ O().querySelectorAll('[data-vj]').forEach(b=>b.onclick=()=>{const rr=+b.dataset.vj,ok=b.dataset.ok==='1',c=(O().querySelector(`[data-vc="${rr}"]`)||{}).value||'';
+  if(!ok&&!c.trim()){toast('やり直しのときは 直してほしい所をコメントに書いてください');return}
+  if(!confirm(ok?'認定します アプリの完コピ認定にチェックが付きます':'やり直しとして講師に返します'))return;b.disabled=true;
+  GS().withSuccessHandler(x=>{if(x&&x.ok){toast(ok?'認定しました':'やり直しで返しました');u2VsAdmin()}else{toast((x&&x.msg)||'記録できませんでした');b.disabled=false}}).withFailureHandler(()=>{toast('記録できませんでした');b.disabled=false}).aqAdminVidJudge(u2Key(),{r:rr,ok,c:c.trim()})})}
 render();
 }
 </script>
