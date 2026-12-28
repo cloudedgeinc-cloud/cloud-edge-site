@@ -2,7 +2,7 @@ import re,base64
 from playwright.sync_api import sync_playwright as P
 R='/home/claude/cloud-edge-site/'
 s=open(R+'lab/index.html',encoding='utf8').read()
-S=re.search(r'<g clip-path="url\(#lgAt\)"><path d="([^"]+)"',s).group(1)
+S='M0.0 -200.0L173.2 -100.0L173.2 -19.2L0.0 -119.2ZM0.0 -200.0L-173.2 -100.0L-173.2 -100.0L-68.2 -79.8L0.0 -119.2ZM-173.2 -100.0L-68.2 -79.8L173.2 59.6L173.2 100.0L68.2 79.8L-173.2 -59.6ZM0.0 200.0L173.2 100.0L173.2 100.0L68.2 79.8L0.0 119.2ZM0.0 200.0L-173.2 100.0L-173.2 19.2L0.0 119.2Z'
 T='M0 -200L173.2 -100L0 0L-173.2 -100Z';L='M-173.2 -100L0 0L0 200L-173.2 100Z';Q='M173.2 -100L173.2 100L0 200L0 0Z'
 V={ # 上面 左面 右面 のS / 溝 上 左 右
 'A':(('#FFF1BE','#E9C65E'),('#E3BA4C','#C5952B'),('#B98A28','#8C6414'),('#0A8F8C','#087A78','#06605F')),
