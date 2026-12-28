@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CLOUD EDGE 投資信託教育 初級編</title>
-<meta name="claude:search" content="株式会社 CLOUD EDGE の金融教育セミナー「投資信託教育 初級編」を案内するランディングページ。老後資金の不足額や円の実力などの数字で現状を示し、初級編の4章で学べること、動画・オンライン・会場の3つの受講スタイル、講師紹介、参加の流れ、よくある質問、動画視聴の申込と30秒アンケートの導線を載せている。白地に赤と金のグラデーション、写真を背景にした白いパネルのデザイン。">
+<meta name="claude:search" content="株式会社 CLOUD EDGE の金融教育セミナー「投資信託教育 初級編」を案内するランディングページ。老後資金の不足額や円の実力などの数字で現状を示し、初級編の4章で学べること、動画・オンライン・会場の3つの受講スタイル、講師紹介、参加の流れ、よくある質問、動画視聴の申込と30秒アンケートの導線、法人・経営者向けの案内、「投資信託の教育制度を社会に作る」をテーマにした認定講師の募集（講師希望アンケート）を載せている。ヘッダーの「認定講師の方へ」から講師育成アプリ（/app/）へ移動できる。白地に赤と金のグラデーション、写真を背景にした白いパネルのデザイン。">
 <meta name="description" content="投資と投機の違いから、自分の老後の不足額の出し方、月いくらを何年続ければ届くのかまで。60 分で「自分で選び取れる」ようになる、はじめての人のための投資信託教育 初級編。動画・オンライン・会場で受講できます。">
 <link rel="canonical" href="https://cloud-edge.tokyo/">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
@@ -13,6 +13,7 @@
 <meta name="application-name" content="CLOUD EDGE【公式】">
 <link rel="manifest" href="site.webmanifest">
 <meta name="theme-color" content="#d81b23">
+<script>try{if(!sessionStorage.getItem("ce_splash")&&!location.hash&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("splash")}catch(e){}</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="CLOUD EDGE 投資信託教育">
 <meta property="og:title" content="投資信託教育 初級編｜貯金だけで老後は守れますか？">
@@ -41,13 +42,40 @@ img{max-width:100%;display:block}a{color:inherit}
 </head>
 <body>
 
+<!-- ===== 導入アニメーション：赤いグラデーションに金のマークが「ボーン」と現れ、ふっと消えてファーストビューへ ===== -->
+<style>
+#splash{display:none;position:fixed;inset:0;z-index:200;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#d81b23 0%,#9e1218 55%,#5a0a0e 100%);overflow:hidden}
+html.splash #splash{display:grid}
+html.splash body{overflow:hidden}
+#splash .in{display:grid;justify-items:center;gap:clamp(18px,3vw,30px);transform:translateY(-2vh)}
+#splash .mark{width:clamp(96px,16vw,180px);height:auto;opacity:0;transform:scale(.2);filter:drop-shadow(0 18px 40px rgba(0,0,0,.35));animation:sp-pop .75s cubic-bezier(.3,1.6,.5,1) .18s forwards}
+#splash .word{width:clamp(220px,38vw,440px);height:auto;opacity:0;transform:translateY(14px);animation:sp-word .6s ease-out .7s forwards}
+#splash .ring{position:absolute;width:clamp(96px,16vw,180px);aspect-ratio:1;border-radius:50%;border:2px solid rgba(228,201,102,.8);opacity:0;animation:sp-ring .9s ease-out .35s forwards}
+#splash.out{animation:sp-out .8s ease-in-out forwards}
+#splash.out .in{animation:sp-lift .8s ease-in-out forwards}
+@keyframes sp-pop{0%{opacity:0;transform:scale(.2)}60%{opacity:1}100%{opacity:1;transform:scale(1)}}
+@keyframes sp-word{to{opacity:1;transform:translateY(0)}}
+@keyframes sp-ring{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(2.6)}}
+@keyframes sp-out{to{opacity:0;visibility:hidden}}
+@keyframes sp-lift{to{transform:translateY(-6vh) scale(1.06);filter:blur(6px)}}
+</style>
+<div id="splash" aria-hidden="true">
+  <span class="ring"></span>
+  <div class="in">
+    <img class="mark" src="img/brand/mark_gold.png" alt="">
+    <img class="word" src="img/brand/word_white.png" alt="CLOUD EDGE">
+  </div>
+</div>
+
 <!-- ===== ヘッダー ===== -->
 <style>
 .hd{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .hd .wrap{display:flex;align-items:center;gap:24px;height:64px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--disp);font-weight:700;letter-spacing:.12em;font-size:15px}
 .logo small{display:block;font-size:10px;letter-spacing:.2em;color:var(--mute);font-weight:500}
-.nav{display:flex;gap:22px;margin-left:auto;font-size:14px;font-weight:500}
+.nav{display:flex;gap:18px;margin-left:auto;font-size:13.5px;font-weight:500;white-space:nowrap}
+.nav .app{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--gold);color:var(--gold-d);font-weight:700;margin-left:4px}
+.nav .app::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--grad-gold)}
 .nav a{text-decoration:none;color:var(--ink)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;font-family:var(--disp);font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:15px;line-height:1.2;transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-1px)}
@@ -55,7 +83,7 @@ img{max-width:100%;display:block}a{color:inherit}
 .btn-gold{background:var(--grad-gold);color:#fff;box-shadow:0 8px 20px rgba(199,162,46,.28)}
 .btn-ghost{background:#fff;color:var(--red);border:1.5px solid var(--red)}
 .hd .btn{padding:10px 18px;font-size:14px}
-@media (max-width:860px){.nav{display:none}}
+@media (max-width:1000px){.nav{display:none}}
 </style>
 <header class="hd">
   <div class="wrap">
@@ -64,7 +92,7 @@ img{max-width:100%;display:block}a{color:inherit}
       <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e4c966"/><stop offset=".55" stop-color="#c7a22e"/><stop offset="1" stop-color="#a8861a"/></linearGradient></defs></svg>
     </a>
     <nav class="nav" aria-label="ページ内">
-      <a href="#reality">3つの現実</a><a href="#course">初級編とは</a><a href="#style">受講スタイル</a><a href="#corp">法人の方へ</a><a href="#teacher">講師</a><a href="#faq">よくある質問</a>
+      <a href="#reality">3つの現実</a><a href="#course">初級編とは</a><a href="#style">受講スタイル</a><a href="#faq">よくある質問</a><a href="#corp">法人の方へ</a><a href="#recruit">講師になる</a><a class="app" href="/app/" title="認定講師専用 講師育成アプリ">認定講師の方へ</a>
     </nav>
     <a class="btn btn-red" href="#apply">動画で受講する</a>
   </div>
@@ -336,79 +364,6 @@ img{max-width:100%;display:block}a{color:inherit}
   </div>
 </section>
 
-<!-- ===== 法人・経営者の方へ ===== -->
-<style>
-.corp{background:var(--paper)}
-.corp{background:linear-gradient(180deg,#f3f7f5 0%,#fbfcfb 60%,#fff 100%);position:relative;overflow:hidden}
-.corp::before{content:"";position:absolute;right:-160px;top:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,122,118,.10),rgba(10,122,118,0));pointer-events:none}
-.corp .wrap{position:relative}
-.corp .sec-h .ch{color:#0A7A76}
-.corp-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:stretch;margin-top:8px}
-.corp .under{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:end;margin-top:4px}
-.corp-card{background:linear-gradient(160deg,#fff 0%,#f6faf8 100%);border:1px solid #dfe9e4;border-radius:10px;padding:34px 34px 30px;box-shadow:0 20px 44px rgba(10,74,72,.10);display:grid;gap:18px;align-content:space-between}
-.corp-card h3{font-size:22px;font-weight:900;line-height:1.35;margin:0}
-.corp-card h3 span{display:block;font-size:12px;letter-spacing:.2em;color:#0A7A76;font-family:var(--min);font-weight:600;margin-bottom:8px}
-.corp ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
-.corp li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;font-size:15px}
-.corp li i{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#0A4A48,#0A7A76 70%,#2a9d98);color:#fff;display:grid;place-items:center;font-style:normal;font-family:var(--disp);font-weight:900;font-size:13px}
-.corp .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
-.btn-moss{background:linear-gradient(90deg,#0A4A48 0%,#0A7A76 60%,#2a9d98 100%);color:#fff;box-shadow:0 8px 20px rgba(10,74,72,.28)}
-.corp .btn-ghost{border-color:#0A7A76;color:#0A4A48}
-.corp .note{margin:0;font-size:13px;color:var(--mute)}
-.corp-side{display:flex;flex-direction:column;gap:14px}
-.corp-side .vframe{margin:0;max-width:none;border-radius:10px;box-shadow:0 20px 44px rgba(10,74,72,.18)}
-.corp-side .vcap{font-size:13px;color:var(--mute);display:grid;gap:4px;line-height:1.6}
-.corp-side .vcap b{color:#0A4A48;font-size:13px}
-.corp .ill{display:flex;align-items:flex-end;gap:10px}
-.corp .ill img.b{height:124px;width:auto}
-.corp .ill img.p{height:142px;width:auto}
-.lab{display:grid;grid-template-columns:auto 1fr auto;gap:18px 32px;align-items:center;margin-top:28px;padding:22px 28px;border-radius:14px;color:#fff;text-decoration:none;background:linear-gradient(110deg,#0E2A2A 0%,#0A4A48 50%,#0A7A76 100%);box-shadow:0 14px 32px rgba(10,74,72,.26);transition:transform .15s,box-shadow .15s}
-.lab:hover{transform:translateY(-1px);box-shadow:0 18px 38px rgba(10,74,72,.34)}
-.lab .k{font-family:var(--disp);font-size:11px;letter-spacing:.14em;color:#E9C56A;font-weight:700}
-.lab .t{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:30px;line-height:1.05;letter-spacing:.02em;margin:4px 0 0;white-space:nowrap}
-.lab .t small{display:block;font-family:var(--disp);font-size:11px;font-weight:500;letter-spacing:.1em;opacity:.85;margin-top:4px}
-.lab .d{font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.9);margin:0;border-left:1px solid rgba(255,255,255,.25);padding-left:28px}
-.lab .d b{color:#E9C56A;font-weight:700}
-.lab .go{white-space:nowrap;font-family:var(--disp);font-weight:700;font-size:14px;padding:11px 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);color:#fff}
-@media (max-width:860px){.corp-grid{grid-template-columns:1fr;gap:22px}.corp-card{padding:26px 22px}.corp .under{grid-template-columns:1fr;justify-items:center;text-align:center}.corp .ill img.b{height:120px}.corp .ill img.p{height:136px}.lab{grid-template-columns:1fr;gap:14px;padding:22px}.lab .d{border-left:0;padding-left:0}.lab .t{white-space:normal}}
-</style>
-<section class="sec corp" id="corp">
-  <div class="wrap">
-    <div class="sec-h"><div class="ch">FOR COMPANIES</div><h2>法人・経営者の方へ</h2><p>社員の「お金の不安」は、仕事の集中力に直結します。福利厚生としての金融教育を、動画と講師派遣でご提供します。</p></div>
-    <div class="corp-grid">
-      <div class="corp-card">
-        <h3><span>WORKPLACE FINANCIAL EDUCATION</span>職域の金融教育を、御社の福利厚生に</h3>
-        <ul>
-          <li><i>1</i><span>全社員向けの初級編を、動画または講師派遣で実施</span></li>
-          <li><i>2</i><span>経営者向けには、法人のお金の置き方・役員の資産形成まで</span></li>
-          <li><i>3</i><span>受講後のアンケートで、社員ごとの関心に合わせたフォロー</span></li>
-        </ul>
-        <div class="btns"><a class="btn btn-moss" href="/corporate/">法人向けページを見る →</a><a class="btn btn-ghost" href="mailto:cloudedge.inc@gmail.com?subject=法人向け金融教育の相談">法人向けの相談をする</a></div>
-        <p class="note">職域の金融経済教育の詳細・導入の流れは法人向けページへ　ご相談は cloudedge.inc@gmail.com</p>
-      </div>
-      <div class="corp-side">
-        <div class="vframe" data-video="corporate">
-          <img src="img/poster_corp.jpg" alt="法人向け動画のサムネイル">
-          <span class="soon">法人向け 解説動画</span>
-          <span class="play" aria-hidden="true"><i></i></span>
-        </div>
-        <div class="under">
-          <div class="vcap"><b>法人向け 解説動画</b><span>この国の流れと制度の変化<br>なぜいま職域の金融教育なのか</span></div>
-          <div class="ill"><img class="b" src="img/building_green.png" alt=""><img class="p" src="img/people_pair_green.png" alt=""></div>
-        </div>
-      </div>
-    </div>
-    <a class="lab" data-lab href="#" target="_blank" rel="noopener">
-      <div>
-        <div class="k">経営者向けプロジェクト</div>
-        <div class="t">SANDBOX LAB<small>by CLOUD EDGE</small></div>
-      </div>
-      <p class="d">AIを使った、新しいマーケティング手法の開発。本業 <b>×</b> あなたらしさ <b>×</b> AI で、同業者にまねできないアイデアを見つけます。</p>
-      <span class="go">SANDBOX LAB を見る →</span>
-    </a>
-  </div>
-</section>
-
 <!-- ===== 講師 ===== -->
 <style>
 .teacher .grid{display:grid;grid-template-columns:380px 1fr;gap:48px;align-items:center}
@@ -528,9 +483,9 @@ img{max-width:100%;display:block}a{color:inherit}
 .survey .sub{margin:6px 0 20px;font-size:14px;color:var(--mute)}
 .f{display:grid;gap:16px}
 .f label,.f .fs{display:grid;gap:6px;font-size:13px;font-weight:700;color:#3a3333}
-.f .fs{border:0;padding:0;margin:0}.f legend{padding:0;margin-bottom:6px}
+.f .fs{border:0;padding:0;margin:0;min-inline-size:0;min-width:0}.f{min-width:0}.f legend{padding:0;margin-bottom:6px}
 .chips label{display:inline;font-weight:500}
-.f input[type=email],.f input[type=text],.f select{font:inherit;font-size:15px;padding:12px 14px;border:1px solid #d9cfce;border-radius:4px;background:#fff;color:var(--ink)}
+.f input[type=email],.f input[type=text],.f select,.f textarea{width:100%;min-width:0;font:inherit;font-size:15px;padding:12px 14px;border:1px solid #d9cfce;border-radius:4px;background:#fff;color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips input{position:absolute;opacity:0;pointer-events:none}
 .chips span{display:inline-block;padding:8px 14px;border-radius:999px;border:1.5px solid #d9cfce;font-size:13px;font-weight:500;cursor:pointer;background:#fff;transition:all .15s}
@@ -559,7 +514,7 @@ img{max-width:100%;display:block}a{color:inherit}
         <li><i>3</i><span>開始 1 時間前に視聴 URL が届く　開始から 4 時間 何度でも</span></li>
       </ul>
       <a class="btn" id="formlink" href="#" target="_blank" rel="noopener">申込フォームを開く</a>
-      <small>※ 価格はすべて税込。オンライン・会場での受講をご希望の方は 右のアンケートで「オンライン」「会場」を選んでください。開催案内をお送りします。</small>
+      <small>※ 価格はすべて税込。オンライン・会場での受講をご希望の方は アンケートで「オンライン」「会場」を選んでください。開催案内をお送りします。</small>
     </div>
     <div class="survey">
       <h2>まずは 30 秒アンケート</h2>
@@ -595,6 +550,206 @@ img{max-width:100%;display:block}a{color:inherit}
   </div>
 </section>
 
+<!-- ===== 法人・経営者の方へ ===== -->
+<style>
+.corp{background:var(--paper)}
+.corp{background:linear-gradient(180deg,#f3f7f5 0%,#fbfcfb 60%,#fff 100%);position:relative;overflow:hidden}
+.corp::before{content:"";position:absolute;right:-160px;top:-120px;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(10,122,118,.10),rgba(10,122,118,0));pointer-events:none}
+.corp .wrap{position:relative}
+.corp .sec-h .ch{color:#0A7A76}
+.corp-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:stretch;margin-top:8px}
+.corp .under{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:end;margin-top:4px}
+.corp-card{background:linear-gradient(160deg,#fff 0%,#f6faf8 100%);border:1px solid #dfe9e4;border-radius:10px;padding:34px 34px 30px;box-shadow:0 20px 44px rgba(10,74,72,.10);display:grid;gap:18px;align-content:space-between}
+.corp-card h3{font-size:22px;font-weight:900;line-height:1.35;margin:0}
+.corp-card h3 span{display:block;font-size:12px;letter-spacing:.2em;color:#0A7A76;font-family:var(--min);font-weight:600;margin-bottom:8px}
+.corp ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.corp li{display:grid;grid-template-columns:28px 1fr;gap:12px;align-items:start;font-size:15px}
+.corp li i{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#0A4A48,#0A7A76 70%,#2a9d98);color:#fff;display:grid;place-items:center;font-style:normal;font-family:var(--disp);font-weight:900;font-size:13px}
+.corp .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:4px}
+.btn-moss{background:linear-gradient(90deg,#0A4A48 0%,#0A7A76 60%,#2a9d98 100%);color:#fff;box-shadow:0 8px 20px rgba(10,74,72,.28)}
+.corp .btn-ghost{border-color:#0A7A76;color:#0A4A48}
+.corp .note{margin:0;font-size:13px;color:var(--mute)}
+.corp-side{display:flex;flex-direction:column;gap:14px}
+.corp-side .vframe{margin:0;max-width:none;border-radius:10px;box-shadow:0 20px 44px rgba(10,74,72,.18)}
+.corp-side .vcap{font-size:13px;color:var(--mute);display:grid;gap:4px;line-height:1.6}
+.corp-side .vcap b{color:#0A4A48;font-size:13px}
+.corp .ill{display:flex;align-items:flex-end;gap:10px}
+.corp .ill img.b{height:124px;width:auto}
+.corp .ill img.p{height:142px;width:auto}
+.lab{display:grid;grid-template-columns:auto 1fr auto;gap:18px 32px;align-items:center;margin-top:28px;padding:22px 28px;border-radius:14px;color:#fff;text-decoration:none;background:linear-gradient(110deg,#0E2A2A 0%,#0A4A48 50%,#0A7A76 100%);box-shadow:0 14px 32px rgba(10,74,72,.26);transition:transform .15s,box-shadow .15s}
+.lab:hover{transform:translateY(-1px);box-shadow:0 18px 38px rgba(10,74,72,.34)}
+.lab .k{font-family:var(--disp);font-size:11px;letter-spacing:.14em;color:#E9C56A;font-weight:700}
+.lab .t{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:30px;line-height:1.05;letter-spacing:.02em;margin:4px 0 0;white-space:nowrap}
+.lab .t small{display:block;font-family:var(--disp);font-size:11px;font-weight:500;letter-spacing:.1em;opacity:.85;margin-top:4px}
+.lab .d{font-size:13.5px;line-height:1.7;color:rgba(255,255,255,.9);margin:0;border-left:1px solid rgba(255,255,255,.25);padding-left:28px}
+.lab .d b{color:#E9C56A;font-weight:700}
+.lab .go{white-space:nowrap;font-family:var(--disp);font-weight:700;font-size:14px;padding:11px 20px;border-radius:999px;border:1.5px solid rgba(255,255,255,.6);color:#fff}
+@media (max-width:860px){.corp-grid{grid-template-columns:1fr;gap:22px}.corp-card{padding:26px 22px}.corp .under{grid-template-columns:1fr;justify-items:center;text-align:center}.corp .ill img.b{height:120px}.corp .ill img.p{height:136px}.lab{grid-template-columns:1fr;gap:14px;padding:22px}.lab .d{border-left:0;padding-left:0}.lab .t{white-space:normal}}
+</style>
+<section class="sec corp" id="corp">
+  <div class="wrap">
+    <div class="sec-h"><div class="ch">FOR COMPANIES</div><h2>法人・経営者の方へ</h2><p>社員の「お金の不安」は、仕事の集中力に直結します。福利厚生としての金融教育を、動画と講師派遣でご提供します。</p></div>
+    <div class="corp-grid">
+      <div class="corp-card">
+        <h3><span>WORKPLACE FINANCIAL EDUCATION</span>職域の金融教育を、御社の福利厚生に</h3>
+        <ul>
+          <li><i>1</i><span>全社員向けの初級編を、動画または講師派遣で実施</span></li>
+          <li><i>2</i><span>経営者向けには、法人のお金の置き方・役員の資産形成まで</span></li>
+          <li><i>3</i><span>受講後のアンケートで、社員ごとの関心に合わせたフォロー</span></li>
+        </ul>
+        <div class="btns"><a class="btn btn-moss" href="/corporate/">法人向けページを見る →</a><a class="btn btn-ghost" href="mailto:cloudedge.inc@gmail.com?subject=法人向け金融教育の相談">法人向けの相談をする</a></div>
+        <p class="note">職域の金融経済教育の詳細・導入の流れは法人向けページへ　ご相談は cloudedge.inc@gmail.com</p>
+      </div>
+      <div class="corp-side">
+        <div class="vframe" data-video="corporate">
+          <img src="img/poster_corp.jpg" alt="法人向け動画のサムネイル">
+          <span class="soon">法人向け 解説動画</span>
+          <span class="play" aria-hidden="true"><i></i></span>
+        </div>
+        <div class="under">
+          <div class="vcap"><b>法人向け 解説動画</b><span>この国の流れと制度の変化<br>なぜいま職域の金融教育なのか</span></div>
+          <div class="ill"><img class="b" src="img/building_green.png" alt=""><img class="p" src="img/people_pair_green.png" alt=""></div>
+        </div>
+      </div>
+    </div>
+    <a class="lab" data-lab href="#" target="_blank" rel="noopener">
+      <div>
+        <div class="k">経営者向けプロジェクト</div>
+        <div class="t">SANDBOX LAB<small>by CLOUD EDGE</small></div>
+      </div>
+      <p class="d">AIを使った、新しいマーケティング手法の開発。本業 <b>×</b> あなたらしさ <b>×</b> AI で、同業者にまねできないアイデアを見つけます。</p>
+      <span class="go">SANDBOX LAB を見る →</span>
+    </a>
+  </div>
+</section>
+
+
+<!-- ===== 講師募集：投資信託の教育制度を社会に ===== -->
+<style>
+.recruit{background:#3a0608;position:relative;color:#fff;overflow:hidden}
+.recruit::before{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 15% 0%,rgba(216,27,35,.55),transparent 60%),radial-gradient(70% 60% at 100% 100%,rgba(199,162,46,.28),transparent 60%),linear-gradient(180deg,#4a080b,#2a0405)}
+.recruit::after{content:"";position:absolute;right:-40px;top:40px;width:420px;height:520px;background:url(img/brand/mark_gold.png) center/contain no-repeat;opacity:.07;pointer-events:none}
+.recruit .wrap{position:relative}
+.recruit .sec-h .ch{color:var(--gold-l)}
+.recruit .sec-h h2{color:#fff;font-size:clamp(28px,3.8vw,44px);line-height:1.3}
+.recruit .nb{display:inline-block}
+.recruit .sec-h h2 em{font-style:normal;background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.recruit .sec-h p{color:#f3e4e4;opacity:.95;max-width:44em;font-size:16px}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:10px}
+.pillar{background:var(--grad-white);color:var(--ink);border-radius:6px;padding:28px 26px 24px;position:relative;box-shadow:0 20px 44px rgba(0,0,0,.3);overflow:hidden}
+.pillar::before{content:"";position:absolute;left:0;top:0;right:0;height:6px;background:var(--grad-gold)}
+.pillar .n{font-family:var(--min);font-size:12px;letter-spacing:.3em;color:var(--gold-d);font-weight:600}
+.pillar h3{font-size:20px;font-weight:900;margin:8px 0 12px;line-height:1.4}
+.pillar .big{font-family:var(--disp);font-weight:900;font-size:clamp(30px,3.4vw,40px);line-height:1.05;background:var(--grad-red);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:8px}
+.pillar .big small{font-size:.42em;font-weight:700}
+.pillar p{margin:0;font-size:14.5px;color:#3a3333}
+.pillar .src{display:block;margin-top:10px;font-size:11px;color:var(--mute)}
+.system{margin-top:36px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:start}
+.system>*{min-width:0}.sys-steps li>div{min-width:0}
+.system .left{display:grid;gap:22px}
+.sys-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:30px 30px 26px;backdrop-filter:blur(4px)}
+.sys-card h3{font-size:22px;font-weight:900;color:#fff;margin-bottom:6px}
+.sys-card h3 span{display:block;font-family:var(--min);font-size:12px;letter-spacing:.3em;color:var(--gold-l);font-weight:600;margin-bottom:8px}
+.sys-card .lead2{font-size:14.5px;color:#f3e4e4;margin:0 0 18px}
+.sys-steps{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.sys-steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.sys-steps i{width:44px;height:44px;border-radius:50%;background:var(--grad-gold);color:#fff;display:grid;place-items:center;font-style:normal;font-family:var(--disp);font-weight:900;font-size:18px;box-shadow:0 8px 18px rgba(199,162,46,.35)}
+.sys-steps b{display:block;font-size:16px;color:#fff}
+.sys-steps span{font-size:13.5px;color:#e8d6d6;line-height:1.7}
+.sys-card .ctas{margin-top:22px}
+.sys-card .btn-gold{box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.sys-card .appl{display:inline-flex;align-items:center;gap:8px;color:#fff;font-size:13.5px;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:2px;margin-top:16px}
+.sys-card .appl::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--grad-gold)}
+.survey.rec{background:var(--grad-white);color:var(--ink)}
+.survey.rec h2{font-size:22px;font-weight:900;color:var(--ink)}
+.survey.rec .sub{color:var(--mute)}
+.f textarea{font:inherit;font-size:15px;padding:12px 14px;border:1px solid #d9cfce;border-radius:4px;background:#fff;color:var(--ink);min-height:84px;resize:vertical}
+.recruit .mission{margin-top:0;padding:22px 28px;border-left:6px solid;border-image:var(--grad-gold) 1;background:rgba(255,255,255,.05);font-family:var(--min);font-size:16px;line-height:1.95;color:#fff}
+.recruit .mission b{color:var(--gold-l)}
+@media (max-width:860px){.pillars{grid-template-columns:1fr}.system{grid-template-columns:1fr}.recruit::after{width:260px;height:320px;top:auto;bottom:-40px;right:-60px}.sys-card{padding:24px 20px}.recruit .mission{padding:18px 20px;font-size:15px}}
+</style>
+<section class="sec recruit" id="recruit">
+  <div class="wrap">
+    <div class="sec-h">
+      <div class="ch">MISSION・BECOME AN INSTRUCTOR</div>
+      <h2><span class="nb">金融教育の中で</span> <span class="nb">いちばん必要なのは</span><br><em class="nb">投資信託の教育制度</em>　<span class="nb">これを社会に作っていく</span></h2>
+      <p>投資の知識は、本を読めば手に入ります。足りないのは「知識」ではなく、誰もが同じ品質で学べて、学んだあとも伴走してもらえる<b>制度</b>です。私たちは、その制度を全国の認定講師と一緒に作っています。</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="n">01　WHY SOCIETY NEEDS IT</div>
+        <h3>社会にとって、なぜ必要か</h3>
+        <div class="big num">1100<small>兆円</small></div>
+        <p>家計の金融資産 約 2500 兆円のうち、現金・預金は約 1100 兆円。物価と円安で、置いたままのお金は静かに目減りしています。投資と投機の違いを学ぶ機会は、学校にも職場にもほとんどありません。</p>
+        <span class="src">出所：日本銀行「資金循環統計」2026 年 9 月末</span>
+      </div>
+      <div class="pillar">
+        <div class="n">02　POWER TO CHANGE</div>
+        <h3>社会を変える力になる</h3>
+        <div class="big num">1 人<small>→ 100 世帯</small></div>
+        <p>講師 1 人が 1 年に 100 人へ伝えると、その家族と職場に広がります。「なんとなく貯金」から「自分で選び取る」へ。家庭単位でお金の文化が変わる。同じ教材・同じ品質・伴走の仕組みがあるから、講師が増えるほど地域に教育の受け皿ができます。</p>
+      </div>
+      <div class="pillar">
+        <div class="n">03　YOUR OWN ASSETS</div>
+        <h3>自分の資産形成の総合力が上がる</h3>
+        <div class="big num">教える人が<small>いちばん学ぶ</small></div>
+        <p>老後の不足額、資産配分、出口戦略まで。人に説明できるレベルで身につくので、まず自分と家族の資産形成が変わります。講師活動は業務委託。副業からでも、本業としても取り組めます。</p>
+      </div>
+    </div>
+    <div class="system">
+      <div class="left">
+      <div class="sys-card">
+        <h3><span>HOW IT WORKS</span>認定講師になるまで、3 ステップ</h3>
+        <p class="lead2">9 年かけて育ててきた仕組みです。これまで全国で延べ 700 名超の講師を認定し、1 万人超が受講してきました。</p>
+        <ul class="sys-steps">
+          <li><i>1</i><div><b>金融教育家育成セミナーを受講する</b><span>動画 3000 円。制度の全体像と、講師としての伝え方の基本を 60 分で。</span></div></li>
+          <li><i>2</i><div><b>研修と理解度テストで認定</b><span>初級編・中級編の教材をそのまま使えるよう、講師育成アプリと勉強会で学びます。</span></div></li>
+          <li><i>3</i><div><b>開催する・伴走する</b><span>教材・申込フォーム・受講後のフォローまで、本部の仕組みの上で開催。受講者の「次の一歩」まで一緒に。</span></div></li>
+        </ul>
+        <div class="ctas">
+          <a class="btn btn-gold" id="formlink2" href="#" target="_blank" rel="noopener">金融教育家育成セミナーを動画で受講する</a>
+        </div>
+        <a class="appl" href="/app/">すでに認定講師の方は　講師育成アプリへ →</a>
+      </div>
+      <div class="mission">日本に適正な投資信託教育の機会をつくり、各家庭でお金の教育を受けられる社会を実現する。<b>そのために必要なのは、一人の名講師ではなく、同じ品質で伝えられる人が全国にいる「制度」です。</b>その制度を、一緒に作ってくれる方を探しています。</div>
+      </div>
+      <div class="survey rec">
+        <h2>講師業に興味のある方へ　30 秒アンケート</h2>
+        <p class="sub">まだ決めていなくて大丈夫です。関心の度合いを教えてください。講師制度の資料と、次回の説明会のご案内をメールでお送りします。</p>
+        <form class="f" id="rsurvey" novalidate>
+          <fieldset class="fs"><legend>いまの関心</legend>
+            <span class="chips">
+              <label><input type="radio" name="r1" value="まず話を聞きたい" id="r1a"><span>まず話を聞きたい</span></label>
+              <label><input type="radio" name="r1" value="副業として始めたい" id="r1b"><span>副業として始めたい</span></label>
+              <label><input type="radio" name="r1" value="本業として取り組みたい" id="r1c"><span>本業として取り組みたい</span></label>
+              <label><input type="radio" name="r1" value="社員教育に活かしたい" id="r1d"><span>自社の社員教育に活かしたい</span></label>
+            </span>
+          </fieldset>
+          <fieldset class="fs"><legend>伝えたい相手（複数可）</legend>
+            <span class="chips">
+              <label><input type="checkbox" name="r2" value="家族・友人" id="r2a"><span>家族・友人</span></label>
+              <label><input type="checkbox" name="r2" value="職場の同僚" id="r2b"><span>職場の同僚</span></label>
+              <label><input type="checkbox" name="r2" value="お客様・取引先" id="r2c"><span>お客様・取引先</span></label>
+              <label><input type="checkbox" name="r2" value="地域・コミュニティ" id="r2d"><span>地域・コミュニティ</span></label>
+              <label><input type="checkbox" name="r2" value="未定" id="r2e"><span>まだ決めていない</span></label>
+            </span>
+          </fieldset>
+          <label>現在のお仕事
+            <select id="r3" name="r3"><option value="">選んでください</option><option>会社員</option><option>経営者・自営業</option><option>金融・保険関連</option><option>士業・コンサルタント</option><option>主婦・主夫</option><option>その他</option></select>
+          </label>
+          <label>投資の経験
+            <select id="r4" name="r4"><option value="">選んでください</option><option>まだ何もしていない</option><option>NISA・iDeCo を始めている</option><option>投資信託や株を持っている</option><option>人に教えた経験がある</option></select>
+          </label>
+          <label>メールアドレス<input type="email" id="remail" name="email" placeholder="example@mail.com" required autocomplete="email"></label>
+          <label>お名前（任意）<input type="text" id="rname" name="name" placeholder="竹田 陽一" autocomplete="name"></label>
+          <button class="btn btn-gold" type="submit">送信して講師制度の資料を受け取る</button>
+          <p class="note">いただいた情報は株式会社 CLOUD EDGE が講師制度のご案内と資料送付にのみ使用し、第三者に提供しません。<a href="https://sites.google.com/view/cloudedge-privacy" target="_blank" rel="noopener">個人情報保護方針</a></p>
+        </form>
+        <div class="thanks" id="rthanks"><b>ありがとうございます</b>数日以内に、講師制度の資料と説明会のご案内をお送りします。</div>
+      </div>
+    </div>
+  </div>
+</section>
 <!-- ===== フッター ===== -->
 <style>
 .ft{background:#1a1414;color:#fff;padding:48px 0 28px;font-size:13px}
@@ -622,6 +777,9 @@ img{max-width:100%;display:block}a{color:inherit}
       <h4>CONTACT</h4>
       <p>メール：<a href="mailto:cloudedge.inc@gmail.com">cloudedge.inc@gmail.com</a></p>
       <p><a href="https://sites.google.com/view/cloudedge-privacy" target="_blank" rel="noopener">個人情報保護方針</a></p>
+      <h4 style="margin-top:18px">FOR INSTRUCTORS</h4>
+      <p><a href="#recruit">講師になる（投資信託の教育制度）</a></p>
+      <p><a href="/app/">認定講師の方へ　講師育成アプリ</a></p>
     </div>
     <div class="legal">
       <span>本サイトおよびセミナーは金融教育を目的としたものであり、特定の金融商品の勧誘や投資助言を行うものではありません。試算はすべて一定の前提に基づく概算で、将来の運用成果を保証するものではありません。</span>
@@ -646,8 +804,38 @@ for (const f of document.querySelectorAll(".vframe[data-video]")) {
   f.innerHTML = yt ? `<iframe src="https://www.youtube.com/embed/${yt[1]}?rel=0" title="動画" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
                    : `<video src="${url}" controls playsinline poster="${f.querySelector("img")?.src || ""}"></video>`;
 }
-const link = document.getElementById("formlink");
-if (CONFIG.applyFormUrl) link.href = CONFIG.applyFormUrl; else link.addEventListener("click", e => { e.preventDefault(); link.textContent = "申込フォームは準備中です"; });
+for (const link of document.querySelectorAll("#formlink,#formlink2")) {
+  if (CONFIG.applyFormUrl) link.href = CONFIG.applyFormUrl; else link.addEventListener("click", e => { e.preventDefault(); link.textContent = "申込フォームは準備中です"; });
+}
+
+// 導入アニメーション：1 セッションに 1 回。クリックでスキップ
+(() => {
+  const sp = document.getElementById("splash"), root = document.documentElement;
+  if (!root.classList.contains("splash")) return;
+  try { sessionStorage.setItem("ce_splash", "1"); } catch (_) {}
+  let done = false;
+  const end = () => { if (done) return; done = true; sp.classList.add("out"); setTimeout(() => { root.classList.remove("splash"); sp.remove(); }, 820); };
+  sp.addEventListener("click", end);
+  setTimeout(end, 2100);
+})();
+
+// 講師希望アンケート：同じ受け口へ 流入元「講師希望」で送る（台帳の列：気になること＝伝えたい相手 / 投資の経験 / 希望スタイル＝関心（お仕事））
+const rform = document.getElementById("rsurvey");
+rform.addEventListener("submit", async e => {
+  e.preventDefault();
+  const email = document.getElementById("remail");
+  if (!email.checkValidity()) { email.focus(); email.style.borderColor = "#d81b23"; return; }
+  const data = new FormData();
+  const r1 = rform.querySelector('input[name=r1]:checked')?.value || "";
+  const r2 = [...rform.querySelectorAll('input[name=r2]:checked')].map(i => i.value).join("、");
+  const r3 = document.getElementById("r3").value;
+  const vals = { q1: r2, q2: document.getElementById("r4").value, q3: r3 ? `${r1}（${r3}）` : r1, email: email.value, name: document.getElementById("rname").value, source: "講師希望", ref: document.referrer || "", ua: /Mobi|Android|iPhone/i.test(navigator.userAgent) ? "スマホ" : "PC" };
+  if (CONFIG.surveyAction) {
+    for (const k in vals) data.append(CONFIG.surveyEntries[k], vals[k]);
+    try { await fetch(CONFIG.surveyAction, { method: "POST", mode: "no-cors", body: data }); } catch (_) {}
+  }
+  rform.reset(); rform.style.display = "none"; document.getElementById("rthanks").style.display = "block";
+});
 
 const form = document.getElementById("survey");
 form.addEventListener("submit", async e => {
