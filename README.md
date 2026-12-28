@@ -10,5 +10,5 @@
 - `CNAME` … 独自ドメイン設定（GitHub Pages）
 - `lab/` … 経営者向け SANDBOX LAB（https://cloud-edge.tokyo/lab/ ）。申し込みは管理台帳の「アンケート流入」に流入元 SANDBOX LAB で届く。申し込みは SANDBOX PLAY のみ（SESSION は PLAY 参加者へ後日案内）。`lab/index.html` が正本（2026-12-28 に全面差し替え）
 - `lab/video/sandbox_lab.mp4` … SANDBOX LAB の紹介動画（3分42秒 音声つき）。`sandbox_lab_loop.mp4` は音なしの冒頭。初めての人だけロゴの後に全画面で表示（localStorage `ce_lab_film_seen`）、2回目からは最初の画面の動画（`sandbox_lab_card.mp4` 音なし）から再生。字幕の時刻は `lab/index.html` 内の `CC`
-- `art/` … 経営者のための現代アート講座（https://cloud-edge.tokyo/art/ ）。ホーム画面名は CLOUD EDGE ART。`art/index.html` が正本。初めての人だけロゴの後に全画面で動画を表示（localStorage `artlp_seen`）。開催日程は `#schedule`（第1回 2027-01-30 13:00 渋谷区宇田川町 定員20名）。アンケートのボタンはセミナー後アンケートの Google フォームへ（事前登録フォームは未作成）
-- `art/video/digest.mp4` … 現代アート講座のダイジェスト（3分23秒 音声つき）
+- `art/` … 経営者のための現代アート講座（https://cloud-edge.tokyo/art/ ）。ホーム画面名は CLOUD EDGE ART。`art/index.html` が正本。初めての人だけロゴの後に全画面で動画を表示（localStorage `artlp_seen`）。開催日程は `#schedule`（第1回 2027-01-30 13:00 渋谷区宇田川町 定員20名）。参加申し込みは Google フォーム「現代アート講座 参加申し込み」（cloudedge.inc アカウント）へ。参加費 3000円
+- `art/video/digest.mp4` … 現代アート講座のダイジェスト（3分25秒 音声つき。日程は「ホームページからご覧ください」と案内）
