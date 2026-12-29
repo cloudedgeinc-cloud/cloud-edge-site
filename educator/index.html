@@ -66,7 +66,7 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
 .on>.pop,.pop.on{opacity:1;transform:none}
 .rv.l{transform:translateX(-44px)}.rv.r{transform:translateX(44px)}.rv.z{transform:scale(.92)}.rv.l.on,.rv.r.on,.rv.z.on{transform:none}
 .rv.sp{opacity:1;transform:none}
-.sp .w{display:inline-block;opacity:0;transform:translateY(.55em) rotateX(55deg);transform-origin:bottom;transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
+.sp .w{display:inline-block;opacity:0;transform:translateX(-.35em) translateY(.2em);transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1)}
 .sp.on .w{opacity:1;transform:none}
 .sec-h h2 em,.h3 .redt{background:linear-gradient(transparent 66%,rgba(199,162,46,.32) 66%,rgba(199,162,46,.32) 92%,transparent 92%) no-repeat 0 0/0% 100%;transition:background-size 1s ease-out 1s}
 .on.sec-h h2 em,.sec-h h2.on em,.h3.on .redt{background-size:100% 100%}
@@ -75,10 +75,13 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
 .card.red::before{background:var(--grad-red)}.card.gold::before{background:var(--grad-gold)}
 .card.on::before,.on>.card::before{transform:scaleY(1)}
 .band .bg{background-attachment:fixed}
-.band .k{opacity:0;letter-spacing:.9em;transition:opacity .8s,letter-spacing 1.2s ease-out}
-.band.on .k{opacity:1;letter-spacing:.4em}
+.band .k{clip-path:inset(0 100% 0 0);transition:clip-path 1.2s ease-out}
+.band.on .k{clip-path:inset(0 0 0 0)}
 .band .gl{width:0;height:3px;margin:22px auto 0;background:var(--grad-gold);transition:width 1.2s ease-out .9s}
 .band.on .gl{width:120px}
+.band .facts .fact{opacity:0;transform:translateX(-20px);transition:opacity .6s,transform .7s}
+.band.on .facts .fact{opacity:1;transform:none}
+.band.on .facts .fact:nth-child(2){transition-delay:.25s}.band.on .facts .fact:nth-child(3){transition-delay:.5s}
 @media (prefers-reduced-motion:reduce){.rv,.pop,.sp .w{opacity:1;transform:none;transition:none}}
 
 /* ===== header ===== */
@@ -314,10 +317,11 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
 .jn .who{text-align:center;margin-top:14px;font-family:var(--en);letter-spacing:.3em;font-size:13px;color:var(--gold-d)}
 .jn h3{text-align:center;font-family:var(--disp);font-weight:900;font-size:clamp(30px,3.4vw,42px);line-height:1.1;margin-top:4px}
 .jn .c3 h3{color:var(--red)}
-.jn .box{margin-top:16px;padding:22px 22px;border-radius:14px;background:#fff;border:1px solid var(--line)}
-.jn .box b{display:block;font-family:var(--disp);font-size:16.5px;font-weight:900;margin-bottom:6px}
+.jn .box{margin-top:18px;padding:0 10px;text-align:center}
+.jn .box b{display:block;font-family:var(--min);font-size:19px;font-weight:800;margin-bottom:8px;line-height:1.5}
 .jn .box p{font-size:14.5px;color:var(--ink2)}
-.jn .box .ex{margin-top:10px;font-size:13.5px;color:var(--red-d);font-weight:700}
+.jn .box .ex{display:inline-block;margin-top:14px;padding:7px 16px;border-radius:999px;background:var(--grad-gold);color:#fff;font-size:13px;font-weight:700}
+.jn .c3 .box .ex{background:var(--grad-red)}
 .jn.on .c2 .box{transition-delay:.9s}.jn.on .c3 .box{transition-delay:1.7s}
 @media (max-width:900px){.jn .track{display:none}.jn .cols{grid-template-columns:1fr}.plus{grid-template-columns:1fr}.cards.c2{grid-template-columns:1fr!important}.pv .b em{white-space:normal;width:90%;text-align:center;line-height:1.3}.pv .b span{font-size:14px}.pv .b.r span{font-size:16px}}
 
@@ -398,9 +402,11 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
 @media (max-width:900px){.teal{grid-template-columns:1fr}.pplband{grid-template-columns:1fr}}
 
 /* provide */
-.prov{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.pr{border-radius:16px;padding:26px 26px;background:#fff;border:1px solid var(--line);display:flex;gap:18px;align-items:flex-start}
-.pr .n{flex:none;font-family:var(--en);font-size:30px;font-weight:700;color:var(--gold-d);line-height:1}
+.prov{display:grid;grid-template-columns:repeat(3,1fr);gap:0 44px}
+.pr{padding:24px 0;border-bottom:1px solid #d9dade;display:flex;gap:18px;align-items:flex-start;position:relative}
+.pr::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--grad-gold);transition:width 1s ease-out .3s}
+.pr.on::after{width:100%}
+.pr .n{flex:none;font-family:var(--en);font-size:36px;font-weight:700;color:var(--gold-d);line-height:1}
 .pr b{display:block;font-family:var(--disp);font-size:17.5px;font-weight:900;line-height:1.4}
 .pr span{display:block;font-size:14px;color:var(--ink2);margin-top:4px}
 @media (max-width:900px){.prov{grid-template-columns:1fr}}
@@ -514,7 +520,7 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
 @media (max-width:900px){.mk{grid-template-columns:1fr}.mk .side{opacity:1;transform:none}.mk .pyr{order:-1}}
 
 /* road (curriculum) */
-.road{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;align-items:end;padding-top:40px}
+.road{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;align-items:end;padding-top:10px}
 .road .path{position:absolute;left:4%;right:4%;top:0;height:120px;width:92%;stroke-dasharray:1200;stroke-dashoffset:1200;transition:stroke-dashoffset 2.2s ease-in-out .6s}
 .road.on .path{stroke-dashoffset:0}
 .lvc{position:relative;overflow:hidden;border-radius:20px;padding:34px 28px 30px;transform:translateY(40px);opacity:0;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .7s}
@@ -538,27 +544,84 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
 
 /* capitals right */
 .capr .rows{display:grid;gap:14px;margin-top:26px}
-.capr .row{display:flex;gap:18px;align-items:center;padding:18px 22px;border-radius:14px;background:#fff;border:1px solid var(--line)}
-.capr .row.r{background:var(--grad-red);color:#fff;border:0;box-shadow:0 16px 36px rgba(200,16,46,.2)}
-.capr .row .n{font-size:28px;font-weight:700;color:var(--gold-d);min-width:44px}
-.capr .row.r .n{color:#f7d9a0}
+.capr .row{display:flex;gap:20px;align-items:center;padding:20px 4px;position:relative;border-bottom:1px solid #d9dade}
+.capr .row::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--grad-gold);transition:width 1.1s ease-out .4s}
+.capr .row.on::after{width:100%}
+.capr .row.r b{color:var(--red)}.capr .row.r::after{background:var(--grad-red)}
+.capr .row .n{font-size:40px;font-weight:700;color:var(--gold-d);min-width:56px;line-height:1}
+.capr .row.r .n{color:var(--red)}
 .capr .row b{display:block;font-family:var(--disp);font-size:18px;font-weight:900;line-height:1.4}
 .capr .row small{display:block;font-size:13.5px;color:var(--ink2);margin-top:2px}
-.capr .row.r small{color:#fde7e7}
+.capr .row.r small{color:var(--ink2)}
 
 /* teal grid */
 .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.tt{border-radius:16px;padding:24px 22px;background:#fff;border:1px solid var(--line)}
-.tt .ic{width:48px;height:48px;border-radius:50%;background:var(--grad-silver);display:grid;place-items:center;margin-bottom:12px}
+.tt{padding:18px 0;border-bottom:1px solid #d9dade;display:grid;grid-template-columns:48px 1fr;gap:16px;align-items:center}
+.tt .ic{width:48px;height:48px;border-radius:50%;background:var(--grad-silver);display:grid;place-items:center;grid-row:1/3}
 .tt .ic svg{width:24px;height:24px}
 .tt b{display:block;font-family:var(--disp);font-weight:900;font-size:18px;line-height:1.4}
 .tt small{display:block;font-size:13.5px;color:var(--ink2);margin-top:4px}
 .wlf{margin-top:50px;border-radius:20px;padding:40px 44px;background:var(--grad-red);color:#fff;display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;box-shadow:0 24px 60px rgba(158,18,24,.22)}
-.wlf .k{font-family:var(--en);font-size:13px;letter-spacing:.3em;color:#f7d9a0;font-weight:600;grid-column:1/-1}
+.wlf .k{font-family:var(--en);font-size:13px;letter-spacing:.3em;color:#f7d9a0;font-weight:600;margin-bottom:6px}
 .wlf h3{font-family:var(--min);font-weight:800;font-size:clamp(32px,4vw,52px);line-height:1.2;white-space:nowrap}
 .wlf p{font-size:17px;font-weight:700;color:#fff;line-height:1.8}
 .wlf p small{font-weight:500;color:#fde7e7;font-size:14px}
 @media (max-width:900px){.tgrid{grid-template-columns:1fr}.who{grid-template-columns:1fr;gap:14px}.wlf h3{white-space:normal}}
+
+
+/* story 01 */
+.board{align-items:center}
+.story{position:relative;display:grid;gap:30px}
+.story::before{content:"";position:absolute;left:21px;top:24px;bottom:24px;width:2px;background:linear-gradient(180deg,#d9dade 0%,#c7a22e 60%,#c8102e 100%)}
+.sti{display:grid;grid-template-columns:44px 1fr;gap:22px;align-items:start;position:relative}
+.sti .no{width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid #c9cbd3;display:grid;place-items:center;font-size:22px;color:#6a6b73;font-weight:700;position:relative;z-index:1}
+.sti.red .no{background:var(--grad-red);border:0;color:#fff;box-shadow:0 10px 24px rgba(200,16,46,.3)}
+.sti b{display:block;font-family:var(--disp);font-weight:900;font-size:clamp(17px,1.7vw,21px);line-height:1.55}
+.sti.red b{font-size:clamp(19px,1.9vw,23px)}
+.sti p{font-size:14px;color:var(--ink2);margin-top:6px;line-height:1.8}
+.b150{font-family:var(--disp);font-weight:900;font-size:2.4em;color:var(--red);line-height:1;margin:0 6px;vertical-align:-4px}
+.b150 small{font-size:.4em;color:var(--ink);margin-left:2px}
+/* vs2 */
+.vs2{display:grid;grid-template-columns:1fr 2px 1.15fr;gap:44px;align-items:start}
+.vs2 .vline{align-self:stretch;background:linear-gradient(180deg,transparent,#c7a22e 20%,#c7a22e 80%,transparent)}
+.hd2{font-family:var(--disp);font-weight:900;font-size:22px;display:flex;gap:14px;align-items:center;color:#6a6b73}
+.hd2 i{font-style:normal;font-family:var(--en);letter-spacing:.3em;font-size:13px;color:#9a9ba5;font-weight:600}
+.vs2 .hu .hd2{color:var(--red-d)}.vs2 .hu .hd2 i{color:var(--gold-d)}
+.vs2 ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.vs2 li{font-family:var(--disp);font-weight:700;font-size:clamp(18px,1.9vw,24px);display:flex;gap:16px;align-items:center;opacity:0;transform:translateX(-16px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.vs2 li::before{content:"";width:10px;height:10px;border-radius:50%;background:#c9cbd3;flex:none}
+.vs2 .ai li{color:#8a8b93}
+.vs2 .hu li{color:var(--ink);font-weight:900}
+.vs2 .hu li::before{width:12px;height:12px;background:var(--grad-gold)}
+.vs2.on li{opacity:1;transform:none}
+.vs2.on .ai li:nth-child(1){transition-delay:.1s}.vs2.on .ai li:nth-child(2){transition-delay:.2s}.vs2.on .ai li:nth-child(3){transition-delay:.3s}.vs2.on .ai li:nth-child(4){transition-delay:.4s}.vs2.on .ai li:nth-child(5){transition-delay:.5s}
+.vs2.on .hu li:nth-child(1){transition-delay:.7s}.vs2.on .hu li:nth-child(2){transition-delay:.85s}.vs2.on .hu li:nth-child(3){transition-delay:1s}.vs2.on .hu li:nth-child(4){transition-delay:1.15s}.vs2.on .hu li:nth-child(5){transition-delay:1.3s}
+.vs2 p{margin-top:18px;font-size:14px;color:var(--mute)}
+.vs2 .hu p{color:var(--red-d);font-weight:700}
+@media (max-width:900px){.vs2{grid-template-columns:1fr}.vs2 .vline{height:2px;width:120px;background:linear-gradient(90deg,transparent,#c7a22e,transparent)}}
+/* statements */
+.stt .ln{width:0;height:3px;background:var(--grad-gold);margin-bottom:14px;transition:width 1s ease-out .4s}
+.stt.on .ln{width:64px}
+.stt .k{font-family:var(--en);font-size:13px;letter-spacing:.3em;color:var(--gold-d);font-weight:600}
+.stt h3{font-family:var(--min);font-weight:800;font-size:clamp(22px,2.3vw,28px);line-height:1.5;margin-top:6px}
+.stt p{color:var(--ink2);font-size:15px;margin-top:10px}
+/* ripple */
+.ripple svg{width:min(460px,100%);margin-inline:auto;display:block;overflow:visible}
+.ripple .ring{transform:scale(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.ripple.on .ring{transform:scale(1)}
+.ripple.on .r2{transition-delay:.5s}.ripple.on .r3{transition-delay:1s}.ripple.on .r4{transition-delay:1.5s}
+.ripple .lab{opacity:0;transition:opacity .6s}
+.ripple.on .lab{opacity:1}
+.ripple.on .l2{transition-delay:1s}.ripple.on .l3{transition-delay:1.5s}.ripple.on .l4{transition-delay:2s}.ripple.on .l5{transition-delay:2.4s}
+/* tw */
+.tw{display:grid;grid-template-columns:1fr auto 1fr;gap:30px;align-items:center;text-align:center}
+.tw .k{font-family:var(--en);font-size:13px;letter-spacing:.3em;color:var(--gold-d);font-weight:600}
+.tw .big{font-family:var(--min);font-weight:800;font-size:clamp(60px,9vw,120px);line-height:1.1;margin-top:6px}
+.tw .t1 .big{color:transparent;-webkit-text-stroke:2px #a9abb4}
+.tw .t2 .big{background:var(--grad-red);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tw .arr{font-size:64px;color:var(--gold);font-weight:300;line-height:1}
+.tw p{font-size:15px;color:var(--ink2);margin:14px auto 0;max-width:24em}
+@media (max-width:900px){.tw{grid-template-columns:1fr}.tw .arr{transform:rotate(90deg)}}
 
 /* footer */
 .ft{background:#2a1416;color:#fff;padding:48px 0 28px;font-size:13px}
@@ -625,9 +688,10 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
         <svg viewBox="0 0 640 420" aria-label="資本と労働の価値の推移"></svg>
         <p class="srcn">AI時代 この構造が格差を加速させる　働いて稼ぐだけの一本足では 立っていられない</p>
       </div>
-      <div class="col">
-        <div class="tile sil rv r d1"><div class="bign"><span class="cnt" data-to="150">0</span><small>年</small></div><div><div class="k">150 YEARS</div><b>基本的な型が 変わらなかった業界 ― 教育</b><p>同じ机 同じ椅子 話す人と聞く人。教科書を変えても実装まで2年。その間に社会が変わりすぎてしまう。だから民間で、投資教育の価値を高める。</p></div></div>
-        <div class="tile red rv r d2"><div class="bign"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M5 20V9l7-5 7 5v11"/><path d="M9 20v-6h6v6"/></svg></div><div><div class="k">HUMAN CAPITAL</div><b>だからこそ 人の資本を育てる 教育の価値が上がる</b><p>AIの波に先に乗るのは、いつも資本力のある人。金融資本と人的資本を育てられるかどうかで、人生は大きく分かれる。</p></div></div>
+      <div class="story">
+        <div class="sti pop rv"><div class="no en">1</div><div><b>格差が開く時代に 個人にできるのは</b><p>自分の資本 ― 金融資本と人的資本 ― を育てること。そのための知識は、本来 誰にでも開かれているべきもの。</p></div></div>
+        <div class="sti pop rv d1"><div class="no en">2</div><div><b>けれど それを学ぶ「教育」の型は<br><span class="b150"><span class="cnt" data-to="150">0</span><small>年</small></span>変わっていない</b><p>同じ机 同じ椅子 話す人と聞く人。教科書を変えても実装まで2年。その間に、社会は変わりすぎてしまう。</p></div></div>
+        <div class="sti red pop rv d2"><div class="no en">3</div><div><b>だから AI 時代の今 投資信託教育を <span class="redt">民主化</span> し 自分たちの手で変えていく</b><p>学校でも 金融機関でもなく、民間の教育者の手で。それが、このプロジェクトです。</p></div></div>
       </div>
     </div>
   </div>
@@ -652,9 +716,10 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
       <h2 class="rv d1 sp">では 何が <em>人間の仕事</em> として残るのか</h2>
       <p class="rv d2">教育の現場でも、調べる・計算する・要約するはAIに任せていい。けれど、気づきを与えること、そして「信頼している人からだからこそ、新たな問いや気づきを受け取れる」という関係は、人にしか作れません。</p>
     </div>
-    <div class="vs rv">
-      <div class="box"><h3><i>AI</i>AI に任せていいこと</h3><div class="chips"><span style="transition-delay:.1s">調べる</span><span style="transition-delay:.2s">計算する</span><span style="transition-delay:.3s">要約する</span><span style="transition-delay:.4s">資料を整える</span><span style="transition-delay:.5s">シミュレーション</span></div><p class="foot">速く、正確に、休まずに。ここで人が競う必要はない</p></div>
-      <div class="box hum"><h3><i>HUMAN</i>人にしかできないこと</h3><div class="chips"><span style="transition-delay:.6s">問いを立てる</span><span style="transition-delay:.75s">ストーリーで語りかける</span><span style="transition-delay:.9s">気づきを与える</span><span style="transition-delay:1.05s">信頼と責任を引き受ける</span><span style="transition-delay:1.2s">伴走し続ける</span></div><p class="foot">信頼している人からだからこそ、気づきは届く</p></div>
+    <div class="vs2 rv">
+      <div class="side ai"><div class="hd2"><i>AI</i>AI に任せていいこと</div><ul><li>調べる</li><li>計算する</li><li>要約する</li><li>資料を整える</li><li>シミュレーションする</li></ul><p>速く 正確に 休まずに　ここで人が競う必要はない</p></div>
+      <div class="vline"></div>
+      <div class="side hu"><div class="hd2"><i>HUMAN</i>人にしかできないこと</div><ul><li>問いを立てる</li><li>ストーリーで語りかける</li><li>気づきを与える</li><li>信頼と責任を引き受ける</li><li>伴走し続ける</li></ul><p>信頼している人からだからこそ 気づきは届く</p></div>
     </div>
     <div class="split" style="margin-top:70px">
       <div class="rv">
@@ -666,12 +731,12 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
           <div class="lbl" style="left:5%;color:var(--red)">0 → 1<small>気づきの教育</small></div>
           <div class="lbl" style="left:55%;color:#6a6b73">1 → 10<small>学びの積み上げ</small></div>
         </div>
-        <h3 class="h3 rv sp">教育の中で 長く残るのは <span class="redt">0 → 1</span><br>まだ関心のない人に 最初の 1 を灯すこと</h3>
+        <h3 class="h3 rv sp">教育の中で 長く残るのは <span class="redt">0 → 1</span><br><span class="kw">まだ関心のない人に</span> <span class="kw">最初の 1 を</span><span class="kw">灯すこと</span></h3>
         <p class="lead">AIが自分から語りかけ、人と同じレベルで信頼されるまでには、まだ時間がかかる。だからこそ「まだ気づいていない人」に最初の気づきを届ける仕事は、これからも人の仕事として残ります。</p>
       </div>
-      <div class="col">
-        <div class="panel wh rv r d1"><div class="k">AWARENESS</div><h3>知識を授ける前に 気づきを授ける</h3><p>「貯金だけでは守れない」「投資と投機は違う」。その一つの気づきが、相手のお金の置き場所を変え、人生の設計を変えていきます。</p></div>
-        <div class="panel rv r d2"><div class="k">TRUST</div><h3>信頼している人の言葉だから 届く</h3><p>同じ情報でも、誰から聞くかで受け取り方は変わる。信頼関係の上で届けられる気づきは、AIには代替できません。</p></div>
+      <div class="col" style="gap:40px">
+        <div class="stt rv r d1"><div class="ln"></div><div class="k">AWARENESS</div><h3>知識を授ける前に <span class="redt">気づき</span> を授ける</h3><p>「貯金だけでは守れない」「投資と投機は違う」。その一つの気づきが、相手のお金の置き場所を変え、人生の設計を変えていく。</p></div>
+        <div class="stt rv r d2"><div class="ln"></div><div class="k">TRUST</div><h3>信頼している人の言葉だから <span class="redt">届く</span></h3><p>同じ情報でも、誰から聞くかで受け取り方は変わる。信頼関係の上で届けられる気づきは、AIには代替できない。</p></div>
       </div>
     </div>
   </div>
@@ -749,7 +814,6 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
       <p class="rv d2">大人が学べる時間は限られています。だから、短時間で長期投資の「考え方の軸」を最短で組み立てられるカリキュラムにしています。講師は、この完成された教材をそのまま使って登壇します。</p>
     </div>
     <div class="road rv">
-      <svg class="path" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true"><path d="M60 100 C 250 100, 300 60, 500 60 S 760 20, 940 20" fill="none" stroke="#c7a22e" stroke-width="3" stroke-dasharray="10 8"/></svg>
       <div class="lvc l1"><div class="wm en">01</div><div class="k">LEVEL 1</div><h3>初級編</h3><div class="tg">はじめる</div><div class="kws"><span>環境の変化</span><span>なぜ資産形成か</span><span>投資と投機</span><span>月いくらを何年</span></div></div>
       <div class="lvc l2"><div class="wm en">02</div><div class="k">LEVEL 2</div><h3>中級編</h3><div class="tg">続ける</div><div class="kws"><span>長期・積立・分散</span><span>資産配分</span><span>暴落で手放さない</span><span>年1回の見直し</span></div></div>
       <div class="lvc l3"><div class="wm en">03</div><div class="k">LEVEL 3</div><h3>上級編</h3><div class="tg">活かす・取り崩す</div><div class="kws"><span>NISA・iDeCo</span><span>年金との設計</span><span>60歳からの取り崩し</span><span>家族に引き継ぐ</span></div></div>
@@ -797,10 +861,20 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
     <div class="plus" style="margin-top:80px">
       <div class="rv">
         <div class="ch">EDUCATION ONLY ADDS</div>
-        <h3 class="h3 rv sp" style="margin-top:10px">教育は 受けないより 受けた方が<br><span class="redt">プラスの付加価値しか生まない</span></h3>
-        <p class="lead">投資信託の教育は「どの商品が良いか」を言いません。それでも、学んだ人は自分で判断できるようになり、学ばなかった人との差は年々広がっていく。人と社会にプラスであることが間違いない仕事。社会の役に立ちながら、それがそのまま自分のビジネスになる。多くの人がここで初めて、自分の社会的なミッションを感じます。</p>
+        <h3 class="h3 rv sp" style="margin-top:10px">教育は 受ければ受けるほど<br><span class="redt">プラスの付加価値を 生み続ける</span></h3>
+        <p class="lead">投資信託の教育は「どの商品が良いか」を言いません。それでも、学んだ人は自分で判断できるようになり、その判断は家族へ、職場へ、地域へと広がっていく。人と社会にプラスであることが間違いない仕事。社会の役に立ちながら、それがそのまま自分のビジネスになる。多くの人がここで初めて、自分の社会的なミッションを感じます。</p>
       </div>
-      <div class="chart rv r d1" id="gap"><svg viewBox="0 0 640 360" aria-label="学んだ人と学ばなかった人の差"></svg></div>
+      <div class="ripple rv r d1"><svg viewBox="0 0 560 460" aria-label="教育の付加価値が広がっていく">
+          <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9e1218"/><stop offset="1" stop-color="#e8463f"/></linearGradient></defs>
+          <g class="ring r4" style="transform-origin:250px 230px"><circle cx="250" cy="230" r="215" fill="rgba(199,162,46,.06)" stroke="#c7a22e" stroke-width="2" stroke-dasharray="10 8"/></g>
+          <g class="ring r3" style="transform-origin:250px 230px"><circle cx="250" cy="230" r="160" fill="rgba(200,16,46,.06)" stroke="#e8a0a5" stroke-width="2"/></g>
+          <g class="ring r2" style="transform-origin:250px 230px"><circle cx="250" cy="230" r="105" fill="rgba(200,16,46,.1)" stroke="#e8463f" stroke-width="2"/></g>
+          <g class="ring r1" style="transform-origin:250px 230px"><circle cx="250" cy="230" r="52" fill="url(#rg)"/><text x="250" y="224" text-anchor="middle" font-size="18" font-weight="900" fill="#fff" font-family="Zen Kaku Gothic New,sans-serif">教育を</text><text x="250" y="246" text-anchor="middle" font-size="18" font-weight="900" fill="#fff" font-family="Zen Kaku Gothic New,sans-serif">受けた人</text></g>
+          <g class="lab l2"><text x="250" y="150" text-anchor="middle" font-size="17" font-weight="900" fill="#9e1218" font-family="Zen Kaku Gothic New,sans-serif">家族</text></g>
+          <g class="lab l3"><text x="250" y="95" text-anchor="middle" font-size="17" font-weight="900" fill="#9e1218" font-family="Zen Kaku Gothic New,sans-serif">職場・友人</text></g>
+          <g class="lab l4"><text x="250" y="40" text-anchor="middle" font-size="17" font-weight="900" fill="#a8861a" font-family="Zen Kaku Gothic New,sans-serif">地域・社会</text></g>
+          <g class="lab l5"><text x="250" y="452" text-anchor="middle" font-size="14" fill="#7a6e70" font-family="Zen Kaku Gothic New,sans-serif">判断できる人が増え 付加価値は広がり続ける</text></g>
+        </svg></div>
     </div>
 
     <div class="sec-h" style="margin-top:100px;margin-bottom:30px">
@@ -892,10 +966,10 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
       <h2 class="rv d1 sp"><em>伝える</em> から <em>伝わる</em> へ</h2>
       <p class="rv d2">人に訴えかけるとき、必要なのは熱量です。熱量は、相手のプラスになると心から思えるものにしか宿らない。だから私たちは、善意の高い人だけを集めてきました。</p>
     </div>
-    <div class="two">
-      <div class="panel sil rv l"><div class="k">INFORM</div><h3 style="font-size:clamp(34px,4vw,54px)">伝える</h3><p>情報を伝えて動かそうとする人。相手はメリットがあるときだけ動く。もっと良い話があれば次へ。</p></div>
-      <div class="arrow rv d1">→</div>
-      <div class="panel rv r d2"><div class="k">RESONATE</div><h3 style="font-size:clamp(34px,4vw,54px)">伝わる</h3><p>想いを伝えて心を動かす人。心が動くと行動が変わり続ける。信頼が乗るから定着する。</p></div>
+    <div class="tw">
+      <div class="t1 rv l"><div class="k">INFORM</div><div class="big">伝える</div><p>情報を伝えて 動かそうとする。相手はメリットがあるときだけ動き、もっと良い話があれば次へ。</p></div>
+      <div class="arr rv d1">→</div>
+      <div class="t2 rv r d2"><div class="k">RESONATE</div><div class="big">伝わる</div><p>想いを伝えて 心を動かす。心が動くと行動が変わり続け、信頼が乗るから定着する。</p></div>
     </div>
     <div style="margin-top:70px" class="rv">
       <div class="ch" style="justify-content:center">WHAT MAKES IT RESONATE</div>
@@ -934,8 +1008,7 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
       </div>
     </div>
     <div class="wlf rv">
-      <div class="k">WHO WE LOOK FOR</div>
-      <h3>能力より <span class="goldt">人格</span></h3>
+      <div><div class="k">WHO WE LOOK FOR</div><h3>能力より <span class="goldt">人格</span></h3></div>
       <p>思いやりを持ち 人のために惜しみなく努力できる人　そして 自分の人生にまだ期待している人<br><small>年齢も 性別も 金融の知識も 問いません</small></p>
     </div>
     <div class="pplband">
@@ -1116,7 +1189,7 @@ for (let i=0;i<100;i++){ const d=document.createElement("i"); if(i>=10) d.classN
 
 // reveal + phases + counters
 const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }, { threshold: .18, rootMargin: "0px 0px -8% 0px" });
-document.querySelectorAll(".rv,.split,.steps,.teal,.stats,.pop,.road").forEach(el => io.observe(el));
+document.querySelectorAll(".rv,.split,.steps,.teal,.stats,.pop,.road,.vs2").forEach(el => io.observe(el));
 const po = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { const el=e.target, n=+el.dataset.phases||2, gap=+el.dataset.gap||1500; for(let i=1;i<=n;i++) setTimeout(()=>el.classList.add("p"+i), 300+(i-1)*gap); po.unobserve(el); } }, { threshold: .35 });
 document.querySelectorAll(".phase").forEach(el => po.observe(el));
 const co = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { run(e.target); co.unobserve(e.target); } }, { threshold: .6 });
