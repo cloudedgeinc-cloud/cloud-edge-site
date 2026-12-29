@@ -2462,6 +2462,112 @@ function u2UpNote(){if(S.upNote!==1||!S.upline||O().querySelector('.over'))retur
  <p class="small" style="margin-top:12px">上位代理店の登録がまちがっていたときや 竹田と直接お取引する場合は ホームの道のりの「業務委託契約」から変えられます</p>`,`<button class="main" id="upOk">わかりました</button>`,null,true);
  $('upOk').onclick=()=>{S.upNote=2;save1();closeO()}}
 const _render14=render;render=function(){u2UpAuto();const r=_render14.apply(this,arguments);setTimeout(u2UpNote,600);return r};
+
+/* ===================== 出欠管理 ===================== */
+let U2AT=null,U2ATE={};
+const AT_KIND=[['mt','ミーティング',['ミーティング','会議','勉強会','研修','戦略会議']],['af','アフター',['アフター','アフター懇親']],['kn','懇親会',['懇親会','交流会','新年会','忘年会']],['ot','その他',[]]];
+const atKind=k=>{for(const [id,l,a] of AT_KIND)if(a.includes(k))return id;return 'ot'};
+const atMD=d=>{const x=pd(d);return x?`${x.getMonth()+1}/${x.getDate()}（${WD[x.getDay()]}）`:esc(d)};
+const atLeft=d=>{const x=pd(d);if(!x)return 99;const t=new Date();t.setHours(0,0,0,0);return Math.round((x-t)/864e5)};
+function u2AtLoad(cb){const g=GS(),P=S.prof||{};if(!g||!S.name||!P.mail){U2AT=U2AT||[];cb&&cb();return}
+ g.withSuccessHandler(r=>{U2AT=r&&r.ok?r.list:(U2AT||[]);cb&&cb()}).withFailureHandler(()=>{U2AT=U2AT||[];cb&&cb()}).aqAttList(S.name,P.mail)}
+function u2AtCard(){const L=U2AT||[],no=L.filter(x=>!x.ans),due=no.map(x=>x.due).sort()[0],ng=no.some(x=>x.need);
+ return `<button data-u2="att" id="u2AtCard" style="position:relative;z-index:2;display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:-48px 16px 12px;padding:14px 16px;border-radius:16px;text-align:left;${no.length?'background:linear-gradient(135deg,#fbefc9,#e9c96f);color:#3a2b08;box-shadow:0 6px 16px rgba(160,120,30,.22)':'background:#fff;border:1px solid var(--line)'}">
+ <span style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:${no.length?'#fff8e3':'var(--mint)'};font-size:20px">✓</span>
+ <span style="flex:1"><b style="display:block;font-size:16px">出欠管理</b><span class="small" style="color:inherit;opacity:.85">${no.length?`まだ答えていない予定 ${no.length}件${due?'  締切 '+atMD(due):''}${ng?'  出席必須あり':''}`:L.length?`これからの予定 ${L.length}件  すべて回答ずみ`:'いま出欠を取っている予定はありません'}</span></span>
+ ${no.length?`<span style="min-width:26px;height:26px;border-radius:13px;background:#b0413a;color:#fff;font-weight:800;display:grid;place-items:center;font-size:13px">${no.length}</span>`:'<span style="font-size:18px;color:var(--green)">›</span>'}</button>`}
+function u2AtOpen(){
+ if(U2AT===null){over('出欠管理','<p class="small" style="margin-top:20px;text-align:center">読み込んでいます…</p>','',null,true);u2AtLoad(u2AtOpen);return}
+ const L=U2AT||[];
+ const card=x=>{const ed=U2ATE[x.id]||(!x.ans?{a:'',f:'',r:''}:null),lf=atLeft(x.due),tg=(t,c)=>`<span class="tag" style="background:${c[0]};color:${c[1]}">${t}</span>`;
+  const head=`<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><b style="color:var(--gt);font-size:15px">${atMD(x.d)} ${esc(evTime(x))}</b>${tg(esc(AT_KIND.find(k=>k[0]===atKind(x.k))[1]),['var(--mint)','var(--green)'])}${x.need?tg('出席必須',['#fdecea','#b0413a']):''}</div>
+  <h3 style="margin-top:6px;font-size:17px">${esc(x.t)}</h3>
+  <p class="small" style="margin-top:4px;line-height:1.8">${x.p?'場所 '+esc(x.p)+'<br>':''}${x.fee?'会費 '+esc(x.fee)+'<br>':''}参加の形 ${esc(x.form)}  対象 ${esc(x.to)}</p>${x.memo?`<p style="margin-top:6px;font-size:14px;white-space:pre-wrap">${esc(x.memo)}</p>`:''}
+  <p style="margin-top:8px;font-size:13px;font-weight:700;color:${lf<0?'#b0413a':lf<=3?'#a2701a':'var(--mute)'}">締切 ${atMD(x.due)}${lf<0?'  締切を過ぎています 早めに答えてください':lf===0?'  今日まで':'  あと'+lf+'日'}</p>`;
+  if(!ed){const a=x.ans;return `<div class="card" style="margin-top:12px;padding:16px">${head}<div style="margin-top:10px;padding:12px 14px;border-radius:12px;background:${a.a==='出席'?'linear-gradient(135deg,#e3f5ee,#c9ead9)':'#f6eded'}"><b style="color:${a.a==='出席'?'#0b6b66':'#9a3b35'}">${a.a==='出席'?'出席（'+esc(a.f)+'）':'欠席'}</b>${a.r?`<p class="small" style="margin-top:4px">理由 ${esc(a.r)}</p>`:''}<p class="small" style="margin-top:2px;font-size:11px">${esc(a.at)} に回答</p></div><button class="sub" data-atc="${esc(x.id)}" style="margin-top:8px">回答を変える</button></div>`}
+  const sg=(k,opts,v)=>`<div class="seg" style="grid-template-columns:repeat(${opts.length},1fr);margin-top:10px">${opts.map(o=>`<button aria-pressed="${v===o}" data-ats="${esc(x.id)}|${k}|${o}">${o}</button>`).join('')}</div>`;
+  return `<div class="card" style="margin-top:12px;padding:16px;${!x.ans?'border:2px solid #e2c06a':''}">${head}
+  ${sg('a',['出席','欠席'],ed.a)}
+  ${ed.a==='出席'&&x.form==='どちらでも'?sg('f',['リアル','オンライン'],ed.f):''}
+  ${ed.a==='欠席'?`<textarea data-atr="${esc(x.id)}" rows="3" maxlength="300" placeholder="${x.need?'出席が必須の予定です 欠席の理由を書いてください':'欠席の理由（なくても可）'}" style="width:100%;margin-top:10px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;font-size:16px">${esc(ed.r||'')}</textarea>`:''}
+  <p class="er" id="atE_${esc(x.id)}"></p><button class="main" data-atg="${esc(x.id)}" style="margin-top:6px" ${ed.a?'':'disabled'}>この内容で答える</button>${x.ans?`<button class="sub" data-atx="${esc(x.id)}" style="margin-top:8px">やめる</button>`:''}</div>`};
+ const no=L.filter(x=>!x.ans);
+ over('出欠管理',`<span class="tag">出欠管理</span><h2 style="margin-top:8px">これからの予定の出欠</h2><p class="small" style="margin-top:6px">竹田が入れた予定に 出席か欠席かを答えてください 締切の2週間前と1週間前に まだの方へメールでもお知らせします</p>
+ ${L.length?(no.length?`<h3 style="margin-top:16px;color:#a2701a">まだ答えていない予定 ${no.length}件</h3>`:'')+no.map(card).join('')+(L.length>no.length?`<h3 style="margin-top:18px">回答ずみ</h3>`+L.filter(x=>x.ans).map(card).join(''):''):'<div class="card" style="margin-top:14px"><p>いま出欠を取っている予定はありません</p><p class="small" style="margin-top:6px">竹田が予定を入れると ここに出ます</p></div>'}`,`<button class="sub" id="oC">とじる</button>`,null,true);
+ $('oC').onclick=closeO;
+ const X=id=>L.find(x=>x.id===id);
+ O().querySelectorAll('[data-atc]').forEach(b=>b.onclick=()=>{const x=X(b.dataset.atc);U2ATE[x.id]={a:x.ans.a,f:x.ans.f,r:x.ans.r};u2AtOpen()});
+ O().querySelectorAll('[data-atx]').forEach(b=>b.onclick=()=>{delete U2ATE[b.dataset.atx];u2AtOpen()});
+ O().querySelectorAll('[data-atr]').forEach(t=>t.oninput=()=>{const id=t.dataset.atr;U2ATE[id]=U2ATE[id]||{a:'欠席'};U2ATE[id].r=t.value});
+ O().querySelectorAll('[data-ats]').forEach(b=>b.onclick=()=>{const [id,k,v]=b.dataset.ats.split('|');U2ATE[id]=Object.assign({a:'',f:'',r:''},U2ATE[id],{[k]:v});u2AtOpen()});
+ O().querySelectorAll('[data-atg]').forEach(b=>b.onclick=()=>{const x=X(b.dataset.atg),e=Object.assign({a:'',f:'',r:''},U2ATE[x.id]),er=$('atE_'+x.id),P=S.prof||{};
+  if(e.a==='出席'&&x.form==='どちらでも'&&!e.f){er.textContent='リアルかオンラインかを選んでください';return}
+  if(e.a==='欠席'&&x.need&&String(e.r||'').trim().length<2){er.textContent='出席が必須の予定です 欠席の理由を書いてください';return}
+  b.disabled=true;b.textContent='送っています…';
+  GS().withSuccessHandler(r=>{if(!r||!r.ok){er.textContent=(r&&r.msg)||'送れませんでした';b.disabled=false;b.textContent='この内容で答える';return}
+   delete U2ATE[x.id];toast(e.a==='出席'?'出席で答えました':'欠席で答えました');u2AtLoad(()=>{u2AtOpen();if($('vHome').classList.contains('on'))renderHome()})})
+  .withFailureHandler(()=>{er.textContent='通信がうまくいきませんでした もう一度押してください';b.disabled=false;b.textContent='この内容で答える'}).aqAttSave({n:S.name,m:P.mail,id:x.id,a:e.a,f:e.f,r:e.r})});
+}
+const _renderHome15=renderHome;renderHome=function(){_renderHome15();const nx=$('u2Next');if(!nx||$('u2AtCard'))return;
+ if(isOwner()){nx.style.marginTop='0';nx.insertAdjacentHTML('beforebegin',`<button data-u2="atA" id="u2AtCard" style="position:relative;z-index:2;display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:-48px 16px 12px;padding:14px 16px;border-radius:16px;text-align:left;background:linear-gradient(135deg,#fbefc9,#e9c96f);color:#3a2b08"><span style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fff8e3;font-size:20px">✓</span><span style="flex:1"><b style="display:block;font-size:16px">出欠管理</b><span class="small" style="color:inherit">予定を入れる 出欠を見る</span></span><span style="font-size:18px">›</span></button>`);return}
+ if(U2AT===null){U2AT=[];u2AtLoad(()=>{if($('vHome').classList.contains('on'))renderHome()})}
+ const n2=$('u2Next');if(!n2||$('u2AtCard')||!n2.parentNode)return;n2.insertAdjacentHTML('beforebegin',u2AtCard());n2.style.marginTop='0'};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-u2="att"],[data-u2="atA"]');if(!b)return;e.preventDefault();e.stopPropagation();if(b.dataset.u2==='atA')u2AtAdmin();else u2AtOpen()},true);
+
+/* 竹田さん用：予定を入れて 出欠を見る */
+let U2ATA=null,U2ATT='mt';
+function u2AtAdmin(){const k=u2Key();if(!k){toast('管理の合言葉を入れてください');return}
+ if(!U2ATA){over('出欠管理','<p class="small" style="margin-top:20px;text-align:center">読み込んでいます…</p>','',null,true);
+  GS().withSuccessHandler(r=>{if(!r||!r.ok){toast('読み込めませんでした');closeO();return}U2ATA=r.ev;u2AtAdmin()}).withFailureHandler(()=>{toast('読み込めませんでした');closeO()}).aqAdminAtt(k);return}
+ const E=U2ATA,cnt={};E.forEach(x=>{const t=atKind(x.k);cnt[t]=(cnt[t]||0)+1});
+ const tabs=`<div class="seg" style="grid-template-columns:repeat(4,1fr);margin-top:12px">${AT_KIND.map(([id,l])=>`<button aria-pressed="${U2ATT===id}" data-att="${id}" style="font-size:12px;white-space:nowrap;padding:0 2px">${l}${cnt[id]?` ${cnt[id]}`:''}</button>`).join('')}</div>`;
+ const L=E.filter(x=>atKind(x.k)===U2ATT);
+ const row=x=>{const on=x.on,y=x.yes||[],n=x.no||[],u=x.none||[],re=y.filter(z=>z.f==='リアル').length;
+  return `<div class="card" style="margin-top:12px;padding:16px;${x.past?'opacity:.6':''}"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><b style="color:var(--gt)">${atMD(x.d)} ${esc(evTime(x))}</b>${x.need&&on?'<span class="tag" style="background:#fdecea;color:#b0413a">出席必須</span>':''}${x.past?'<span class="tag">終わった予定</span>':''}</div>
+  <h3 style="margin-top:6px">${esc(x.t)}</h3><p class="small" style="margin-top:2px">${x.p?'場所 '+esc(x.p)+'  ':''}${x.fee?'会費 '+esc(x.fee):''}</p>
+  ${on?`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;text-align:center"><div style="padding:8px;border-radius:12px;background:linear-gradient(135deg,#e3f5ee,#c9ead9)"><b style="font-size:20px;color:#0b6b66">${y.length}</b><span class="small" style="display:block">出席 リアル${re} オンライン${y.length-re}</span></div><div style="padding:8px;border-radius:12px;background:#f6eded"><b style="font-size:20px;color:#9a3b35">${n.length}</b><span class="small" style="display:block">欠席</span></div><div style="padding:8px;border-radius:12px;background:#fbf3dc"><b style="font-size:20px;color:#a2701a">${u.length}</b><span class="small" style="display:block">まだ</span></div></div>
+  <p class="small" style="margin-top:6px">対象 ${esc(({all:'講師全員',st:'Statesman',sf:'Statesman と Frontier'})[x.to]||'')}  締切 ${atMD(x.due)}  ${x.mail?'メールで催促する':'メールの催促なし'}</p>
+  <details class="toc" style="margin-top:10px"><summary>名前を見る</summary><div style="padding:0 0 12px;font-size:14px;line-height:1.9"><b style="color:#0b6b66">出席</b><br>${y.map(z=>esc(z.n)+`<span class="small">（${esc(z.f)}）</span>`).join(' ')||'<span class="small">なし</span>'}<br><b style="color:#9a3b35">欠席</b><br>${n.map(z=>`${esc(z.n)}${z.r?`<span class="small" style="color:#9a3b35">（${esc(z.r)}）</span>`:''}`).join('<br>')||'<span class="small">なし</span>'}<br><b style="color:#a2701a">まだ答えていない</b><br>${u.map(esc).join(' ')||'<span class="small">なし</span>'}</div></details>
+  <button class="sub" data-ate="${esc(x.id)}" style="margin-top:8px">予定と出欠の設定を変える</button>`
+  :`<p class="small" style="margin-top:8px">この予定は まだ出欠を取っていません</p><button class="main" data-ate="${esc(x.id)}" style="margin-top:8px">この予定の出欠を取る</button>`}</div>`};
+ over('出欠管理',`<span class="tag">竹田さん用</span><h2 style="margin-top:8px">予定と出欠</h2><button class="main gold" id="atNew" style="margin-top:12px">予定を入れる</button>${tabs}
+ ${L.map(row).join('')||'<p class="small" style="margin-top:16px">この種類の予定は まだありません</p>'}`,`<button class="sub" id="oC">とじる</button>`,null,true);
+ $('oC').onclick=()=>{U2ATA=null;closeO()};$('atNew').onclick=()=>u2AtForm(null);
+ O().querySelectorAll('[data-att]').forEach(b=>b.onclick=()=>{U2ATT=b.dataset.att;u2AtAdmin()});
+ O().querySelectorAll('[data-ate]').forEach(b=>b.onclick=()=>u2AtForm(E.find(x=>x.id===b.dataset.ate)));
+}
+function u2AtForm(x){const k=u2Key(),nw=!x;x=x||{k:AT_KIND.find(a=>a[0]===U2ATT)[1]};
+ const isSt=t=>/statesman|ステイツマン|ステツマン/i.test(t||'');
+ const F={id:x.id||'',sr:x.sr||'',k:AT_KIND.find(a=>a[0]===atKind(x.k))[1],d:x.d||'',s:x.s||'',e:x.e||'',t:x.t||'',p:x.p||'',fee:x.fee||'',memo:x.memo||'',to:x.to||(isSt(x.t)?'st':'all'),need:x.on?!!x.need:isSt(x.t),form:x.form||'どちらでも',due:x.on&&x.due?x.due:'',mail:x.on?!!x.mail:true};
+ const inp=(id,v,ex)=>`<input id="${id}" value="${esc(v)}" ${ex||'type="text"'} style="width:100%;min-height:50px;margin-top:6px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;font-size:16px;background:#fff">`;
+ const sg=(n,opts,v)=>`<div class="seg" style="grid-template-columns:repeat(${opts.length},1fr);margin-top:6px">${opts.map(([val,l])=>`<button aria-pressed="${v===val}" data-af="${n}|${val}" style="font-size:13px">${l}</button>`).join('')}</div>`;
+ const iso=d=>d?d.replace(/\//g,'-'):'',slash=d=>d?d.replace(/-/g,'/'):'';
+ const draw=()=>{over('予定を入れる',`<span class="tag">竹田さん用</span><h2 style="margin-top:8px">${nw?'予定を入れる':'予定と出欠の設定'}</h2>
+ <h3 style="margin-top:14px">種類</h3>${sg('k',AT_KIND.map(a=>[a[1],a[1]]),F.k).replace(/font-size:13px/g,'font-size:12px;white-space:nowrap;padding:0 2px')}
+ <h3 style="margin-top:14px">日付</h3>${inp('afD',iso(F.d),'type="date"')}
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><div><p class="small">開始</p>${inp('afS',F.s,'type="time"')}</div><div><p class="small">終了（なくても可）</p>${inp('afE',F.e,'type="time"')}</div></div>
+ <h3 style="margin-top:14px">タイトル</h3>${inp('afT',F.t,'type="text" maxlength="80" placeholder="例 Statesman 戦略会議"')}
+ <h3 style="margin-top:14px">場所（なくても可）</h3>${inp('afP',F.p,'type="text" maxlength="60" placeholder="例 渋谷 Zoom"')}
+ <h3 style="margin-top:14px">会費（なくても可）</h3>${inp('afF',F.fee,'type="text" maxlength="40" placeholder="例 5000円 当日現金"')}
+ <h3 style="margin-top:14px">対象</h3>${sg('to',[['all','講師全員'],['st','Statesman'],['sf','Statesman と Frontier']],F.to)}
+ <h3 style="margin-top:14px">出席必須</h3>${sg('need',[['1','必須（欠席は理由を書く）'],['0','自由']],F.need?'1':'0')}
+ <h3 style="margin-top:14px">参加の形</h3>${sg('form',[['どちらでも','リアルとオンライン'],['リアルのみ','リアルのみ'],['オンラインのみ','オンラインのみ']],F.form)}
+ <h3 style="margin-top:14px">出欠の締切</h3><p class="small">空のときは 予定の1週間前</p>${inp('afU',iso(F.due),'type="date"')}
+ <h3 style="margin-top:14px">メールで催促</h3>${sg('mail',[['1','2週間前と1週間前に送る'],['0','送らない']],F.mail?'1':'0')}
+ <h3 style="margin-top:14px">説明（なくても可）</h3><textarea id="afM" rows="3" maxlength="300" style="width:100%;margin-top:6px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;font-size:16px">${esc(F.memo)}</textarea>
+ <p class="er" id="afEr"></p>`,`<button class="main gold" id="afGo">保存して 出欠を取る</button><button class="sub" id="afBack">もどる</button>`,null,true);
+ const keep=()=>{F.d=slash($('afD').value);F.s=$('afS').value;F.e=$('afE').value;F.t=$('afT').value;F.p=$('afP').value;F.fee=$('afF').value;F.due=slash($('afU').value);F.memo=$('afM').value};
+ O().querySelectorAll('[data-af]').forEach(b=>b.onclick=()=>{keep();const [n,v]=b.dataset.af.split('|');F[n]=n==='need'||n==='mail'?v==='1':v;draw()});
+ $('afT').addEventListener('change',()=>{if(nw&&isSt($('afT').value)&&F.to==='all'){keep();F.to='st';F.need=true;draw()}});
+ $('afBack').onclick=()=>u2AtAdmin();
+ $('afGo').onclick=()=>{keep();if(!/^\d{4}\/\d{2}\/\d{2}$/.test(F.d)||!F.t.trim()){$('afEr').textContent='日付とタイトルを入れてください';return}
+  $('afGo').disabled=true;$('afGo').textContent='保存しています…';
+  GS().withSuccessHandler(r=>{if(!r||!r.ok){$('afEr').textContent=(r&&r.msg)||'保存できませんでした';$('afGo').disabled=false;$('afGo').textContent='保存して 出欠を取る';return}
+   toast('予定を保存しました 出欠を取り始めます');U2ATT=AT_KIND.find(a=>a[1]===F.k)[0];U2ATA=null;S.ev=null;u2AtAdmin()})
+  .withFailureHandler(()=>{$('afEr').textContent='通信がうまくいきませんでした';$('afGo').disabled=false;$('afGo').textContent='保存して 出欠を取る'})
+  .aqAdminAttSave(k,{id:F.id,sr:F.sr,d:F.d,s:F.s,e:F.e,t:F.t.trim(),p:F.p.trim(),k:F.k,fee:F.fee.trim(),memo:F.memo.trim(),to:F.to,need:F.need,form:F.form,due:F.due,mail:F.mail,on:true})}};
+ draw()}
+const _adminView16=adminView;adminView=function(k,d,tab){_adminView16(k,d,tab);const b=$('u2GdBtn');if(b&&!$('u2AtBtn')){b.insertAdjacentHTML('afterend','<button class="main gold" id="u2AtBtn" style="margin-top:8px">出欠管理（予定を入れる 出欠を見る）</button>');$('u2AtBtn').onclick=()=>{U2ATA=null;u2AtAdmin()}}};
 render();
 }
 </script>
