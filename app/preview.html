@@ -2249,7 +2249,7 @@ const _renderHome8=renderHome;renderHome=function(){_renderHome8();if(isOwner())
  (btn||nx.lastElementChild).after(lanes);
  const pn=$('u2PNext');if(pn)pn.remove();
  /* はじめての一歩には 吹き出しを1回だけ */
- if(!cp&&btn&&n>=0){const g=document.createElement('div');g.className='u2gold';g.innerHTML=`<span style="font-size:11px;font-weight:800;letter-spacing:.08em;opacity:.85">次にやること</span><b style="display:block;font-size:15px;margin-top:2px">${esc(itemTitle(PATH[n][1]))}</b>`;btn.before(g);btn.classList.add('u2pulse');return}
+ if(btn&&n>=0){const g=document.createElement('div');g.className='u2gold';g.innerHTML=`<span style="font-size:11px;font-weight:800;letter-spacing:.08em;opacity:.85">次にやること</span><b style="display:block;font-size:15px;margin-top:2px">${esc(itemTitle(PATH[n][1]))}</b>`;btn.before(g);if(!cp)btn.classList.add('u2pulse');return}
  const key='aqHint_'+(n>=0?PATH[n][1]:'done');let t0=0;try{t0=+localStorage.getItem(key)||0;if(!t0){t0=Date.now();localStorage.setItem(key,String(t0))}}catch(e){}
  if(Date.now()-t0<9000&&btn&&!document.getElementById('u2VG')){
   const b=document.createElement('div');b.className='u2hint';b.innerHTML=`<b>次はここ</b>　${esc(n>=0?itemTitle(PATH[n][1]):'')}`;b.style.cssText='position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 10px);background:#0e3f3c;color:#fff;font-size:12.5px;padding:7px 12px;border-radius:10px;white-space:nowrap;box-shadow:0 8px 20px rgba(14,63,60,.3);animation:u2hb 1.6s ease-in-out infinite;z-index:3;pointer-events:none';
@@ -2568,6 +2568,27 @@ function u2AtForm(x){const k=u2Key(),nw=!x;x=x||{k:AT_KIND.find(a=>a[0]===U2ATT)
   .aqAdminAttSave(k,{id:F.id,sr:F.sr,d:F.d,s:F.s,e:F.e,t:F.t.trim(),p:F.p.trim(),k:F.k,fee:F.fee.trim(),memo:F.memo.trim(),to:F.to,need:F.need,form:F.form,due:F.due,mail:F.mail,on:true})}};
  draw()}
 const _adminView16=adminView;adminView=function(k,d,tab){_adminView16(k,d,tab);const b=$('u2GdBtn');if(b&&!$('u2AtBtn')){b.insertAdjacentHTML('afterend','<button class="main gold" id="u2AtBtn" style="margin-top:8px">出欠管理（予定を入れる 出欠を見る）</button>');$('u2AtBtn').onclick=()=>{U2ATA=null;u2AtAdmin()}}};
+
+/* ===================== 章ごとの色味 ===================== */
+const U2PAL=[['#2f8f83','#e3f4f0'],['#3a6ea5','#e5eefa'],['#6a55b5','#eeeafb'],['#b04a63','#fbe9ee'],['#c0702e','#fdeee0'],['#a88a17','#faf4d6'],['#4f8a3a','#eaf4e2'],['#2b8a9e','#e1f3f7'],['#4a5bb0','#e7eafa'],['#b0862a','#fbf0d2']];
+(function(){const st=document.createElement('style');st.textContent=U2PAL.map(([c,b],i)=>`.u2c${i}{--c:${c};--cb:${b}}`).join('')+`
+.u2st[class*="u2c"] .u2sh{align-items:center;background:linear-gradient(115deg,#fff 0%,#fff 30%,var(--cb) 100%);border:1px solid color-mix(in srgb,var(--c) 22%,#fff);border-left:5px solid var(--c);border-radius:16px;padding:12px 14px;margin:0 0 12px;min-height:54px;box-shadow:0 4px 12px color-mix(in srgb,var(--c) 10%,transparent)}
+.u2st[class*="u2c"] .u2sh b{color:var(--c);font-size:13px;letter-spacing:.04em}
+.u2st[class*="u2c"] .u2sh small{color:var(--c);font-weight:700}
+.u2st.l[class*="u2c"] .u2sh{opacity:.72;box-shadow:none}
+.u2st[class*="u2c"] .u2dot{border-color:color-mix(in srgb,var(--c) 40%,#fff)}
+.u2st.d[class*="u2c"] .u2dot{background:var(--c);border-color:var(--c)}
+.u2st.d[class*="u2c"] .ln i{background:color-mix(in srgb,var(--c) 70%,#fff)}
+.u2st.on[class*="u2c"] .u2dot{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 55%,#fff));box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 22%,transparent)}
+.u2st[class*="u2c"] .u2card{background:linear-gradient(165deg,#fff 0%,#fff 40%,var(--cb) 100%);border:2px solid color-mix(in srgb,var(--c) 55%,#fff);box-shadow:0 10px 24px color-mix(in srgb,var(--c) 14%,transparent)}
+.u2st[class*="u2c"] .u2card.d{border:1px solid color-mix(in srgb,var(--c) 30%,#fff);box-shadow:none}
+.u2st[class*="u2c"] .u2card>div:first-child{color:var(--c)!important}
+.u2next[class*="u2c"]{background:linear-gradient(170deg,#fff 0%,#fff 42%,var(--cb) 100%);border-top:5px solid var(--c)}
+.u2next[class*="u2c"] .u2chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 65%,#fff));margin-bottom:8px}`;document.head.appendChild(st)})();
+const u2CurStage=()=>{const n=nextIdx();return n<0?STAGES.length-1:PATH[n][0]};
+const _renderLearn19=renderLearn;renderLearn=function(){_renderLearn19.apply(this,arguments);document.querySelectorAll('#vLearn .u2road .u2st').forEach((e,i)=>e.classList.add('u2c'+(i%U2PAL.length)))};
+const _renderHome19=renderHome;renderHome=function(){_renderHome19();const nx=$('u2Next');if(!nx||isOwner())return;const s=u2CurStage();nx.classList.add('u2c'+s);
+ if(!nx.querySelector('.u2chip')&&STAGES[s])nx.insertAdjacentHTML('afterbegin',`<span class="u2chip">${esc(STAGES[s][0])}  ${esc(STAGES[s][1])}</span>`)};
 render();
 }
 </script>
