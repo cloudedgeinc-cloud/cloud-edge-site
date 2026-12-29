@@ -2222,6 +2222,8 @@ let u2wasWide=u2Wide();window.addEventListener('resize',()=>{const w=u2Wide();if
 
 /* ===== いまのあなたへ：学ぶ と 実行する を いつも見えるように ===== */
 function u2CoachMsg(){const n=nextIdx(),st=n<0?9:PATH[n][0],cp=isDone('beg_copy'),sem=semN(),px=u2PractNext();const pid=px.length?px[0][0]:'';
+ const PRE={reg:'まずは講師登録から 3分ほどで終わります 登録すると あなた専用の道のりが始まります',contract:'次は業務委託契約です 電子署名で そのまま締結できます',att_beg:'次は 初級編の動画を申し込んで 視聴しましょう 視聴日を選ぶと 当日に視聴URLが届きます',att_mid:'初級編の次は 中級編です 同じように 視聴日を申し込んで 視聴しましょう',att_sem:'最後に 金融教育家育成セミナーを視聴します ここまでで 3つの視聴がそろいます',mendan:'3つの視聴 おつかれさまでした 次は 竹田との面談を予約しましょう',beg_buy:'面談のあとは 初級編の資料を購入して 完コピの準備に入ります',beg_copy:'初級編を 自分の言葉で話せるまで完コピして 動画をアプリから提出しましょう 認定されると 実践がひらきます'};
+ if(n>=0&&!cp&&PRE[PATH[n][1]])return PRE[PATH[n][1]];
  if(st===0){if(!isDone('reg'))return 'まずは講師登録から 3分ほどで終わります 登録すると あなた専用の道のりが始まります';
   if(!isDone('contract'))return '次は業務委託契約です 契約が済むと 学びの章がひらいていきます';
   return 'いまは「知る」段階です 初級編 中級編 育成セミナーを受けて 竹田との面談で 講師としての一歩を決めましょう'}
@@ -2243,10 +2245,11 @@ const _renderHome8=renderHome;renderHome=function(){_renderHome8();if(isOwner())
  nx.insertAdjacentHTML('afterbegin',coach);
  const btn=nx.querySelector('button.main');const learnLab=`<span style="font-size:11px;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:7px;background:#e3f2ef;color:#0b6b66;margin-right:6px">学ぶ</span>`;
  const tag=nx.querySelector('.tag');if(tag&&n>=0)tag.insertAdjacentHTML('beforebegin',learnLab);
- const lanes=document.createElement('div');lanes.id='u2Lanes';lanes.style.marginTop='12px';lanes.innerHTML=lane('実行する',['#fff3d4','#7a5b16'],act)+(daily?lane('毎日',['#fdecea','#b0413a'],daily):'');
+ const lanes=document.createElement('div');lanes.id='u2Lanes';lanes.style.marginTop='12px';lanes.innerHTML=cp?(lane('実行する',['#fff3d4','#7a5b16'],act)+(daily?lane('毎日',['#fdecea','#b0413a'],daily):'')):'';
  (btn||nx.lastElementChild).after(lanes);
  const pn=$('u2PNext');if(pn)pn.remove();
  /* はじめての一歩には 吹き出しを1回だけ */
+ if(!cp&&btn&&n>=0){const g=document.createElement('div');g.className='u2gold';g.innerHTML=`<span style="font-size:11px;font-weight:800;letter-spacing:.08em;opacity:.85">次にやること</span><b style="display:block;font-size:15px;margin-top:2px">${esc(itemTitle(PATH[n][1]))}</b>`;btn.before(g);btn.classList.add('u2pulse');return}
  const key='aqHint_'+(n>=0?PATH[n][1]:'done');let t0=0;try{t0=+localStorage.getItem(key)||0;if(!t0){t0=Date.now();localStorage.setItem(key,String(t0))}}catch(e){}
  if(Date.now()-t0<9000&&btn&&!document.getElementById('u2VG')){
   const b=document.createElement('div');b.className='u2hint';b.innerHTML=`<b>次はここ</b>　${esc(n>=0?itemTitle(PATH[n][1]):'')}`;b.style.cssText='position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 10px);background:#0e3f3c;color:#fff;font-size:12.5px;padding:7px 12px;border-radius:10px;white-space:nowrap;box-shadow:0 8px 20px rgba(14,63,60,.3);animation:u2hb 1.6s ease-in-out infinite;z-index:3;pointer-events:none';
@@ -2382,7 +2385,7 @@ const _renderHome11=renderHome;renderHome=function(){_renderHome11();if(isOwner(
   <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:15px;color:${open?'#4b3c9e':'#7a8686'}">ガーディアンの手続き</b><span style="font-size:12px;font-weight:800;color:${open?'#4b3c9e':'#9aa5a5'}">${open?n+'／'+GD_N:'🔒'}</span></div>
   <div style="display:flex;gap:4px;margin-top:8px">${[...Array(GD_N).keys()].map(i=>`<i style="flex:1;height:6px;border-radius:3px;background:${i<n?'#6a5acd':'#e6e3f6'}"></i>`).join('')}</div>
   <span class="small" style="display:block;margin-top:6px;font-size:12px">${open?(nxt?'つぎ　'+esc(nxt):'すべて完了しました'):'初級編の完コピと 竹田との面談のあとに ひらきます'}</span></button>`;
- nx.insertAdjacentHTML('afterend',card)};
+ if(open)nx.insertAdjacentHTML('afterend',card)};
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-u2="gd"]');if(!t)return;e.stopPropagation();e.preventDefault();u2GdForm()},true);
 
 /* 竹田さん用：ガーディアン手続きの一覧 */
@@ -2393,6 +2396,42 @@ function u2GdAdmin(){const k=u2Key();if(!k){toast('管理の合言葉を入れ�
   const rows=L.map(x=>`<tr><td style="text-align:left"><b>${esc(x.name)}</b><span class="small" style="display:block;font-size:10px">${esc(x.at)}</span></td><td>${cell(x.ap)}</td><td>${cell(x.tr)}</td><td>${x.gm==='yes'?cell(x.gmd||'取得'):x.ex?`<span style="color:#a2701a;font-weight:800;font-size:11px">試験 ${esc(x.ex)}</span>`:'<span style="color:#c4cccc">未</span>'}</td></tr>`).join('');
   over('ガーディアン手続き',`<p class="small" style="margin-top:6px">完コピと面談が終わった講師が 自分で記録した進み具合です（${L.length}人）</p><div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:12px;text-align:center"><thead><tr style="color:#4b3c9e;font-size:11px"><th style="text-align:left">講師</th><th>申込</th><th>研修 ロープレ</th><th>外務員二種</th></tr></thead><tbody>${rows||'<tr><td colspan="4" class="small" style="padding:20px">まだ記録はありません</td></tr>'}</tbody></table></div><style>#over td,#over th{padding:8px 4px;border-bottom:1px solid #eef2f2}</style>`,'<button class="sub" id="oC">とじる</button>',null,true);$('oC').onclick=closeO})
  .withFailureHandler(()=>{toast('読み込めませんでした');closeO()}).aqAdminGd(k)}
+
+/* ===== 見た目の微調整と 次にやることの金の吹き出し ===== */
+(function(){const st=document.createElement('style');st.textContent=`
+.u2gold{position:relative;margin:4px 0 12px;padding:10px 14px;border-radius:14px;color:#3a2b08;background:linear-gradient(135deg,#f6e3a8,#e0bd62);box-shadow:0 6px 16px rgba(160,120,30,.25);text-align:center}
+.u2gold::after{content:"";position:absolute;left:50%;top:100%;transform:translateX(-50%);border:9px solid transparent;border-top-color:#e2c06a}
+.u2pulse{animation:u2pl 1.8s ease-in-out infinite}@keyframes u2pl{0%,100%{box-shadow:0 0 0 0 rgba(224,189,98,.0)}50%{box-shadow:0 0 0 6px rgba(224,189,98,.45)}}
+.over button.main,.over button.sub,.over button.gold{text-align:center;justify-content:center}
+.toc .card{padding:14px 16px!important}
+.toc>button.main{display:flex;align-items:center;justify-content:center;width:100%;margin:8px 0 14px!important}
+.over .card p.small{line-height:1.7}`;document.head.appendChild(st)})();
+
+/* ===== 講師登録：住所は番地まで 電話番号は桁数まで 確かめる ===== */
+const PREFS='北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県'.split(' ');
+const _openReg13=openReg;openReg=function(){_openReg13();const ad=$('rAd');if(!ad)return;
+ const z=s=>String(s||'').replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[－ー−‐]/g,'-');
+ const P=S.prof||{},A=P.addrP||{};
+ const box=document.createElement('div');box.id='rAdBox';
+ const inp=(id,ph,v,extra)=>`<input type="text" id="${id}" placeholder="${ph}" value="${esc(v||'')}" ${extra||''} style="margin-top:6px">`;
+ box.innerHTML=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${inp('rZip','郵便番号（例 150-0002）',A.zip,'inputmode="numeric" autocomplete="postal-code"')}<select id="rPref" style="margin-top:6px;width:100%;padding:12px 14px;border:2px solid var(--line);border-radius:12px;font-size:16px;background:#fff"><option value="">都道府県</option>${PREFS.map(p=>`<option ${A.pref===p?'selected':''}>${p}</option>`).join('')}</select></div>
+ ${inp('rCity','市区町村（例 渋谷区渋谷）',A.city,'autocomplete="address-level2"')}
+ ${inp('rStr','町名 番地（例 2丁目21-1）',A.str,'autocomplete="address-line1"')}
+ ${inp('rBld','建物名 部屋番号（例 ○○ビル 1202号室）',A.bld,'autocomplete="address-line2"')}
+ <label class="ck" style="border:0;padding:6px 0 0"><input type="checkbox" id="rNoBld" ${A.nobld?'checked':''}><span class="small">建物名 部屋番号はない（一戸建て）</span></label>`;
+ ad.type='hidden';ad.after(box);const h=ad.previousElementSibling;if(h&&h.classList.contains('small'))h.textContent='郵便番号を入れると 市区町村まで自動で入ります 番地と部屋番号まで正確に入れてください';
+ /* 郵便番号から自動入力 */
+ $('rZip').addEventListener('input',()=>{const d=z($('rZip').value).replace(/\D/g,'');if(d.length!==7)return;
+  fetch('https://zipcloud.ibsnet.co.jp/api/search?zipcode='+d).then(r=>r.json()).then(j=>{const x=j&&j.results&&j.results[0];if(!x)return;$('rPref').value=x.address1;if(!$('rCity').value.trim())$('rCity').value=x.address2+x.address3;$('rStr').focus()}).catch(()=>{})});
+ const tel=$('rT');if(tel)tel.placeholder='例 090-1234-5678';
+ /* 送る前に確かめる */
+ O().addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#rGo')||!$('rZip'))return;
+  const zip=z($('rZip').value).replace(/\D/g,''),pref=$('rPref').value,city=$('rCity').value.trim(),str=z($('rStr').value.trim()),bld=$('rBld').value.trim(),nob=$('rNoBld').checked,tl=tel?z(tel.value).replace(/\D/g,''):'';
+  const er=zip.length!==7?'郵便番号を7桁で入れてください':!pref?'都道府県を選んでください':city.length<2?'市区町村を入れてください':!/\d/.test(str)?'町名と番地を 番地の数字まで入れてください（例 2丁目21-1）':(!bld&&!nob)?'建物名と部屋番号を入れてください（一戸建ての方は「ない」にチェック）':(tel&&!/^0\d{9,10}$/.test(tl))?'電話番号を 市外局番から10桁か11桁で入れてください':'';
+  if(er){e.stopImmediatePropagation();e.preventDefault();$('rEr').textContent=er;$('rEr').scrollIntoView({block:'center',behavior:'smooth'});return}
+  ad.value=`〒${zip.slice(0,3)}-${zip.slice(3)} ${pref}${city}${str}${bld?' '+bld:''}`;if(tel)tel.value=tl.replace(/^(0\d{1,4})(\d{2,4})(\d{4})$/,(m,a,b,c)=>a+'-'+b+'-'+c);
+  S.prof=Object.assign(S.prof||{},{addrP:{zip,pref,city,str,bld,nobld:nob}});save()},true);
+};
 render();
 }
 </script>
