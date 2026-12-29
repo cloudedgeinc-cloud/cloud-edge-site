@@ -1189,6 +1189,7 @@ function sync(){
    if(r.direct){if(S.direct!==1||!S.dirLock){S.direct=1;S.dirLock=1;save1();render()}}
    else if(S.dirLock||(S.dirSent&&S.direct===1&&!sentDir)){S.dirLock=0;if(S.dirSent){S.direct=0;S.dirSent=0}save1();render()}
   }
+  if(r&&Array.isArray(r.int)&&!S.intAt){const P2=S.prof||{};if(JSON.stringify(P2.int||[])!==JSON.stringify(r.int)){S.prof=Object.assign(P2,{int:r.int});save1()}}
   if(r&&r.snap){let ch=0;const z=r.snap;for(const k in (z.done||{}))if(z.done[k]&&!S.done[k]){S.done[k]=z.done[k];ch=1}for(const k in (z.best||{})){const v=+z.best[k];if(!(S.best[k]>=v)){S.best[k]=v;ch=1}}(z.sems||[]).forEach(d=>{S.sems=S.sems||[];if(!S.sems.includes(d)){S.sems.push(d);ch=1}});for(const k in (z.gd||{}))if(z.gd[k]&&!(S.gd||{})[k]){S.gd=S.gd||{};S.gd[k]=z.gd[k];ch=1}if(ch){save1();render();toast('前の記録を取り込みました')}}
   if(r&&r.md&&r.md!==S.mdt){S.mdt=r.md;save1();toast('竹田との面談日時が決まりました '+r.md)}
   if(!r||!r.st)return;let ch=[];
@@ -2631,6 +2632,21 @@ function u2Sum(){const ids=['reg','contract','att_beg','att_mid','att_sem','mend
  const ch=[];for(let s=2;s<STAGES.length;s++){const it=stageItems(s);ch.push(it.filter(([id])=>isDone(id)).length+'/'+it.length)}
  const n=nextIdx(),dn=PATH.filter(p=>isDone(p[1])).length;
  return {now:n<0?'修了':STAGES[PATH[n][0]][0]+' '+itemTitle(PATH[n][1]),pct:Math.round(dn/PATH.length*100),st,ch,sems:semN(),qb:S.best.qb!=null?S.best.qb:''}}
+
+/* ===================== 興味のあるプロジェクト（わたし） ===================== */
+const U2IP=[['corp','職域の金融経済教育','法人や経営者に 社員の金融経済教育を届ける取り組み'],['art','経営者向け現代アート講座','経営者のための 現代アートの講座'],['sbx','Sandbox Project','AIを事業に実装するための 経営者の取り組み']];
+const _renderMe21=renderMe;renderMe=function(){_renderMe21();const lb=$('licBox');const card=lb&&lb.closest('.card');if(!card||$('u2IpCard'))return;
+ const P=S.prof||{},on=P.int||[];
+ card.insertAdjacentHTML('afterend',`<div class="card" id="u2IpCard"><h3>興味のあるプロジェクト</h3><p class="small" style="line-height:1.7">本業の金融教育のほかに 関わってみたい取り組みにチェックしてください プロジェクトが立ち上がるときに 竹田からご連絡します</p>
+ <div style="margin-top:8px">${U2IP.map(([id,t,d])=>`<label class="ck" style="align-items:flex-start"><input type="checkbox" data-ip="${id}" ${on.includes(id)?'checked':''}><span><b style="font-size:15px">${esc(t)}</b><span class="small" style="display:block">${esc(d)}</span></span></label>`).join('')}</div>
+ <p class="er" id="ipEr"></p><button class="main" id="ipGo" style="margin-top:6px">保存する</button></div>`);
+ $('ipGo').onclick=()=>{const v=[...document.querySelectorAll('[data-ip]')].filter(x=>x.checked).map(x=>x.dataset.ip),g=GS(),P2=S.prof||{};
+  S.prof=Object.assign(P2,{int:v});S.intAt=Date.now();save1();
+  if(!g||!P2.mail){toast('保存しました');return}
+  $('ipGo').disabled=true;$('ipGo').textContent='保存しています…';
+  g.withSuccessHandler(r=>{$('ipGo').disabled=false;$('ipGo').textContent='保存する';if(!r||!r.ok){$('ipEr').textContent=(r&&r.msg)||'保存できませんでした';return}S.prof.int=r.int||v;save1();toast(v.length?'保存しました 立ち上がるときにご連絡します':'保存しました')})
+  .withFailureHandler(()=>{$('ipGo').disabled=false;$('ipGo').textContent='保存する';$('ipEr').textContent='通信がうまくいきませんでした もう一度押してください'}).aqIntSet({n:S.name,m:P2.mail,int:v})};
+};
 render();
 }
 </script>
