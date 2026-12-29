@@ -366,7 +366,7 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
 .eff{gap:0}
 .eff .ef+.ef{border-left:1px solid #d9dade}
 .ef .ic{width:72px;height:72px;margin:0 auto 14px;border-radius:50%;background:var(--grad-silver);display:grid;place-items:center}
-.ef.r .ic{background:var(--grad-red)}
+.ef .ic img{width:40px;height:40px}
 .ef.r h3{color:var(--red-d)}
 .ef .ic svg{width:34px;height:34px}
 .ef h3{font-family:var(--disp);font-weight:900;font-size:20px;line-height:1.45}
@@ -594,7 +594,9 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
 .b150{font-family:var(--disp);font-weight:900;font-size:2.4em;color:var(--red);line-height:1;margin:0 6px;vertical-align:-4px}
 .b150 small{font-size:.4em;color:var(--ink);margin-left:2px}
 /* vs2 */
-.vs2{display:grid;grid-template-columns:1fr 2px 1.15fr;gap:44px;align-items:start}
+.vs2{display:grid;grid-template-columns:1fr 2px 1.1fr auto;gap:44px;align-items:end}
+.vs2 .fig{height:320px;width:auto;align-self:end;opacity:0;transform:translateY(20px);transition:opacity .8s 1.2s,transform .8s 1.2s}
+.vs2.on .fig{opacity:1;transform:none}
 .vs2 .vline{align-self:stretch;background:linear-gradient(180deg,transparent,#c7a22e 20%,#c7a22e 80%,transparent)}
 .hd2{font-family:var(--disp);font-weight:900;font-size:22px;display:flex;gap:14px;align-items:center;color:#6a6b73}
 .hd2 i{font-style:normal;font-family:var(--en);letter-spacing:.3em;font-size:13px;color:#9a9ba5;font-weight:600}
@@ -610,7 +612,7 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
 .vs2.on .hu li:nth-child(1){transition-delay:.7s}.vs2.on .hu li:nth-child(2){transition-delay:.85s}.vs2.on .hu li:nth-child(3){transition-delay:1s}.vs2.on .hu li:nth-child(4){transition-delay:1.15s}.vs2.on .hu li:nth-child(5){transition-delay:1.3s}
 .vs2 p{margin-top:18px;font-size:14px;color:var(--mute)}
 .vs2 .hu p{color:var(--red-d);font-weight:700}
-@media (max-width:900px){.vs2{grid-template-columns:1fr}.vs2 .vline{height:2px;width:120px;background:linear-gradient(90deg,transparent,#c7a22e,transparent)}}
+@media (max-width:900px){.vs2{grid-template-columns:1fr}.vs2 .fig{display:none}.vs2 .vline{height:2px;width:120px;background:linear-gradient(90deg,transparent,#c7a22e,transparent)}}
 /* statements */
 .stt .ln{width:0;height:3px;background:var(--grad-gold);margin-bottom:14px;transition:width 1s ease-out .4s}
 .stt.on .ln{width:64px}
@@ -664,6 +666,21 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
 .teacher .q{font-size:15px}
 .sys,.survey{padding:26px 20px}
 }
+
+
+/* figures */
+.lic{position:absolute;right:28px;bottom:26px;width:64px;height:64px;opacity:.9}
+.lic.w{filter:brightness(0) invert(1);opacity:.85}
+.dotsw{display:flex;align-items:flex-end;gap:26px}
+.dotsw .dots{flex:1}
+.dotsw .fig.q{height:260px;width:auto;opacity:0;transform:translateY(16px);transition:opacity .8s 1.4s,transform .8s 1.4s}
+.on .dotsw .fig.q{opacity:1;transform:none}
+.stairs{position:relative;margin-top:150px}
+.stairs .fig.top{position:absolute;right:calc(10% - 20px);bottom:100%;height:150px;width:auto;margin-bottom:-2px;opacity:0;transform:translateY(14px);transition:opacity .7s 1.5s,transform .7s 1.5s;z-index:1}
+.stairs.on .fig.top{opacity:1;transform:none}
+.cards.c3f{grid-template-columns:1fr 1fr auto;align-items:end}
+.cards.c3f .fig.pair{height:260px;width:auto;justify-self:end}
+@media (max-width:900px){.cards.c3f{grid-template-columns:1fr}.cards.c3f .fig.pair{height:200px;justify-self:center}.dotsw .fig.q{height:180px}.stairs .fig.top{height:110px}.stairs{margin-top:110px}}
 
 /* footer */
 .ft{background:#2a1416;color:#fff;padding:48px 0 28px;font-size:13px}
@@ -722,7 +739,7 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
     <div class="sec-h">
       <div class="ch rv"><b>01</b>WHAT IS HAPPENING</div>
       <h2 class="rv d1 sp">仕事が <em class="kw">AI に奪われ始めた</em><br><span class="kw">まだ奪われて</span><span class="kw">いなくても</span> <span class="kw">その気配を</span><span class="kw">感じている人が</span><span class="kw">増えています</span></h2>
-      <p class="rv d2">テクノロジーには二つの側面があります。人の仕事を代替すること。そして、企業の利益を劇的に高めること。問題は、その利益を誰が受け取るのか、です。</p>
+      <p class="rv d2">テクノロジーは、人の仕事を代替し、企業の利益を劇的に高める。問題は、その利益を誰が受け取るのか、です。</p>
     </div>
     <div class="board">
       <div class="chart rv l" id="cvl">
@@ -756,12 +773,13 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
     <div class="sec-h">
       <div class="ch rv"><b>02</b>WHAT REMAINS HUMAN</div>
       <h2 class="rv d1 sp"><span class="kw">では 何が</span> <em class="kw">人間の仕事</em> <span class="kw">として</span><span class="kw">残るのか</span></h2>
-      <p class="rv d2">教育の現場でも、調べる・計算する・要約するはAIに任せていい。けれど、気づきを与えること、そして「信頼している人からだからこそ、新たな問いや気づきを受け取れる」という関係は、人にしか作れません。</p>
+      <p class="rv d2">調べる・計算する・要約するはAIに任せていい。けれど、気づきを与えることと、信頼の上で受け取ってもらえる関係は、人にしか作れません。</p>
     </div>
     <div class="vs2 rv">
       <div class="side ai"><div class="hd2"><i>AI</i>AI に任せていいこと</div><ul><li>調べる</li><li>計算する</li><li>要約する</li><li>資料を整える</li><li>シミュレーションする</li></ul><p>速く 正確に 休まずに　ここで人が競う必要はない</p></div>
       <div class="vline"></div>
       <div class="side hu"><div class="hd2"><i>HUMAN</i>人にしかできないこと</div><ul><li>問いを立てる</li><li>ストーリーで語りかける</li><li>気づきを与える</li><li>信頼と責任を引き受ける</li><li>伴走し続ける</li></ul><p>信頼している人からだからこそ 気づきは届く</p></div>
+      <img class="fig woman" src="img/woman.png" alt="" width="289" height="817" loading="lazy">
     </div>
     <div class="split" style="margin-top:70px">
       <div class="rv">
@@ -856,9 +874,9 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
       <p class="rv d2">大人が学べる時間は限られています。だから、短時間で長期投資の「考え方の軸」を最短で組み立てられるカリキュラムにしています。講師は、この完成された教材をそのまま使って登壇します。</p>
     </div>
     <div class="road rv">
-      <div class="lvc l1"><div class="wm en">01</div><div class="k">LEVEL 1</div><h3>初級編</h3><div class="tg">はじめる</div><div class="kws"><span>環境の変化</span><span>なぜ資産形成か</span><span>投資と投機</span><span>月いくらを何年</span></div></div>
-      <div class="lvc l2"><div class="wm en">02</div><div class="k">LEVEL 2</div><h3>中級編</h3><div class="tg">続ける</div><div class="kws"><span>長期・積立・分散</span><span>資産配分</span><span>暴落で手放さない</span><span>年1回の見直し</span></div></div>
-      <div class="lvc l3"><div class="wm en">03</div><div class="k">LEVEL 3</div><h3>上級編</h3><div class="tg">活かす・取り崩す</div><div class="kws"><span>NISA・iDeCo</span><span>年金との設計</span><span>60歳からの取り崩し</span><span>家族に引き継ぐ</span></div></div>
+      <div class="lvc l1"><div class="wm en">01</div><img class="lic" src="img/ico_coins_r.png" alt="" width="88" height="88"><div class="k">LEVEL 1</div><h3>初級編</h3><div class="tg">はじめる</div><div class="kws"><span>環境の変化</span><span>なぜ資産形成か</span><span>投資と投機</span><span>月いくらを何年</span></div></div>
+      <div class="lvc l2"><div class="wm en">02</div><img class="lic w" src="img/ico_shield_r.png" alt="" width="88" height="88"><div class="k">LEVEL 2</div><h3>中級編</h3><div class="tg">続ける</div><div class="kws"><span>長期・積立・分散</span><span>資産配分</span><span>暴落で手放さない</span><span>年1回の見直し</span></div></div>
+      <div class="lvc l3"><div class="wm en">03</div><img class="lic" src="img/ico_family_r.png" alt="" width="88" height="88"><div class="k">LEVEL 3</div><h3>上級編</h3><div class="tg">活かす・取り崩す</div><div class="kws"><span>NISA・iDeCo</span><span>年金との設計</span><span>60歳からの取り崩し</span><span>家族に引き継ぐ</span></div></div>
     </div>
     <div class="tenets">
       <div class="tn pop rv"><div class="n">1</div><div><b>正しいポートフォリオより 続けられるポートフォリオ</b><span>実質コストより 行動ギャップのコストの方が大きい</span></div></div>
@@ -879,10 +897,10 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
     <div class="sec-h">
       <div class="ch rv"><b>05</b>MISSION</div>
       <h2 class="rv d1 sp"><span class="kw">仕事や経営は</span> <span class="kw">本来</span><br><em class="kw">社会の問題を</em><em class="kw">解決する</em> <span class="kw">ためにある</span></h2>
-      <p class="rv d2">けれど、その機会に恵まれた人は多くありません。社会的なミッションを持てないまま働いている人が、9割ではないでしょうか。問題は本人ではなく、機会がなかったことです。</p>
+      <p class="rv d2">けれど、その機会に恵まれた人は多くありません。問題は本人ではなく、機会がなかったことです。</p>
     </div>
     <div class="split rv" style="align-items:center">
-      <div class="dots" aria-hidden="true"></div>
+      <div class="dotsw"><div class="dots" aria-hidden="true"></div><img class="fig q" src="img/pair_q.png" alt="" width="509" height="900" loading="lazy"></div>
       <div>
         <div class="num" style="font-size:clamp(90px,12vw,150px);color:var(--red)">9<small style="font-size:.38em;margin-left:8px;color:var(--ink)">割</small></div>
         <p style="font-size:clamp(18px,2vw,22px);font-weight:800;line-height:1.6;margin-top:6px">社会的なミッションを<br>持てないまま働いている</p>
@@ -940,7 +958,7 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
     <div class="sec-h">
       <div class="ch rv"><b>06</b>WHAT HAPPENS TO YOU</div>
       <h2 class="rv d1 sp"><span class="kw">講師は</span> <em class="kw">自分が学ぶこと</em> <span class="kw">から始まる</span></h2>
-      <p class="rv d2">学ぶ、伝える、使命を持つ。この順番で、人は講師になっていきます。本業と並行して、コストやリスクをかけずに始められます。鍵は、しっかりと学びに時間を割き、人に伝わる知識を得ていくことです。</p>
+      <p class="rv d2">学ぶ、伝える、使命を持つ。この順番で、人は講師になっていきます。本業と並行して、コストやリスクをかけずに。鍵は、学びに時間を割くことです。</p>
     </div>
     <div class="steps rv">
       <div class="step"><div class="k">STEP 1</div><div class="w">学ぶ</div><p>長期・分散・複利を 自分が熟知する。それはまず、自分と家族の資産形成の成果になる。</p></div>
@@ -957,6 +975,7 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
         <p class="lead">知識はインプット。知恵は、それを人に伝えるアウトプットの表現力。そして知性は、難しいことをシンプルに言い切る力。講師として学び続けると、この階段を自然に上っていきます。</p>
       </div>
       <div class="stairs rv">
+        <img class="fig top" src="img/man.png" alt="" width="226" height="861" loading="lazy">
         <div class="stair" style="height:36%"><b>熱量</b><small>人の役に<br>立ちたい</small></div>
         <div class="stair" style="height:52%"><b>学ぶ意欲</b><small>自分から<br>学びに向かう</small></div>
         <div class="stair" style="height:68%"><b>知識</b><small>インプット</small></div>
@@ -966,9 +985,9 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
     </div>
 
     <div class="eff" style="margin-top:80px">
-      <div class="ef pop rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#6a6b73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 10l7-7 7 7"/></svg></div><h3>あなたの一言で<br>相手のお金の置き場所が変わる</h3><p>人の人生に与える影響が大きい仕事。だから学びを深め続ける。その努力は、まず自分の資産形成の総合力として返ってきます。</p></div>
-      <div class="ef pop rv d1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#6a6b73" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><h3>喜ばれた事実が<br>本当の「いいね」になる</h3><p>承認が積み重なると、「自分はこれくらいだ」という基準値が上がっていく。あなたの熱量を磨き合えるのは、最も親しい10人です。</p></div>
-      <div class="ef r pop rv d2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M15 20a5 5 0 0 1 6.5-4.5"/></svg></div><h3>周りに現れる人の<br>レイヤーが上がる</h3><p>人は、人によってしか磨かれない。すでに熱量高くこの仕事に向き合う人たちが、周りにいます。</p></div>
+      <div class="ef pop rv"><div class="ic"><img src="img/ico_fx.png" alt="" width="88" height="88"></div><h3>あなたの一言で<br>相手のお金の置き場所が変わる</h3><p>人の人生に与える影響が大きい仕事。だから学びを深め続ける。その努力は、まず自分の資産形成の総合力として返ってきます。</p></div>
+      <div class="ef pop rv d1"><div class="ic"><img src="img/ico_shield_r.png" alt="" width="88" height="88"></div><h3>喜ばれた事実が<br>本当の「いいね」になる</h3><p>承認が積み重なると、「自分はこれくらいだ」という基準値が上がっていく。あなたの熱量を磨き合えるのは、最も親しい10人です。</p></div>
+      <div class="ef r pop rv d2"><div class="ic"><img src="img/ico_family_r.png" alt="" width="88" height="88"></div><h3>周りに現れる人の<br>レイヤーが上がる</h3><p>人は、人によってしか磨かれない。すでに熱量高くこの仕事に向き合う人たちが、周りにいます。</p></div>
     </div>
   </div>
 </section>
@@ -1020,9 +1039,10 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
       </div>
       <p style="text-align:center;max-width:44em;margin-inline:auto;color:var(--ink2)">想いは才能ではなく、身につけられる。論理性は学びで育ち、人間性は人によって磨かれる。周りにいる人の人間性の良さが、あなたを磨いていきます。</p>
     </div>
-    <div class="cards c2" style="margin-top:60px;grid-template-columns:1fr 1fr">
+    <div class="cards c3f" style="margin-top:60px">
       <div class="card rv"><div class="k">LEADERSHIP</div><h3>人前で話す力は 究極のリーダーシップ</h3><p>でも、難しく考えなくていい。感動した映画を友達に話すとき、緊張しませんよね。それがプレゼンテーションです。</p></div>
       <div class="card red rv d1"><div class="k">EVERY WEEK</div><h3>毎週 登壇できる場がある</h3><p>培おうと思っても場がない力が、ここでは毎週鍛えられる。回数が経験値に変わります。</p></div>
+      <img class="fig pair rv d2" src="../img/people_pair2.png" alt="" width="517" height="861" loading="lazy">
     </div>
   </div>
 </section>
@@ -1033,7 +1053,7 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
     <div class="sec-h">
       <div class="ch rv"><b>08</b>TEAL ORGANIZATION</div>
       <h2 class="rv d1 sp"><span class="kw">誰も雇わない</span> <em class="kw">ティール組織</em><br><span style="font-size:.62em;font-weight:700;color:var(--ink2)">対等な法人格が 同じビジョンで集まる</span></h2>
-      <p class="rv d2">上司も部下もいない。一人ひとりが独立した対等な事業者として、同じ志のまわりに集まる。これからの人間に必要なのは、人とのコミュニケーション、熱量の交換、そして高い熱量の人が周りにいることです。</p>
+      <p class="rv d2">上司も部下もいない。一人ひとりが独立した対等な事業者として、同じ志のまわりに集まる。必要なのは、熱量の交換と、高い熱量の人が周りにいることです。</p>
     </div>
     <div class="teal rv">
       <svg viewBox="0 0 600 520" aria-hidden="true">
