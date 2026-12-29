@@ -1189,12 +1189,13 @@ function sync(){
    if(r.direct){if(S.direct!==1||!S.dirLock){S.direct=1;S.dirLock=1;save1();render()}}
    else if(S.dirLock||(S.dirSent&&S.direct===1&&!sentDir)){S.dirLock=0;if(S.dirSent){S.direct=0;S.dirSent=0}save1();render()}
   }
+  if(r&&r.snap){let ch=0;const z=r.snap;for(const k in (z.done||{}))if(z.done[k]&&!S.done[k]){S.done[k]=z.done[k];ch=1}for(const k in (z.best||{})){const v=+z.best[k];if(!(S.best[k]>=v)){S.best[k]=v;ch=1}}(z.sems||[]).forEach(d=>{S.sems=S.sems||[];if(!S.sems.includes(d)){S.sems.push(d);ch=1}});for(const k in (z.gd||{}))if(z.gd[k]&&!(S.gd||{})[k]){S.gd=S.gd||{};S.gd[k]=z.gd[k];ch=1}if(ch){save1();render();toast('前の記録を取り込みました')}}
   if(r&&r.md&&r.md!==S.mdt){S.mdt=r.md;save1();toast('竹田との面談日時が決まりました '+r.md)}
   if(!r||!r.st)return;let ch=[];
   if(r.st.buy&&!S.done.beg_buy){['beg_buy','mid_buy'].forEach(k=>{if(!S.done[k])S.done[k]=today()+' 購入確認'});ch.push('資料の購入')}
   CERT.forEach(id=>{if(r.st[id]&&!S.done[id]){S.done[id]=r.st[id]+(CSUF[id]||' 認定');ch.push(TASKS[id].t)}});
   if(ch.length){save1();render();toast(ch.join(' と ')+' が記録されました')}
- }).withFailureHandler(()=>{}).aqSync({n:S.name,m:P.mail,xp:x,lv:levelOf(x),now:nowStep(),done,tests,si:stageIdx(),dir:sentDir,up:sentUp});
+ }).withFailureHandler(()=>{}).aqSync({n:S.name,m:P.mail,xp:x,lv:levelOf(x),now:nowStep(),done,tests,si:stageIdx(),dir:sentDir,up:sentUp,snap:JSON.stringify({done:S.done,best:S.best,sems:S.sems||[],gd:S.gd||{}}),sum:(()=>{try{return typeof u2Sum==='function'?JSON.stringify(u2Sum()):''}catch(e){return ''}})()});
 }
 
 function stopScreen(){
@@ -2623,6 +2624,13 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 
 const _renderHome20=renderHome;renderHome=function(){_renderHome20();const a=$('u2AtCard');if(!a||$('u2TlBtn'))return;
  a.insertAdjacentHTML('afterend',`<button data-u2="tl" id="u2TlBtn" style="display:flex;align-items:center;gap:10px;width:calc(100% - 32px);margin:-4px 16px 12px;padding:10px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);text-align:left;position:relative;z-index:2"><span style="width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--mint);color:var(--green);font-weight:900">≡</span><span style="flex:1"><b style="font-size:14px">タイムライン</b><span class="small" style="display:block;font-size:12px">みんなの日報 契約 ひとこと</span></span><span style="color:var(--green)">›</span></button>`)};
+
+/* 台帳の「講師アプリ」一覧に送るまとめ */
+function u2Sum(){const ids=['reg','contract','att_beg','att_mid','att_sem','mendan','beg_buy','beg_copy','qb'],st={};
+ ids.forEach(id=>{if(isDone(id)){const v=S.done[id]||(S.best[id]!=null?'合格':'済');st[id]=String(v).slice(0,10)}});
+ const ch=[];for(let s=2;s<STAGES.length;s++){const it=stageItems(s);ch.push(it.filter(([id])=>isDone(id)).length+'/'+it.length)}
+ const n=nextIdx(),dn=PATH.filter(p=>isDone(p[1])).length;
+ return {now:n<0?'修了':STAGES[PATH[n][0]][0]+' '+itemTitle(PATH[n][1]),pct:Math.round(dn/PATH.length*100),st,ch,sems:semN(),qb:S.best.qb!=null?S.best.qb:''}}
 render();
 }
 </script>
