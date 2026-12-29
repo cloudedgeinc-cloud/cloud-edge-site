@@ -2353,7 +2353,7 @@ function u2VsAdminDraw(){const r=U2VS.adm,q=r.q||{},pct=q.lim?Math.round(q.used/
   GS().withSuccessHandler(x=>{if(x&&x.ok){toast(ok?'認定しました':'やり直しで返しました');u2VsAdmin()}else{toast((x&&x.msg)||'記録できませんでした');b.disabled=false}}).withFailureHandler(()=>{toast('記録できませんでした');b.disabled=false}).aqAdminVidJudge(u2Key(),{r:rr,ok,c:c.trim()})})}
 
 /* ===== ガーディアンの入社手続き（完コピと面談のあとにひらく） ===== */
-const GD_STEPS=[['ap','入社手続きの申込','ガーディアンへの入社手続きを申し込んだ'],['tr','研修の終了','一通りの研修を受け終えた'],['rp','ロールプレイングの終了','ロールプレイングを最後までやった'],['ok','ロールプレイングの認定','ロールプレイングの認定を受けた']];
+const GD_STEPS=[['ap','入社手続きの申込','ガーディアンへの入社手続きを申し込んだ'],['tr','研修とロールプレイングの終了','一通りの研修とロールプレイングを終えた']];const GD_N=GD_STEPS.length+1;
 function u2GdOpen(){return isDone('beg_copy')&&isDone('mendan')}
 function u2Gd(){S.gd=S.gd||{};return S.gd}
 function u2GdN(){const g=u2Gd();return GD_STEPS.filter(x=>g[x[0]]).length+(g.gm==='yes'?1:0)}
@@ -2372,15 +2372,15 @@ function u2GdForm(){if(!u2GdOpen()){toast('初級編の完コピと 竹田との
  const t=()=>{const d=new Date();return d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()};
  O().querySelectorAll('[data-gd]').forEach(c=>c.onchange=()=>{const k=c.dataset.gd;g[k]=c.checked?t():'';O().querySelector(`[data-gdd="${k}"]`).textContent=g[k]});
  O().querySelectorAll('[data-gm]').forEach(b=>b.onclick=()=>{g.gm=b.dataset.gm;if(g.gm==='yes'&&!g.gmd)g.gmd=t();if(g.gm!=='yes')g.gmd='';O().querySelectorAll('[data-gm]').forEach(x=>x.className=x.dataset.gm===g.gm?'main':'sub');$('gdEx').style.display=g.gm==='yes'?'none':''});
- $('gdGo').onclick=()=>{const v=$('gdExIn')?$('gdExIn').value:'';g.ex=g.gm==='yes'?'':v;if(!g.gm)g.gm='no';save();u2GdSync();closeO();toast(u2GdN()>=5?'ガーディアンの手続きが すべて終わりました':'記録しました');renderHome()}}
+ $('gdGo').onclick=()=>{const v=$('gdExIn')?$('gdExIn').value:'';g.ex=g.gm==='yes'?'':v;if(!g.gm)g.gm='no';save();u2GdSync();closeO();toast(u2GdN()>=GD_N?'ガーディアンの手続きが すべて終わりました':'記録しました');renderHome()}}
 const _renderHome11=renderHome;renderHome=function(){_renderHome11();if(isOwner())return;const nx=$('u2Next');if(!nx||document.getElementById('u2GdCard'))return;
  const open=u2GdOpen(),n=u2GdN(),nxt=u2GdNext();
  if(open){const lanes=document.getElementById('u2Lanes');
-  const ln=`<div style="display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:10px 0;border-top:1px dashed #dfe8e6"><span style="font-size:11px;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:7px;background:#e8e4fb;color:#4b3c9e;white-space:nowrap">手続き</span><button data-u2="gd" style="display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;gap:8px"><span><b style="font-size:14px;display:block">${nxt?esc(nxt):'ガーディアンの手続きは すべて完了'}</b><span class="small" style="font-size:12px">ガーディアンの入社手続き ${n}／5</span></span><span class="small">›</span></button></div>`;
+  const ln=`<div style="display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:10px 0;border-top:1px dashed #dfe8e6"><span style="font-size:11px;font-weight:800;letter-spacing:.06em;padding:3px 8px;border-radius:7px;background:#e8e4fb;color:#4b3c9e;white-space:nowrap">手続き</span><button data-u2="gd" style="display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;gap:8px"><span><b style="font-size:14px;display:block">${nxt?esc(nxt):'ガーディアンの手続きは すべて完了'}</b><span class="small" style="font-size:12px">ガーディアンの入社手続き ${n}／${GD_N}</span></span><span class="small">›</span></button></div>`;
   if(lanes)lanes.insertAdjacentHTML('beforeend',ln)}
  const card=`<button id="u2GdCard" data-u2="gd" style="display:block;width:calc(100% - 32px);margin:12px 16px 0;padding:14px 16px;border-radius:16px;text-align:left;background:${open?'#fff':'#f4f6f6'};border:1px solid ${open?'#d9d3f5':'#e3e8e8'};box-shadow:0 6px 16px rgba(14,63,60,.08)">
-  <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:15px;color:${open?'#4b3c9e':'#7a8686'}">ガーディアンの手続き</b><span style="font-size:12px;font-weight:800;color:${open?'#4b3c9e':'#9aa5a5'}">${open?n+'／5':'🔒'}</span></div>
-  <div style="display:flex;gap:4px;margin-top:8px">${[0,1,2,3,4].map(i=>`<i style="flex:1;height:6px;border-radius:3px;background:${i<n?'#6a5acd':'#e6e3f6'}"></i>`).join('')}</div>
+  <div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:15px;color:${open?'#4b3c9e':'#7a8686'}">ガーディアンの手続き</b><span style="font-size:12px;font-weight:800;color:${open?'#4b3c9e':'#9aa5a5'}">${open?n+'／'+GD_N:'🔒'}</span></div>
+  <div style="display:flex;gap:4px;margin-top:8px">${[...Array(GD_N).keys()].map(i=>`<i style="flex:1;height:6px;border-radius:3px;background:${i<n?'#6a5acd':'#e6e3f6'}"></i>`).join('')}</div>
   <span class="small" style="display:block;margin-top:6px;font-size:12px">${open?(nxt?'つぎ　'+esc(nxt):'すべて完了しました'):'初級編の完コピと 竹田との面談のあとに ひらきます'}</span></button>`;
  nx.insertAdjacentHTML('afterend',card)};
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-u2="gd"]');if(!t)return;e.stopPropagation();e.preventDefault();u2GdForm()},true);
@@ -2390,8 +2390,8 @@ const _adminView12=adminView;adminView=function(k,d,tab){_adminView12(k,d,tab);c
 function u2GdAdmin(){const k=u2Key();if(!k){toast('管理の合言葉を入れてください');return}over('ガーディアン手続き','<p class="small" style="margin-top:20px;text-align:center">読み込んでいます…</p>','',null,true);
  GS().withSuccessHandler(r=>{if(!r||!r.ok){toast('読み込めませんでした');closeO();return}
   const L=r.list.sort((a,b)=>b.n-a.n),cell=v=>v?`<span style="color:#0b6b66;font-weight:800">✓</span><span class="small" style="display:block;font-size:10px">${esc(v)}</span>`:'<span style="color:#c4cccc">・</span>';
-  const rows=L.map(x=>`<tr><td style="text-align:left"><b>${esc(x.name)}</b><span class="small" style="display:block;font-size:10px">${esc(x.at)}</span></td><td>${cell(x.ap)}</td><td>${cell(x.tr)}</td><td>${cell(x.rp)}</td><td>${cell(x.ok)}</td><td>${x.gm==='yes'?cell(x.gmd||'取得'):x.ex?`<span style="color:#a2701a;font-weight:800;font-size:11px">試験 ${esc(x.ex)}</span>`:'<span style="color:#c4cccc">未</span>'}</td></tr>`).join('');
-  over('ガーディアン手続き',`<p class="small" style="margin-top:6px">完コピと面談が終わった講師が 自分で記録した進み具合です（${L.length}人）</p><div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:12px;text-align:center"><thead><tr style="color:#4b3c9e;font-size:11px"><th style="text-align:left">講師</th><th>申込</th><th>研修</th><th>ロープレ</th><th>認定</th><th>外務員二種</th></tr></thead><tbody>${rows||'<tr><td colspan="6" class="small" style="padding:20px">まだ記録はありません</td></tr>'}</tbody></table></div><style>#over td,#over th{padding:8px 4px;border-bottom:1px solid #eef2f2}</style>`,'<button class="sub" id="oC">とじる</button>',null,true);$('oC').onclick=closeO})
+  const rows=L.map(x=>`<tr><td style="text-align:left"><b>${esc(x.name)}</b><span class="small" style="display:block;font-size:10px">${esc(x.at)}</span></td><td>${cell(x.ap)}</td><td>${cell(x.tr)}</td><td>${x.gm==='yes'?cell(x.gmd||'取得'):x.ex?`<span style="color:#a2701a;font-weight:800;font-size:11px">試験 ${esc(x.ex)}</span>`:'<span style="color:#c4cccc">未</span>'}</td></tr>`).join('');
+  over('ガーディアン手続き',`<p class="small" style="margin-top:6px">完コピと面談が終わった講師が 自分で記録した進み具合です（${L.length}人）</p><div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:12px;text-align:center"><thead><tr style="color:#4b3c9e;font-size:11px"><th style="text-align:left">講師</th><th>申込</th><th>研修 ロープレ</th><th>外務員二種</th></tr></thead><tbody>${rows||'<tr><td colspan="4" class="small" style="padding:20px">まだ記録はありません</td></tr>'}</tbody></table></div><style>#over td,#over th{padding:8px 4px;border-bottom:1px solid #eef2f2}</style>`,'<button class="sub" id="oC">とじる</button>',null,true);$('oC').onclick=closeO})
  .withFailureHandler(()=>{toast('読み込めませんでした');closeO()}).aqAdminGd(k)}
 render();
 }
