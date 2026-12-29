@@ -736,6 +736,19 @@ html.film-open #film{display:grid}
 .f textarea{font:inherit;font-size:15px;padding:12px 14px;border:1px solid #d9cfce;border-radius:4px;background:#fff;color:var(--ink);min-height:84px;resize:vertical}
 .recruit .mission{margin-top:0;padding:22px 28px;border-left:6px solid;border-image:var(--grad-gold) 1;background:rgba(255,255,255,.05);font-family:var(--min);font-size:16px;line-height:1.95;color:#fff}
 .recruit .mission b{color:var(--gold-l)}
+.recvid{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;margin:8px 0 44px}
+.recvid .vf{position:relative;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden;box-shadow:0 34px 80px rgba(0,0,0,.45);outline:1px solid rgba(228,201,102,.6);outline-offset:6px}
+.recvid .vf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.recvid .k{font-family:var(--min);font-size:12px;letter-spacing:.3em;color:var(--gold-l);font-weight:600;display:flex;align-items:center;gap:12px}
+.recvid .k::before{content:"";width:28px;height:1px;background:var(--gold-l)}
+.recvid h3{font-size:clamp(22px,2.4vw,30px);font-weight:900;color:#fff;line-height:1.4;margin:10px 0 12px}
+.recvid h3 em{font-style:normal;background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.recvid p{font-size:15px;color:#f3e4e4;margin:0 0 18px;line-height:1.85}
+.recvid .dur{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#fde7e7;margin-bottom:14px}
+.recvid .dur i{width:8px;height:8px;border-radius:50%;background:var(--grad-gold)}
+.recvid .more{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:15px;padding:12px 22px;border-radius:999px;border:1.5px solid rgba(255,255,255,.7);transition:.15s}
+.recvid .more:hover{background:rgba(255,255,255,.1)}
+@media (max-width:860px){.recvid{grid-template-columns:1fr;gap:22px}}
 @media (max-width:860px){.pillars{grid-template-columns:1fr}.system{grid-template-columns:1fr}.recruit::after{width:260px;height:320px;top:auto;bottom:-40px;right:-60px}.sys-card{padding:24px 20px}.recruit .mission{padding:18px 20px;font-size:15px}}
 </style>
 <section class="sec recruit" id="recruit">
@@ -744,6 +757,16 @@ html.film-open #film{display:grid}
       <div class="ch">MISSION・BECOME AN INSTRUCTOR</div>
       <h2><span class="nb">金融教育の中で</span> <span class="nb">いちばん必要なのは</span><br><em class="nb">投資信託の教育制度</em>　<span class="nb">これを社会に作っていく</span></h2>
       <p>投資の知識は、本を読めば手に入ります。足りないのは「知識」ではなく、誰もが同じ品質で学べて、学んだあとも伴走してもらえる<b>制度</b>です。私たちは、その制度を全国の認定講師と一緒に作っています。</p>
+    </div>
+    <div class="recvid">
+      <div class="vf"><iframe src="https://www.youtube.com/embed/SCE2lpdon00?rel=0" title="シンギュラリティ時代の投資信託教育 ― 人にしか残らない仕事（3分）" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+      <div>
+        <div class="k">3 MIN MOVIE</div>
+        <h3>シンギュラリティ時代の<br><em>投資信託教育</em></h3>
+        <div class="dur"><i></i>人にしか残らない仕事を、あなたも　3:38</div>
+        <p>AIに仕事が奪われ始めた時代に、AIに代替できない仕事とは。金融教育家という生き方を、3分にまとめました。</p>
+        <a class="more" href="/educator/">教育者向けページで詳しく見る　→</a>
+      </div>
     </div>
     <div class="pillars">
       <div class="pillar">
