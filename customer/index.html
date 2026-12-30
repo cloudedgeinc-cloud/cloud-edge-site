@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>顧客カルテ｜CLOUD EDGE</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0b4a38">
+<meta name="apple-mobile-web-app-title" content="顧客カルテ">
+<link rel="apple-touch-icon" href="/customer/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/customer/icon-192.png">
+<link rel="manifest" href="/customer/manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--deep:#0b4a38;--green:#08704f;--teal:#118a63;--gold:#c9a24a;--gold2:#f0d48a;--ink:#172423;--mute:#4f5f60;--line:#d9e7e5;--red:#b3161f;--bg:#eef6f1}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic',sans-serif;-webkit-text-size-adjust:100%}
+h1,h2,h3,p{margin:0}h1{font-size:25px;line-height:1.35;font-weight:900}h2{font-size:19px;font-weight:900}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#app{max-width:560px;margin:0 auto;min-height:100dvh;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.hd{background:linear-gradient(150deg,var(--deep),var(--green) 75%,var(--teal));color:#fff;padding:calc(18px + env(safe-area-inset-top)) 20px 22px;border-radius:0 0 26px 26px;display:grid;gap:14px}
+.hd .r{display:flex;align-items:center;justify-content:space-between;gap:10px}.lg{display:flex;align-items:center;gap:9px}.lg img:first-child{height:28px}.lg img:last-child{height:16px}
+.bk{color:var(--gold2);font-weight:700;font-size:16px;min-height:44px;margin:-8px 0;text-align:left}
+.lk{color:#fff;font-size:15px;font-weight:700;min-height:44px;padding:0 4px}
+.mic{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-height:148px;padding:12px 6px;border-radius:22px;background:linear-gradient(100deg,var(--gold2),#e3c06a 55%,var(--gold));color:#3a2b08;text-align:center}
+.mic b{display:block;font-size:22px;font-weight:900;line-height:1.3}.mic span span{font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gh{min-height:56px;border:1.5px solid #fff;color:#fff;border-radius:16px;font-weight:700}
+.bd{padding:18px 16px;display:grid;gap:14px}
+.cd{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:12px}
+.cd.g{border:2px solid var(--gold)}.cd.w{border:2px solid var(--red)}
+.main{display:block;width:100%;min-height:58px;border-radius:16px;background:linear-gradient(100deg,var(--gold2),#e3c06a 55%,var(--gold));color:#3a2b08;font-size:19px;font-weight:900}
+.main:disabled{background:#c5d0cf;color:#4a5556}
+.sub{display:block;width:100%;min-height:50px;border-radius:14px;border:2px solid #b9d3d0;background:#fff;color:var(--green);font-weight:700}
+.sm{font-size:15px;color:var(--mute)}.red{color:var(--red)}.grn{color:var(--green)}
+label.f,.f{display:grid;gap:6px}.f>b,.lb{font-size:16px;font-weight:700}
+input[type=text],input[type=email],input[type=tel],input[type=search],input[type=number],input[type=date],select,textarea{width:100%;min-height:52px;padding:10px 14px;border:1px solid #86a5a2;border-radius:14px;background:#fff;font-size:17px;-webkit-appearance:none;appearance:none}
+select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2308704f' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") no-repeat right 14px center/18px}
+textarea{resize:vertical;line-height:1.6}
+.ch{display:grid;gap:8px}.ch button{min-height:48px;padding:4px 2px;border:1.5px solid #86a5a2;border-radius:14px;background:#fff;font-size:15px;font-weight:700;line-height:1.3}
+.ch button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.it{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 12px 10px 16px}
+.it>button:first-child{flex:1;text-align:left;min-height:52px}.it small{display:block;font-size:15px;font-weight:700}.it b{font-size:18px;line-height:1.4}
+.ck{flex:none;width:52px;height:52px;border-radius:16px;border:2px solid var(--green);display:grid;place-items:center;background:#fff}
+.st{display:flex;align-items:center;gap:12px;min-height:50px;border-bottom:1px solid #e6efee;font-weight:700;cursor:pointer}.st:last-child{border:0}.st input{width:26px;height:26px;margin:0;accent-color:var(--green)}.st span{flex:1}
+.kv{display:grid;grid-template-columns:84px 1fr;gap:6px 12px}.kv dt{font-size:15px;color:var(--mute)}.kv dd{margin:0;font-weight:500;overflow-wrap:anywhere}.kv{margin:0}
+.bt{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 26%)}.bt>div{max-width:528px;margin:0 auto}
+.br{display:grid;grid-template-columns:118px 1fr 44px;gap:10px;align-items:center;font-size:16px}.br i{height:16px;border-radius:4px;background:#e6efee;overflow:hidden}.br i u{display:block;height:100%;background:var(--teal)}.br b{text-align:right}
+table{width:100%;border-collapse:collapse;font-size:16px}th,td{padding:11px 0;text-align:right;border-top:1px solid #e6efee}thead th{border:0;font-size:15px;font-weight:500;color:var(--mute);padding:4px 0}th:first-child{text-align:left}
+.pg{height:12px;border-radius:9px;background:#dfeae8;overflow:hidden}.pg i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--green));transition:width .3s}
+.rec{width:104px;height:104px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;font-size:18px;margin:6px auto}
+#ts{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--deep);color:#fff;border-radius:14px;padding:12px 18px;font-weight:700;max-width:88vw;z-index:9;display:none;text-align:center}#ts.on{display:block}
+.pill{display:inline-block;background:#e6f7f4;color:var(--green);border-radius:99px;padding:2px 12px;font-size:15px;font-weight:700;margin:0 6px 6px 0}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main id="app"></main><div id="ts" role="status" aria-live="polite"></div>
+<input id="fi" type="file" accept="audio/*,.m4a,.mp3,.wav,.aac" hidden>
+<script>
+'use strict';
+var API='https://script.google.com/macros/s/AKfycbwILS0H1n3Ek5-2KNQyR-LCRZj8KOFnSANH_xYSDpWX0eyqACOcW1h5DHxhhOJlRfCj/exec';
+var $=function(i){return document.getElementById(i)},app=$('app');
+var NEEDS=['運用者として','講師にも興味','AI実装（サンドボックス）','法人の金融教育','現代アート','その他'];
+var CH={sex:['男性','女性','答えない'],age:['20代','30代','40代','50代','60代〜'],income:['400万円未満','400〜800万円','800〜2000万円','2000万円以上'],will:['高い','ふつう','これから']};
+var COL={sex:3,age:5,income:2,will:3,needs:2};
+var STEPS=[['meet','顔合わせ'],['basic','初級編'],['mid','中級編'],['edu','金融教育家育成セミナー'],['counsel','個別カウンセリング'],['contract','契約'],['follow','契約後のフォロー']];
+var NEXT={'初級編に案内':3,'中級編に案内':3,'育成セミナーに案内':3,'個別カウンセリング':7,'お礼の連絡':1,'後日連絡する':14};
+var CO={'ハンサード':{cur:'円',p:[['グローバルアクセス','積立'],['アップストリーム','一括']]},'ITA':{cur:'ドル',p:[['Evolution','積立'],['S&P500','積立'],['Platinum','一括'],['Platinum Plus','一括']]},'SunLife':{cur:'ドル',p:[['SunJoy',''],['SunGift',''],['Royal Fortune','']]},'CTF Life':{cur:'ドル',p:[['We Shine','積立']]},'その他':{cur:'ドル',p:[]}},PAYN={'月払':12,'四半期払':4,'半年払':2,'年払':1};
+var PREF='北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県 海外'.split(' ');
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem('ckt_'+k)||'null');if(v===null)localStorage.removeItem('ckt_'+k);else localStorage.setItem('ckt_'+k,JSON.stringify(v))}catch(e){return null}}
+function uid(){return crypto.randomUUID?crypto.randomUUID():'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,12)}
+function ymd(n){var d=new Date();d.setDate(d.getDate()+(n||0));return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+function md(s){return s?+s.slice(5,7)+'月'+ +s.slice(8,10)+'日':''}
+function toast(m){var t=$('ts');t.textContent=m;t.className='on';clearTimeout(toast.t);toast.t=setTimeout(function(){t.className=''},2600)}
+var ME=ls('me'),L=ls('list')||[],Q=ls('q')||[],D=null,DR=ls('dr'),V=null,view='home';
+function call(fn,args){return fetch(API,{method:'POST',body:JSON.stringify({fn:fn,args:args}),credentials:'omit',redirect:'follow'}).then(function(r){return r.json()}).then(function(o){if(o.ok)return o.v;var e=new Error(o.e);e.show=1;e.code=o.c;throw e})}
+function api(fn){var a=[].slice.call(arguments,1);return call(fn,[ME&&ME.tok].concat(a)).catch(function(e){if(e.code==='login'){ME=null;ls('me',null);go('login')}throw e})}
+function msg(e){return e.show?e.message:'通信を確かめてください'}
+function put(c){var i=L.findIndex(function(z){return z.id===c.id});if(i<0)L.unshift(c);else L[i]=c;ls('list',L)}
+function get(id){return L.find(function(z){return z.id===id})}
+/* 保存は先に画面へ 送信は裏で（電波が切れても控えが残り あとで送る） */
+var busy=false;
+function push(c,del){c.updated=new Date().toISOString();if(del){L=L.filter(function(z){return z.id!==c.id});ls('list',L)}else put(c);Q=Q.filter(function(z){return z.c.id!==c.id});Q.push({c:c,del:!!del,n:uid()});ls('q',Q);return flush()}
+function flush(){if(busy)return busy;if(!Q.length||!ME)return Promise.resolve();var q=Q[0];
+ busy=api('save',q.c,q.del).then(function(r){var latest=Q[0]&&Q[0].n===q.n;Q=Q.filter(function(z){return z.n!==q.n});ls('q',Q);if(latest&&!q.del&&!Q.some(function(z){return z.c.id===r.id}))put(r);busy=false;return flush()},function(e){busy=false;if(e.show&&e.code!=='login'){toast(e.message)}});return busy}
+window.addEventListener('online',flush);document.addEventListener('visibilitychange',function(){if(!document.hidden&&ME){flush();if(view==='home')sync()}});setInterval(function(){if(Q.length)flush()},20000);
+function sync(){return api('list').then(function(r){var wait={};Q.forEach(function(q){wait[q.c.id]=q});var loc=L;L=r.list.filter(function(c){return !(wait[c.id])});Q.forEach(function(q){if(!q.del)L.unshift(loc.find(function(z){return z.id===q.c.id})||q.c)});ls('list',L);ME.name=r.name;ME.admin=r.admin;ME.voice=r.voice;ls('me',ME);if(view==='home'&&document.activeElement.type!=='search')home()}).catch(function(){})}
+function go(v,a){view=v;scrollTo(0,0);({login:login,home:home,edit:edit,cus:cus,voice:voice,deal:deal,admin:admin,brief:brief,thx:thx})[v](a);if(v!=='login')history.pushState({v:v,a:typeof a==='string'?a:''},'')}
+window.onpopstate=function(e){if(!ME)return;if(V&&V.up&&view==='voice'){history.pushState({v:'voice'},'');toast('録音を送っています');return}var s=e.state||{v:'home'};if(['cus','admin'].indexOf(s.v)<0)s={v:'home'};view=s.v;s.v==='cus'&&get(s.a)?cus(s.a):s.v==='admin'?admin():(view='home',home())};
+function logo(){return '<span class="lg"><img src="/img/brand/mark_gold.png" alt=""><img src="/img/brand/word_white.png" alt="CLOUD EDGE"></span>'}
+function top_(t,s,b){return '<header class="hd"><button class="bk" id="bk">‹ '+esc(b||'ホーム')+'へ</button><div><h1>'+esc(t)+'</h1>'+(s?'<p>'+esc(s)+'</p>':'')+'</div></header>'}
+var MIC='<svg aria-hidden="true" width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#3a2b08" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
+var FIL='<svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#3a2b08" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h2M7 8v8M11 4v16M15 8v8M19 10v4"/></svg>';
+function chips(k,opts,val,multi){return '<div class="ch" role="group" style="grid-template-columns:repeat('+(COL[k]||2)+',1fr)">'+opts.map(function(o){var on=multi?(val||[]).indexOf(o)>=0:val===o;return '<button type="button" data-k="'+k+'" data-v="'+esc(o)+'" aria-pressed="'+on+'">'+(multi?(on?'☑ ':'☐ '):'')+esc(o)+(k==='yrs'?'年':'')+'</button>'}).join('')+'</div>'}
+function stage(c){var r='';STEPS.forEach(function(s){if(c.steps[s[0]])r=s[1]});return r||'これから'}
+
+/* ログイン */
+function login(){var m=ls('mail')||'';
+ app.innerHTML='<header class="hd">'+logo()+'<h1>顧客カルテ</h1><p>講師登録のメールアドレスで入ります</p></header><div class="bd"><form class="cd" id="f1"><label class="f"><b>メールアドレス</b><input type="email" id="ml" autocomplete="email" value="'+esc(m)+'" required></label><button class="main">ログイン番号を送る</button></form><form class="cd" id="f2" hidden><p id="sent"></p><label class="f"><b>届いた6けたの番号</b><input type="text" id="cd" inputmode="numeric" autocomplete="one-time-code" maxlength="6" style="font-size:26px;letter-spacing:.3em;text-align:center"></label><button class="main">ログイン</button><p class="sm">届かないときは 迷惑メールを見て それでもなければ竹田へ連絡してください</p></form><p class="red" id="er" role="alert"></p><p class="sm">一度入れば このスマホでは90日間そのまま使えます</p></div>';
+ $('f1').onsubmit=function(e){e.preventDefault();var b=this.querySelector('button');b.disabled=true;b.textContent='送っています';$('er').textContent='';m=$('ml').value.trim();call('reqCode',[m]).then(function(){ls('mail',m);$('f2').hidden=false;$('sent').textContent=m+' に番号を送りました';$('cd').focus()}).catch(function(x){$('er').textContent=msg(x)}).then(function(){b.disabled=false;b.textContent='もう一度 番号を送る'})};
+ $('cd').oninput=function(){if(this.value.replace(/\D/g,'').length===6)$('f2').requestSubmit()};
+ $('f2').onsubmit=function(e){e.preventDefault();var b=this.querySelector('button');if(b.disabled)return;b.disabled=true;$('er').textContent='';call('login',[m,$('cd').value]).then(function(r){ME=r;ls('me',r);if(ls('last')!==m){L=[];Q=[];DR=null;ls('list',null);ls('q',null);ls('dr',null)}ls('last',m);go('home');sync()}).catch(function(x){$('er').textContent=msg(x);b.disabled=false;$('cd').value=''})}}
+
+/* ホーム */
+var find='';
+function home(){var t=ymd(),mine=L.filter(function(c){return !ME.admin||c.owner===ME.name}),todo=mine.filter(function(c){return c.next.t&&c.status==='進行中'}).sort(function(a,b){return(a.next.d||'9')<(b.next.d||'9')?-1:1});
+ app.innerHTML='<header class="hd"><div class="r">'+logo()+'<button class="lk" id="out">'+esc(ME.name)+'</button></div><h1>面談 おつかれさまです</h1><div class="two"><button class="mic" id="mr">'+MIC+'<span><b>録音する</b><span>ここで話すだけ</span></span></button><button class="mic" id="mf">'+FIL+'<span><b>録音を選ぶ</b><span>ボイスメモなど</span></span></button></div><button class="gh" id="mh">手で入れる</button></header><div class="bd">'
+ +(DR?'<button class="sub" id="dr">書きかけがあります 続きを開く</button>':'')+(ME.admin?'<button class="sub" id="ad">全員のお客様を見る</button>':'')
+ +'<h2>次にやること</h2>'+(todo.map(function(c){var od=c.next.d&&c.next.d<t,td=c.next.d===t;return '<div class="it"><button data-o="'+c.id+'"><small class="'+(od||td?'red':'grn')+'">'+(td?'今日':od?md(c.next.d)+'（過ぎています）':c.next.d?md(c.next.d):'日付なし')+'　'+esc(c.name)+' 様</small><b>'+esc(c.next.t)+'</b></button><button class="ck" data-n="'+c.id+'" aria-label="'+esc(c.name)+'様の用事を終わりにする"></button></div>'}).join('')||'<p class="sm">いまはありません</p>')
+ +'<h2 style="margin-top:8px">お客様（'+mine.length+'人）</h2><input type="search" id="q" aria-label="お客様をさがす" placeholder="お名前 地域 紹介者でさがす" value="'+esc(find)+'"><div id="ls" style="display:grid;gap:10px"></div>'+(Q.length?'<p class="sm">まだ送っていない記録が '+Q.length+'件あります 電波が戻ると自動で送ります</p>':'')+'</div>';
+ var lsx=function(){var w=find.trim();$('ls').innerHTML=mine.filter(function(c){return !w||[c.name,c.pref,c.city,c.ref,c.job,(c.needs||[]).join()].join(' ').indexOf(w)>=0}).slice(0,200).map(function(c){return '<div class="it"><button data-o="'+c.id+'"><b>'+esc(c.name)+' 様</b><small style="font-weight:500" class="sm">'+esc(stage(c))+(c.status!=='進行中'?'・'+c.status:'')+(c.pref?'・'+esc(c.pref):'')+'</small></button></div>'}).join('')||'<p class="sm">'+(w?'見つかりません':'最初のお客様を入れてみましょう')+'</p>';open_()};
+ var open_=function(){app.querySelectorAll('[data-o]').forEach(function(b){b.onclick=function(){go('cus',b.dataset.o)}})};lsx();$('q').oninput=function(){find=this.value;lsx()};
+ app.querySelectorAll('[data-n]').forEach(function(b){b.onclick=function(){var c=get(b.dataset.n);nextUp(c)}});
+ $('mf').onclick=function(){V={mode:'file'};if(voiceOk())$('fi').click()};$('mr').onclick=function(){V={mode:'rec'};if(voiceOk())go('voice')};$('mh').onclick=function(){go('edit')};
+ if($('dr'))$('dr').onclick=function(){D=DR;go('edit','draft')};if($('ad'))$('ad').onclick=function(){go('admin')};
+ $('out').onclick=function(){if(confirm('このスマホからログアウトしますか')){if(Q.length&&!confirm('まだ送っていない記録があります 消えてもよいですか'))return;var t=ME.tok;call('logout',[t]).catch(function(){});['me','list','q','dr'].forEach(function(k){ls(k,null)});ME=null;L=[];Q=[];DR=null;go('login')}}}
+function voiceOk(){if(ME.voice)return true;toast('録音の要約は準備中です 手で入れてください');return false}
+function nextUp(c){app.insertAdjacentHTML('beforeend','<div id="nx" class="bt" style="background:rgba(10,40,38,.55);top:0;display:flex;align-items:flex-end;z-index:5"><div class="cd" role="dialog" aria-label="次にやること" style="width:100%"><h2>「'+esc(c.next.t)+'」が終わりました</h2><p class="lb">次にやることは？</p>'+chips('nx',Object.keys(NEXT),'')+'<button class="sub" data-nn>いまは決めない</button><button class="sub" data-nc>もどる</button></div></div>');
+ var done=function(t){var o=JSON.parse(JSON.stringify(c)),map={'初級編に案内':'','個別カウンセリング':'counsel'};if(map[c.next.t]&&!o.steps[map[c.next.t]])o.steps[map[c.next.t]]=ymd();o.next=t?{t:t,d:ymd(NEXT[t])}:{t:'',d:''};push(o);view==='cus'?cus(c.id):home();toast('記録しました')};
+ $('nx').querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){done(b.dataset.v)}});$('nx').querySelector('[data-nn]').onclick=function(){done('')};$('nx').querySelector('[data-nc]').onclick=function(){$('nx').remove()}}
+
+/* 入力（新規 編集 AIの下書き 共通の1画面） */
+function blank(){return{id:uid(),name:'',sex:'',age:'',income:'',pref:ls('pref')||'',city:'',job:'',will:'',needs:[],need:'',ref:'',memo:'',eduKind:'',status:'進行中',steps:{meet:ymd()},next:{t:'',d:''},logs:[],contracts:[],owner:ME.name}}
+function edit(a){if(a&&typeof a==='object')D=a;else if(a==='draft'){}else if(a)D=JSON.parse(JSON.stringify(get(a)));else D=blank();
+ var ai=D._ai,isNew=!get(D.id),refs=L.map(function(c){return c.name}).concat(L.map(function(c){return c.ref})).filter(function(v,i,s){return v&&s.indexOf(v)===i});
+ var tx=function(k,l,p){return '<label class="f"><b>'+l+'</b><input type="text" data-t="'+k+'" value="'+esc(D[k])+'" placeholder="'+(p||'')+'"'+(k==='ref'?' list="rf"':'')+'></label>'},cx=function(k,l,m){return '<div class="f"><b>'+l+(ai&&!m&&!D[k]?' <span class="red" style="font-size:15px">会話に出ていません</span>':'')+'</b>'+chips(k,m?NEEDS:CH[k],D[k],m)+'</div>'};
+ app.innerHTML=top_(ai?'AIの下書き':isNew?'お客様を入れる':D.name+' 様',ai?'合っていれば 保存を押すだけです':isNew?'必要なのはお名前だけ あとは押すだけ':'')+'<div class="bd">'
+ +'<section class="cd">'+tx('name','お名前','例 山田 太郎')+'<datalist id="rf">'+refs.map(function(r){return '<option value="'+esc(r)+'">'}).join('')+'</datalist>'+tx('ref','紹介者','1文字入れると候補が出ます')+'</section>'
+ +'<section class="cd"><div class="f"><b>ニーズ（いくつでも）</b>'+chips('needs',NEEDS,D.needs,true)+'</div><label class="f"><b>ニーズの細かなところ</b><textarea rows="3" data-t="need" placeholder="なぜ会ったのか 何を求めているのか">'+esc(D.need)+'</textarea></label>'+cx('will','仕事への意欲')+'</section>'
+ +(D._sum!==undefined?'<section class="cd g"><label class="f"><b>面談の要点</b><textarea rows="9" id="sm">'+esc(D._sum)+'</textarea></label></section>':'')
+ +'<section class="cd">'+cx('age','年代')+cx('sex','性別')+cx('income','年収')+tx('job','仕事','例 IT企業の営業')+'<label class="f"><b>お住まい</b><select data-t="pref"><option value="">選んでください</option>'+PREF.map(function(p){return '<option'+(p===D.pref?' selected':'')+'>'+p+'</option>'}).join('')+'</select></label>'+tx('city','市区町村など（書ければ）','例 世田谷区')+'</section>'
+ +'<section class="cd g"><div class="f"><b>次にやること</b>'+chips('nx',Object.keys(NEXT),D.next.t)+'</div><label class="f"><b>ほかの用事</b><input type="text" id="nt" value="'+esc(NEXT[D.next.t]?'':D.next.t)+'"></label><label class="f"><b>期日</b><input type="date" id="nd" value="'+esc(D.next.d)+'"></label></section>'
+ +'<section class="cd"><label class="f"><b>メモ</b><textarea rows="3" data-t="memo">'+esc(D.memo)+'</textarea></label>'+(isNew?'':'<div class="f"><b>状態</b>'+chips('status',['進行中','保留','見送り'],D.status)+'</div><button class="sub red" id="dl">このお客様を消す</button>')+'</section></div><div class="bt"><div><button class="main" id="sv">保存する</button></div></div>';
+ var keep=function(){DR=D;ls('dr',D)};
+ app.querySelectorAll('[data-t]').forEach(function(i){i.oninput=i.onchange=function(){D[i.dataset.t]=i.value;keep()}});if($('sm'))$('sm').oninput=function(){D._sum=this.value;keep()};
+ app.querySelectorAll('.ch [data-k]').forEach(function(b){b.onclick=function(){var k=b.dataset.k,v=b.dataset.v;if(k==='needs'){var i=D.needs.indexOf(v);i<0?D.needs.push(v):D.needs.splice(i,1);var on=i<0;b.setAttribute('aria-pressed',on);b.textContent=(on?'☑ ':'☐ ')+v}else{var cur=k==='nx'?D.next.t:D[k],nv=cur===v&&k!=='status'?'':v;if(k==='nx'){D.next={t:nv,d:nv?ymd(NEXT[nv]):''};$('nd').value=D.next.d;$('nt').value=''}else D[k]=nv;b.parentNode.querySelectorAll('button').forEach(function(z){z.setAttribute('aria-pressed',z.dataset.v===nv)})}keep()}});
+ $('nt').oninput=function(){D.next.t=this.value;app.querySelectorAll('[data-k=nx]').forEach(function(z){z.setAttribute('aria-pressed',false)});keep()};$('nd').onchange=function(){D.next.d=this.value;keep()};
+ var lv=function(){DR=null;ls('dr',null)};
+ $('bk').onclick=function(){isNew?go('home'):(lv(),go('cus',D.id))};
+ if($('dl'))$('dl').onclick=function(){if(confirm(D.name+' 様の記録を一覧から消しますか')){lv();push(D,true);go('home');toast('消しました')}};
+ $('sv').onclick=function(){if(!D.name.trim()){toast('お名前だけ入れてください');app.querySelector('[data-t=name]').focus();return}var c=D;if(c._sum!==undefined&&c._sum.trim())c.logs.unshift({id:uid(),d:ymd(),min:c._min||0,src:c._src||'録音',sum:c._sum.trim()});['_ai','_sum','_min','_src'].forEach(function(k){delete c[k]});ls('pref',c.pref);lv();push(c);go('cus',c.id);toast('保存しました')}}
+
+/* お客様のページ */
+function man(n){return n>=10000?Math.round(n/10000)+'万円':n+'円'}
+function tot(k){var r=k.cur==='ドル'?150:1;return k.kind==='一括'?k.per*r:k.per*(PAYN[k.pay]||12)*k.yrs*r}
+function cus(id){var c=get(id);if(!c){home();return}var kv=[['ニーズ',c.need],['意欲',c.will],['仕事',c.job],['年収',c.income],['お住まい',[c.pref,c.city].join(' ').trim()],['紹介者',c.ref],['メモ',c.memo]].filter(function(z){return z[1]});
+ app.innerHTML=top_(c.name+' 様',[c.age,c.sex,c.status!=='進行中'?c.status:'',ME.admin?'担当 '+c.owner:''].filter(Boolean).join('　'))+'<div class="bd">'
+ +'<section class="cd g"><p class="lb">次にやること</p>'+(c.next.t?'<b style="font-size:21px">'+esc(c.next.t)+'</b><p>'+md(c.next.d)+'</p><button class="sub" id="nx1">終わった</button>':'<p class="sm">まだ決めていません</p><button class="sub" id="ne">決める</button>')+'</section><button class="main" id="br">面談の前に読み返す</button>'
+ +'<section class="cd"><h2>進み具合</h2><div>'+STEPS.map(function(s){return '<label class="st"><input type="checkbox" data-s="'+s[0]+'"'+(c.steps[s[0]]?' checked':'')+'><span>'+s[1]+'</span><small class="sm">'+md(c.steps[s[0]])+(s[0]==='edu'&&c.steps.edu&&c.eduKind?' '+esc(c.eduKind):'')+'</small></label>'}).join('')+'</div>'+(c.steps.edu?'<div class="f"><b>育成セミナーは</b>'+chips('eduKind',['会場で参加','動画で視聴'],c.eduKind)+'</div>':'')+'</section>'
+ +'<section class="cd"><h2>契約</h2>'+(c.contracts||[]).map(function(k){return '<div><b'+(k.off?' style="text-decoration:line-through"':'')+'>'+esc(k.co+' '+k.prod)+'</b><p>'+ +k.mo.slice(5)+'月　'+(k.kind==='一括'?'一括 ':esc(k.pay)+' ')+k.per+k.cur+(k.yrs?'　'+k.yrs+'年':'')+'　総額 '+man(tot(k))+'</p><p class="sm '+(k.off?'':k.sent?'grn':'red')+'">'+(k.off?'取り消しました':k.sent?'認定講師アプリの成績に反映済み':'まだ反映されていません '+esc(k.err||''))+'</p>'+(k.off?'':'<div class="two">'+(k.sent?'':'<button class="sub" data-re="'+k.cid+'">もう一度送る</button>')+'<button class="sub" data-cx="'+k.cid+'">取り消す</button></div>')+'</div>'}).join('')+'<button class="main" id="dl1">契約を入れる</button></section>'
+ +'<section class="cd"><h2>この方のこと</h2>'+((c.needs||[]).length?'<div>'+c.needs.map(function(n){return '<span class="pill">'+esc(n)+'</span>'}).join('')+'</div>':'')+'<dl class="kv">'+kv.map(function(z){return '<dt>'+z[0]+'</dt><dd class="pre">'+esc(z[1])+'</dd>'}).join('')+'</dl><button class="sub" id="ed">書き足す 直す</button></section>'
+ +'<section class="cd"><h2>面談の記録</h2>'+((c.logs||[]).length?'<button class="sub" id="tk">お礼LINEを作る</button>':'')+((c.logs||[]).map(function(l){return '<div><b>'+md(l.d)+(l.min?'　'+l.min+'分':'')+'</b><p class="pre">'+esc(l.sum)+'</p></div>'}).join('')||'<p class="sm">まだありません</p>')+'<div class="two"><button class="sub" id="af">録音を選ぶ</button><button class="sub" id="ar">録音する</button></div></section></div>';
+ $('bk').onclick=function(){go('home')};$('ed').onclick=function(){go('edit',id)};if($('ne'))$('ne').onclick=function(){go('edit',id)};if($('nx1'))$('nx1').onclick=function(){nextUp(c)};
+ $('af').onclick=function(){V={mode:'file',id:id};if(voiceOk())$('fi').click()};$('ar').onclick=function(){V={mode:'rec',id:id};if(voiceOk())go('voice')};
+ $('dl1').onclick=function(){go('deal',id)};$('br').onclick=function(){go('brief',id)};if($('tk'))$('tk').onclick=function(){go('thx',id)};
+ app.querySelectorAll('[data-s]').forEach(function(i){i.onchange=function(){var o=JSON.parse(JSON.stringify(get(id)));if(i.dataset.s==='contract'){i.checked=!i.checked;if(!o.steps.contract)go('deal',id);else toast('契約の「取り消す」から外せます');return}o.steps[i.dataset.s]=i.checked?ymd():'';push(o);var y=scrollY;cus(id);scrollTo(0,y)}});
+ app.querySelectorAll('[data-k=eduKind]').forEach(function(b){b.onclick=function(){var o=JSON.parse(JSON.stringify(get(id)));o.eduKind=b.dataset.v;push(o);var y=scrollY;cus(id);scrollTo(0,y)}});
+ var run=function(b,fn,a){b.disabled=true;b.textContent='送っています';api(fn,id,a).then(function(r){put(r);cus(id)}).catch(function(e){toast(msg(e));cus(id)})};
+ app.querySelectorAll('[data-re]').forEach(function(b){b.onclick=function(){run(b,'contract',{cid:b.dataset.re})}});app.querySelectorAll('[data-cx]').forEach(function(b){b.onclick=function(){if(confirm('この契約を取り消しますか 認定講師アプリの成績からも消えます'))run(b,'cancel',b.dataset.cx)}})}
+
+/* 面談の前に読み返す（通信なしですぐ開く） */
+function brief(id){var c=get(id);if(!c){home();return}var l=(c.logs||[])[0],o=(c.logs||[]).slice(1,3),ask=[['needs','ニーズ'],['age','年代'],['job','仕事'],['income','年収'],['pref','お住まい'],['will','仕事への意欲'],['ref','紹介者']].filter(function(z){var v=c[z[0]];return !v||!v.length}).map(function(z){return z[1]});
+ app.innerHTML=top_(c.name+' 様',[c.age,c.job,[c.pref,c.city].join(' ').trim()].filter(Boolean).join('　'),'お客様')+'<div class="bd">'
+ +'<section class="cd g"><p class="lb">今日の用事</p><b style="font-size:21px">'+esc(c.next.t||'まだ決めていません')+'</b>'+(c.next.d?'<p>'+md(c.next.d)+'</p>':'')+'<p class="sm">いまの段階　'+esc(stage(c))+'</p></section>'
+ +'<section class="cd"><h2>前回の要点</h2>'+(l?'<b>'+md(l.d)+(l.min?'　'+l.min+'分':'')+'</b><p class="pre">'+esc(l.sum)+'</p>':'<p class="sm">面談の記録はまだありません</p>')+'</section>'
+ +((c.needs||[]).length||c.need?'<section class="cd"><h2>求めていること</h2>'+((c.needs||[]).length?'<div>'+c.needs.map(function(n){return '<span class="pill">'+esc(n)+'</span>'}).join('')+'</div>':'')+(c.need?'<p class="pre">'+esc(c.need)+'</p>':'')+'</section>':'')
+ +(c.memo?'<section class="cd"><h2>メモ</h2><p class="pre">'+esc(c.memo)+'</p></section>':'')
+ +(ask.length?'<section class="cd"><h2>まだ聞けていないこと</h2><div>'+ask.map(function(n){return '<span class="pill">'+n+'</span>'}).join('')+'</div></section>':'')
+ +(o.length?'<section class="cd"><h2>その前の面談</h2>'+o.map(function(z){return '<details><summary class="st">'+md(z.d)+'</summary><p class="pre">'+esc(z.sum)+'</p></details>'}).join('')+'</section>':'')+'</div>';
+ $('bk').onclick=function(){go('cus',id)}}
+
+/* お礼LINE（下書きだけ 送るのは本人） */
+function thx(id){var c=get(id);if(!c||!(c.logs||[]).length){home();return}
+ var base=c.name+'様\n\n'+(c.logs[0].d===ymd()?'本日':'先日')+'はお時間をいただき、ありがとうございました。\nいろいろとお話を伺えて、とても嬉しかったです。\n\n'+(c.next.t&&c.next.t!=='お礼の連絡'?'次のご案内は、あらためてご連絡いたします。\n':'')+'気になることがあれば、いつでもお気軽にご連絡ください。\n\n'+(c.owner||ME.name);
+ app.innerHTML=top_('お礼LINE',c.name+' 様','お客様')+'<div class="bd"><section class="cd g"><p id="tp" role="status">'+(ME.voice?'前回の要点から AIが書いています':'ひな形です 自由に直してください')+'</p><label class="f"><b>下書き</b><textarea id="tx" rows="12"></textarea></label><p class="sm">送る前に 内容を確かめてください</p></section>'+(ME.voice?'<button class="sub" id="ta">AIに書き直してもらう</button>':'')+'</div><div class="bt"><div class="two"><button class="sub" id="tc">コピー</button><button class="main" id="ts2">LINEへ</button></div></div>';
+ $('tx').value=ME.voice?'':base;$('bk').onclick=function(){go('cus',id)};
+ var copy=function(){var x=$('tx');return (navigator.clipboard?navigator.clipboard.writeText(x.value):Promise.reject()).catch(function(){x.select();if(!document.execCommand('copy'))throw 0}).then(function(){toast('コピーしました LINEに貼り付けてください')},function(){toast('文字を長押ししてコピーしてください')})};
+ $('tc').onclick=copy;$('ts2').onclick=function(){var t=$('tx').value.trim();if(!t){toast('下書きができるまでお待ちください');return}if(navigator.share)navigator.share({text:t}).catch(function(e){if(e.name!=='AbortError')copy()});else copy()};
+ if(ME.voice){var mk=function(){var b=$('ta');b.disabled=true;$('tp').textContent='前回の要点から AIが書いています';flush().then(function(){return api('thanks',id)}).then(function(t){if(view!=='thx'||!b.isConnected)return;$('tx').value=t;$('tp').textContent='AIの下書きです 自由に直してください'}).catch(function(e){if(!b.isConnected)return;var em=!$('tx').value;if(em)$('tx').value=base;$('tp').textContent=msg(e)+(em?'　ひな形を入れました':'')}).then(function(){b.disabled=false})};$('ta').onclick=mk;mk()}}
+
+/* 契約 */
+function deal(id,f){var c=get(id),n=new Date(),m0=ymd().slice(0,7),p=new Date(n.getFullYear(),n.getMonth()-1,1),m1=p.getFullYear()+'-'+('0'+(p.getMonth()+1)).slice(-2);
+ f=f||{cid:uid(),mo:m0,co:'ハンサード',prod:'グローバルアクセス',kind:'積立',pay:'月払',cur:'円',per:'',yrs:20};var P=CO[f.co].p,fx=(P.find(function(z){return z[0]===f.prod})||[])[1];if(fx)f.kind=fx;
+ var g=function(k,o,l,n){COL[k]=n;return '<div class="f"><b>'+l+'</b>'+chips(k,o,String(f[k]))+'</div>'};
+ app.innerHTML=top_('契約を入れる',c.name+' 様','お客様')+'<div class="bd"><section class="cd">'+g('mo',[m0,m1],'いつの契約',2).replace('>'+m0+'<','>'+ +m0.slice(5)+'月（今月）<').replace('>'+m1+'<','>'+ +m1.slice(5)+'月（先月）<')+g('co',Object.keys(CO),'会社',3)+(P.length?g('prod',P.map(function(z){return z[0]}),'商品',2):'<label class="f"><b>商品名</b><input type="text" id="pd" value="'+esc(f.prod)+'"></label>')+(fx?'':g('kind',['積立','一括'],'積立か一括か',2))+(f.kind==='積立'?g('pay',['月払','四半期払','半年払','年払'],'払い方',4):'')+g('cur',['円','ドル'],'通貨',2)+'<label class="f"><b>'+(f.kind==='一括'?'一括の金額':'1回の金額')+'（'+f.cur+'）</b><input type="number" id="pr" inputmode="numeric" value="'+esc(f.per)+'" placeholder="'+(f.kind==='一括'?'例 1000000':'例 50000')+'" style="font-size:22px;font-weight:700"></label>'+(f.kind==='積立'?g('yrs',['5','10','15','20','25','30'],'年数',3):'')+'</section><section class="cd g"><p class="lb">総額</p><b style="font-size:28px" id="tt"></b><p class="sm">保存すると 認定講師アプリの成績に自動で入ります'+(f.cur==='ドル'?'（1ドル150円で計算）':'')+'</p></section></div><div class="bt"><div><button class="main" id="sv">契約を保存する</button></div></div>';
+ var t=function(){$('tt').textContent=man(tot({kind:f.kind,per:+f.per||0,pay:f.pay,yrs:+f.yrs,cur:f.cur}))};t();$('pr').oninput=function(){f.per=this.value;t()};if($('pd'))$('pd').oninput=function(){f.prod=this.value};$('bk').onclick=function(){go('cus',id)};
+ app.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){f[b.dataset.k]=b.dataset.v;if(b.dataset.k==='co'){f.cur=CO[f.co].cur;f.prod=CO[f.co].p.length?CO[f.co].p[0][0]:'';f.kind='積立'}var y=scrollY;deal(id,f);scrollTo(0,y)}});
+ $('sv').onclick=function(){var b=this;if(!(+f.per>0)||!f.prod){toast('商品と金額を入れてください');return}b.disabled=true;b.textContent='保存しています';flush().then(function(){if(Q.some(function(q){return q.c.id===id}))throw new Error('net');return api('contract',id,f)}).then(function(r){put(r);go('cus',id);var k=r.contracts.find(function(z){return z.cid===f.cid});toast(k.sent?'契約を保存し 成績に反映しました':'契約は保存しました 成績への反映は もう一度送ってください')}).catch(function(e){toast(msg(e));b.disabled=false;b.textContent='契約を保存する'})}}
+
+/* 録音 */
+$('fi').onchange=function(){var f=this.files[0];this.value='';if(!f)return;V=V||{};V.file=f;go('voice')};
+function mime(f){var t=(f.type||'').split(';')[0].replace('audio/x-m4a','audio/mp4').replace('audio/m4a','audio/mp4').replace('audio/x-wav','audio/wav').replace('video/mp4','audio/mp4').replace('video/webm','audio/webm'),e=(f.name||'').split('.').pop().toLowerCase();return /^audio\/(mp4|mpeg|wav|webm|ogg|aac|flac)$/.test(t)?t:({m4a:'audio/mp4',mp4:'audio/mp4',mp3:'audio/mpeg',wav:'audio/wav',aac:'audio/aac'})[e]||t}
+function voice(){V=V||{mode:'file'};var f=V.file;
+ app.innerHTML=top_(V.mode==='rec'&&!f?'録音する':'録音を入れる')+'<div class="bd">'+(f?'<section class="cd"><b>'+esc(f.name||'いまの録音')+'</b><p class="sm" id="dm">'+(f.size/1048576).toFixed(1)+'MB</p>'+(V.mode==='rec'?'':'<label class="st"><input type="checkbox" id="ok"><span>お客様から 録音とAI要約の了承をもらった</span></label>')+'<button class="main" id="go">AIにまとめてもらう</button><div id="ps" hidden><div class="pg"><i id="pb"></i></div><p id="pt" role="status" style="margin-top:8px"></p></div><p class="red" id="er" role="alert"></p></section><p class="sm">iPhoneのボイスメモは 先に共有ボタンから「ファイルに保存」をすると ここで選べます 録音は要約が終わると消し 台帳には要点だけが残ります</p>'
+ :'<section class="cd" style="text-align:center"><p>お客様のことを そのまま話してください<br>名前 仕事 ニーズ 次にやること</p><button class="rec" id="rc">録音<br>開始</button><p id="rt" style="font-size:22px;font-weight:700">&nbsp;</p><p class="sm">話しているあいだは 画面を開いたままにしてください</p><p class="red" id="er" role="alert"></p></section>')
+ +(f?'':'<section class="cd"><label class="f"><b>文字起こしを貼り付ける</b><textarea rows="5" id="tx" placeholder="ボイスメモなどの文字起こしがあれば ここに貼り付け"></textarea></label><button class="sub" id="tg">この文字をまとめる</button></section>')+'</div>';
+ $('bk').onclick=function(){if(V.up){toast('録音を送っています');return}if(V.mr){V.mr.onstop=null;V.mr.stop();V.st.getTracks().forEach(function(t){t.stop()})}var i=V.id;V=null;i?go('cus',i):go('home')};
+ if(f){var au=document.createElement('audio');au.preload='metadata';au.onloadedmetadata=function(){if(isFinite(au.duration)){V.min=Math.max(1,Math.round(au.duration/60));if($('dm'))$('dm').textContent=V.min+'分　'+(f.size/1048576).toFixed(1)+'MB'}};au.src=URL.createObjectURL(f);
+  $('go').onclick=function(){if($('ok')&&!$('ok').checked){toast('了承のチェックを入れてください');return}send(f)}}
+ else{$('rc').onclick=recGo;$('tg').onclick=function(){var b=this,t=$('tx').value;if(t.trim().length<20){toast('文字を貼り付けてください');return}b.disabled=true;b.textContent='まとめています';api('sumText',t).then(function(r){fill(r,'文字')}).catch(function(e){toast(msg(e));b.disabled=false;b.textContent='この文字をまとめる'})}}}
+function recGo(){if(V.mr){V.mr.stop();return}navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){var T=['audio/mp4','audio/webm','audio/ogg'].find(function(t){return MediaRecorder.isTypeSupported(t)}),m=new MediaRecorder(s,T?{mimeType:T,audioBitsPerSecond:48000}:{}),a=[],t0=Date.now(),v=V;V.mr=m;V.st=s;m.ondataavailable=function(e){a.push(e.data)};var tm=setInterval(function(){var x=Math.floor((Date.now()-t0)/1000);if($('rt'))$('rt').textContent=Math.floor(x/60)+':'+('0'+x%60).slice(-2)},500);m.onstop=function(){clearInterval(tm);s.getTracks().forEach(function(t){t.stop()});var b=new Blob(a,{type:(m.mimeType||T).split(';')[0]});v.mr=null;v.file=b;V=v;voice();send(b)};m.start(1000);$('rc').textContent='終わる';try{navigator.wakeLock.request('screen').catch(function(){})}catch(e){}}).catch(function(){$('er').textContent='マイクを使えません スマホの設定で許可してください'})}
+function b64(b){return new Promise(function(ok,ng){var r=new FileReader();r.onload=function(){ok(r.result.split(',')[1])};r.onerror=ng;r.readAsDataURL(b)})}
+function wait(n){return new Promise(function(r){setTimeout(r,n)})}
+async function send(f){var v=V,S=function(t,p){if($('pt')){$('pt').textContent=t;if(p!=null)$('pb').style.width=p+'%'}},lock=null;v.up=true;$('go').disabled=true;$('ps').hidden=false;$('er').textContent='';try{lock=await navigator.wakeLock.request('screen')}catch(e){}
+ try{if(!v.job){S('送る準備をしています',2);var s=await api('upStart',{size:f.size,type:mime(f)});v.job=s.job;v.chunk=s.chunk;v.off=0}
+  var miss=0;while(v.off<f.size){S('録音を送っています '+Math.floor(v.off/f.size*100)+'%　画面を開いたままにしてください',Math.max(4,v.off/f.size*80));try{v.off=(await api('upChunk',v.job,v.off,await b64(f.slice(v.off,v.off+v.chunk)))).off;miss=0}catch(e){if(e.show||++miss>4)throw e;await wait(2000*miss)}}
+  S('AIがまとめています 長い録音は数分かかります',86);var r=null;api('sumRun',v.job).then(function(x){r=x},function(){});
+  for(var i=0;i<150;i++){await wait(r?0:3000);if(!r||r.st==='run'){try{r=await api('sumGet',v.job)}catch(e){if(e.show)throw e}}if(r&&(r.st==='done'||r.st==='ng'))break;r=null}
+  if(!r||r.st!=='done'){var x=new Error((r&&r.msg)||'時間がかかっています もう一度お試しください');x.show=1;throw x}
+  v.up=false;fill(r.r,'録音')}
+ catch(e){v.up=false;if($('er')){$('er').textContent=msg(e);$('go').disabled=false;$('go').textContent='続きからもう一度'}}finally{try{lock&&lock.release()}catch(e){}}}
+function fill(r,src){var v=V||{},c=v.id&&get(v.id)?JSON.parse(JSON.stringify(get(v.id))):blank(),old=!!v.id;if(!old)c.pref='';['name','sex','age','income','pref','city','job','will','ref'].forEach(function(k){if(r[k]&&!(old&&c[k]))c[k]=r[k]});
+ (r.needs||[]).forEach(function(n){if(NEEDS.indexOf(n)>=0&&c.needs.indexOf(n)<0)c.needs.push(n)});if(r.need)c.need=old&&c.need?c.need+'\n'+r.need:r.need;if(r.next)c.next={t:r.next,d:/^\d{4}-\d\d-\d\d$/.test(r.nextDate)?r.nextDate:''};c._sum=r.summary||'';c._ai=true;c._min=v.min||0;c._src=src;V=null;DR=c;ls('dr',c);go('edit',c)}
+
+/* 竹田さん用 */
+function admin(){var t=ymd(),A=L.filter(function(c){return c.status==='進行中'}),cnt={},late=A.filter(function(c){return c.next.t&&c.next.d&&c.next.d<t}).sort(function(a,b){return a.next.d<b.next.d?-1:1}),none=A.filter(function(c){return !c.next.t}),W={};
+ A.forEach(function(c){var s=stage(c);cnt[s]=(cnt[s]||0)+1});L.forEach(function(c){var w=W[c.owner]=W[c.owner]||{n:0,l:0,k:0};w.n++;if(late.indexOf(c)>=0)w.l++;w.k+=(c.contracts||[]).filter(function(k){return !k.off}).length});var mx=Math.max.apply(null,[1].concat(Object.values(cnt)));
+ var row=function(c,s){return '<div class="it"><button data-o="'+c.id+'"><b>'+esc(c.name)+' 様</b><small style="font-weight:500" class="sm">'+esc(s)+'</small></button></div>'};
+ app.innerHTML=top_('全員のお客様 '+L.length+'人','竹田さんだけが見られます')+'<div class="bd"><section class="cd"><h2>いまどこにいるか</h2>'+STEPS.map(function(s){var n=cnt[s[1]]||0;return '<div class="br"><span>'+s[1].replace('金融教育家','').replace('個別','').replace('契約後の','')+'</span><i><u style="width:'+n/mx*100+'%"></u></i><b>'+n+'人</b></div>'}).join('')+'</section><section class="cd'+(late.length?' w':'')+'"><h2'+(late.length?' class="red"':'')+'>期日を過ぎた用事 '+late.length+'件</h2>'+(late.slice(0,30).map(function(c){return row(c,md(c.next.d)+' '+c.next.t+'　担当 '+c.owner)}).join('')||'<p class="sm">ありません</p>')+'</section>'+(none.length?'<section class="cd"><h2>次が決まっていない '+none.length+'人</h2>'+none.slice(0,30).map(function(c){return row(c,stage(c)+'　担当 '+c.owner)}).join('')+'</section>':'')
+ +'<section class="cd"><h2>講師ごと</h2><table><thead><tr><th scope="col">講師</th><th scope="col">お客様</th><th scope="col">期日過ぎ</th><th scope="col">契約</th></tr></thead><tbody>'+Object.keys(W).sort(function(a,b){return W[b].n-W[a].n}).map(function(n){return '<tr><th scope="row">'+esc(n)+'</th><td>'+W[n].n+'人</td><td'+(W[n].l?' class="red"':'')+'>'+W[n].l+'件</td><td>'+W[n].k+'件</td></tr>'}).join('')+'</tbody></table></section><section class="cd"><h2>全員の一覧</h2><input type="search" id="aq" aria-label="さがす" placeholder="お名前 担当 ニーズでさがす"><div id="al" style="display:grid;gap:10px"></div></section></div>';
+ var bind=function(){app.querySelectorAll('[data-o]').forEach(function(b){b.onclick=function(){go('cus',b.dataset.o)}})},al=function(w){$('al').innerHTML=L.filter(function(c){return !w||[c.name,c.owner,c.pref,c.ref,(c.needs||[]).join()].join(' ').indexOf(w)>=0}).slice(0,200).map(function(c){return row(c,stage(c)+'　担当 '+c.owner)}).join('');bind()};al('');$('aq').oninput=function(){al(this.value.trim())};$('bk').onclick=function(){go('home')}}
+
+if(ME){history.replaceState({v:'home'},'');home();flush();sync()}else login();
+</script>
+</body>
+</html>
