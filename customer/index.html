@@ -149,7 +149,10 @@ function folder(){tabs('folder');var A=mine(),F=['すべて','進行中','契約
 /* やること */
 function todo(){tabs('todo');var td=todos(),t=ymd(),g=[['過ぎています',td.filter(function(c){return c.next.d&&c.next.d<t})],['今日',td.filter(function(c){return c.next.d===t})],['これから',td.filter(function(c){return !c.next.d||c.next.d>t})]];
  app.innerHTML='<header class="hd"><h1>次にやること</h1><p>'+td.length+'件</p></header><div class="bd">'+(g.map(function(z){return z[1].length?'<h2>'+z[0]+'</h2>'+z[1].map(todoRow).join(''):''}).join('')||'<p class="sm">いまはありません</p>')+'</div>';wire()}
-function voiceOk(){if(ME.voice)return true;toast('録音の要約は準備中です 手で入れてください');return false}
+function voiceOk(){if(ME.voice)return true;
+ if(V.mode==='rec'){talk(V.id);return false}toast('録音ファイルの要約は準備中です 「録音する」なら使えます');return false}
+/* AIの鍵が入るまでは スマホの音声入力で話して そのまま面談の記録に残す */
+function talk(id){var c=id&&get(id)?JSON.parse(JSON.stringify(get(id))):blank();c._sum='';c._src='声';c._talk=true;V=null;go('edit',c);$('sm').focus()}
 function nextUp(c){modal('<h2>「'+esc(c.next.t)+'」完了</h2><p class="lb">次にやることは？</p>'+chips('nx',Object.keys(NEXT),'')+'<button class="sub" data-nn>いまは決めない</button><button class="sub" data-x>もどる</button>');
  var done=function(t){var o=JSON.parse(JSON.stringify(c)),map={'個別カウンセリング':'counsel'};if(map[c.next.t]&&!o.steps[map[c.next.t]])o.steps[map[c.next.t]]=ymd();o.next=t?{t:t,d:ymd(NEXT[t])}:{t:'',d:''};shut();push(o);({cus:cus,todo:todo,home:home})[view](c.id);toast('記録しました')};
  $('md').querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){done(b.dataset.v)}});$('md').querySelector('[data-nn]').onclick=function(){done('')}}
@@ -159,10 +162,11 @@ function blank(){return{id:uid(),name:'',sex:'',age:'',income:'',pref:ls('pref')
 function edit(a){if(a&&typeof a==='object')D=a;else if(a==='draft'){}else if(a)D=JSON.parse(JSON.stringify(get(a)));else D=blank();
  var ai=D._ai,isNew=!get(D.id),refs=L.map(function(c){return c.name}).concat(L.map(function(c){return c.ref})).filter(function(v,i,s){return v&&s.indexOf(v)===i});
  var tx=function(k,l,p){return '<label class="f"><b>'+l+'</b><input type="text" data-t="'+k+'" value="'+esc(D[k])+'" placeholder="'+(p||'')+'"'+(k==='ref'?' list="rf"':'')+'></label>'},cx=function(k,l,m){return '<div class="f"><b>'+l+(ai&&!m&&!D[k]?' <span class="red" style="font-size:15px">会話に出ていません</span>':'')+'</b>'+chips(k,m?NEEDS:CH[k],D[k],m)+'</div>'};
+ var sumBox=D._sum!==undefined?'<section class="cd g"><label class="f"><b>'+(D._talk?'話した内容':'面談の要点')+'</b>'+(D._talk?'<span class="sm">キーボードのマイクを押して そのまま話してください</span>':'')+'<textarea rows="'+(D._talk?6:9)+'" id="sm" placeholder="'+(D._talk?'仕事 ニーズ 次にやること':'')+'">'+esc(D._sum)+'</textarea></label></section>':'';
  app.innerHTML=top_(ai?'AIの下書き':isNew?'お客様を入れる':D.name+' 様',ai?'合っていれば 保存を押すだけです':isNew?'必要なのはお名前だけ あとは押すだけ':'')+'<div class="bd">'
- +'<section class="cd">'+tx('name','お名前','例 山田 太郎')+'<datalist id="rf">'+refs.map(function(r){return '<option value="'+esc(r)+'">'}).join('')+'</datalist>'+tx('ref','紹介者','1文字入れると候補が出ます')+'</section>'
+ +'<section class="cd">'+tx('name','お名前','例 山田 太郎')+'<datalist id="rf">'+refs.map(function(r){return '<option value="'+esc(r)+'">'}).join('')+'</datalist>'+tx('ref','紹介者','1文字入れると候補が出ます')+'</section>'+(D._talk?sumBox:'')
  +'<section class="cd"><div class="f"><b>ニーズ（いくつでも）</b>'+chips('needs',NEEDS,D.needs,true)+'</div><label class="f"><b>ニーズの細かなところ</b><textarea rows="3" data-t="need" placeholder="なぜ会ったのか 何を求めているのか">'+esc(D.need)+'</textarea></label>'+cx('will','仕事への意欲')+'</section>'
- +(D._sum!==undefined?'<section class="cd g"><label class="f"><b>面談の要点</b><textarea rows="9" id="sm">'+esc(D._sum)+'</textarea></label></section>':'')
+ +(D._talk?'':sumBox)
  +'<section class="cd">'+cx('age','年代')+cx('sex','性別')+cx('income','年収')+tx('job','仕事','例 IT企業の営業')+'<label class="f"><b>お住まい</b><select data-t="pref"><option value="">選んでください</option>'+PREF.map(function(p){return '<option'+(p===D.pref?' selected':'')+'>'+p+'</option>'}).join('')+'</select></label>'+tx('city','市区町村など（書ければ）','例 世田谷区')+'</section>'
  +'<section class="cd g"><div class="f"><b>次にやること</b>'+chips('nx',Object.keys(NEXT),D.next.t)+'</div><label class="f"><b>ほかの用事</b><input type="text" id="nt" value="'+esc(NEXT[D.next.t]?'':D.next.t)+'"></label><label class="f"><b>期日</b><input type="date" id="nd" value="'+esc(D.next.d)+'"></label></section>'
  +'<section class="cd"><label class="f"><b>メモ</b><textarea rows="3" data-t="memo">'+esc(D.memo)+'</textarea></label>'+(isNew?'':'<div class="f"><b>状態</b>'+chips('status',['進行中','保留','見送り'],D.status)+'</div><button class="sub red" id="dl">このお客様を消す</button>')+'</section></div><div class="bt"><div><button class="main" id="sv">保存する</button></div></div>';
@@ -173,7 +177,7 @@ function edit(a){if(a&&typeof a==='object')D=a;else if(a==='draft'){}else if(a)D
  var lv=function(){DR=null;ls('dr',null)};
  $('bk').onclick=function(){isNew?go('home'):(lv(),go('cus',D.id))};
  if($('dl'))$('dl').onclick=function(){ask(D.name+' 様の記録を消しますか','消す',function(){lv();push(D,true);go('folder');toast('消しました')})};
- $('sv').onclick=function(){if(!D.name.trim()){toast('お名前だけ入れてください');app.querySelector('[data-t=name]').focus();return}var c=D;if(c._sum!==undefined&&c._sum.trim())c.logs.unshift({id:uid(),d:ymd(),min:c._min||0,src:c._src||'録音',sum:c._sum.trim()});['_ai','_sum','_min','_src'].forEach(function(k){delete c[k]});ls('pref',c.pref);lv();push(c);go('folder');toast(c.name+' 様を保存しました')}}
+ $('sv').onclick=function(){if(!D.name.trim()){toast('お名前だけ入れてください');app.querySelector('[data-t=name]').focus();return}var c=D;if(c._sum!==undefined&&c._sum.trim())c.logs.unshift({id:uid(),d:ymd(),min:c._min||0,src:c._src||'録音',sum:c._sum.trim()});['_ai','_sum','_min','_src','_talk'].forEach(function(k){delete c[k]});ls('pref',c.pref);lv();push(c);go('folder');toast(c.name+' 様を保存しました')}}
 
 /* お客様のページ */
 function man(n){return n>=10000?Math.round(n/10000)+'万円':n+'円'}
