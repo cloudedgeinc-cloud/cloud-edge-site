@@ -2140,7 +2140,7 @@ function u2VidGate(){if(isOwner()||u2VidAns()||document.getElementById('u2VG'))r
   <div style="width:64px;height:64px;margin:0 auto;border-radius:50%;background:linear-gradient(135deg,#0e3f3c,#14605a);display:grid;place-items:center;color:#f0d48a;font-size:26px">▶</div>
   <span class="tag" style="margin-top:14px;display:inline-block">はじめに</span>
   <h2 style="margin-top:8px">アプリの使い方動画は もう見ましたか</h2>
-  <p class="small" style="margin-top:6px">約11分の動画で 画面に沿って使い方を紹介しています はじめての方は 動画から見ていきましょう</p>
+  <p class="small" style="margin-top:6px">約12分の動画で 画面に沿って使い方を紹介しています はじめての方は 動画から見ていきましょう</p>
   <button class="main gold" id="u2VGno" style="margin-top:16px">いいえ まだです（動画を見る）</button>
   <button class="sub" id="u2VGyes" style="margin-top:8px">はい 見ました</button></div>`;
  document.body.appendChild(d);
@@ -2148,7 +2148,7 @@ function u2VidGate(){if(isOwner()||u2VidAns()||document.getElementById('u2VG'))r
  $('u2VGno').onclick=()=>{d.remove();u2VidPlay(true)}}
 function u2VidPlay(first){if(document.getElementById('u2VP'))return;const d=document.createElement('div');d.id='u2VP';
  d.style.cssText='position:fixed;inset:0;z-index:600;background:#0b1f1e;display:flex;flex-direction:column;justify-content:center;padding:16px';
- d.innerHTML=`<div style="color:#f0d48a;font-size:12px;font-weight:700;letter-spacing:.08em">はじめに</div><b style="color:#fff;font-size:18px;margin:4px 0 12px">講師育成アプリの使い方（約11分）</b>
+ d.innerHTML=`<div style="color:#f0d48a;font-size:12px;font-weight:700;letter-spacing:.08em">はじめに</div><b style="color:#fff;font-size:18px;margin:4px 0 12px">講師育成アプリの使い方（約12分）</b>
   <div style="position:relative;width:100%;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#123c3a"><iframe src="https://www.youtube-nocookie.com/embed/${U2VID}?rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
   <p style="color:#b9cfcc;font-size:12px;margin-top:10px">画面を横にすると大きく見られます</p>
   <button class="main gold" id="u2VPdone" style="margin-top:16px">見終わりました</button>
@@ -2158,7 +2158,7 @@ function u2VidPlay(first){if(document.getElementById('u2VP'))return;const d=docu
  $('u2VPlater').onclick=()=>{u2VidSet(u2VidAns()||'later');d.remove();render()}}
 /* ホーム：まだ見ていない人には つぎの一歩の上に */
 const _renderHome6=renderHome;renderHome=function(){_renderHome6();if(isOwner())return;const a=u2VidAns();if(a==='yes'||a==='watched')return;const nx=$('u2Next');if(!nx||document.querySelector('[data-u2="vid"]'))return;
- nx.insertAdjacentHTML('afterbegin',`<button data-u2="vid" style="display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#fff;border:2px solid #c9a24a;text-align:left;position:relative;z-index:2"><span style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#0e3f3c,#14605a);color:#f0d48a;display:grid;place-items:center;flex:none">▶</span><span style="flex:1"><b style="display:block;font-size:15px">まずは使い方動画を見る</b><span class="small" style="font-size:12px">約11分 見終わったら「見終わりました」を押してください</span></span></button>`)};
+ nx.insertAdjacentHTML('afterbegin',`<button data-u2="vid" style="display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#fff;border:2px solid #c9a24a;text-align:left;position:relative;z-index:2"><span style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#0e3f3c,#14605a);color:#f0d48a;display:grid;place-items:center;flex:none">▶</span><span style="flex:1"><b style="display:block;font-size:15px">まずは使い方動画を見る</b><span class="small" style="font-size:12px">約12分 見終わったら「見終わりました」を押してください</span></span></button>`)};
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-u2="vid"]');if(!t)return;e.stopPropagation();e.preventDefault();u2VidPlay(false)},true);
 setTimeout(u2VidGate,300);
 

@@ -208,6 +208,7 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
 .on .scale .seg.s2{transition-delay:.9s}
 .scale .lbl{position:absolute;bottom:84px;transform:translateX(-50%);font-family:var(--disp);font-weight:900;font-size:22px;white-space:nowrap;text-align:center;line-height:1.3}
 .scale .lbl small{display:block;font-size:13px;font-weight:700;color:var(--ink2)}
+@media (max-width:600px){.scale .lbl:first-of-type,.scale .lbl[style*="left:5%"]{left:0!important;transform:none;text-align:left}}
 
 /* growth chart */
 .chart{position:relative;background:#fff;border-radius:18px;padding:26px 26px 18px;box-shadow:0 20px 50px rgba(60,10,12,.08);border:1px solid var(--line)}
@@ -671,8 +672,9 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
 
 
 /* figures */
-.lic{position:absolute;right:28px;bottom:26px;width:64px;height:64px;opacity:.9}
+.lic{position:absolute;right:26px;bottom:14px;width:64px;height:64px;opacity:.9}
 .lic.w{filter:brightness(0) invert(1);opacity:.85}
+@media (max-width:900px){.lic{right:22px;top:92px;bottom:auto;width:52px;height:52px}}
 .dotsw{display:flex;align-items:flex-end;gap:26px}
 .dotsw .dots{flex:1}
 .dotsw .fig.q{height:260px;width:auto;opacity:0;transform:translateY(16px);transition:opacity .8s 1.4s,transform .8s 1.4s}
@@ -927,7 +929,7 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
         <h3 class="h3 rv sp" style="margin-top:10px">教育は 受ければ受けるほど<br><span class="redt">プラスの付加価値を 生み続ける</span></h3>
         <p class="lead">投資信託の教育は「どの商品が良いか」を言いません。それでも、学んだ人は自分で判断できるようになり、その判断は家族へ、職場へ、地域へと広がっていく。人と社会にプラスであることが間違いない仕事。社会の役に立ちながら、それがそのまま自分のビジネスになる。多くの人がここで初めて、自分の社会的なミッションを感じます。</p>
       </div>
-      <div class="ripple rv r d1"><svg viewBox="0 0 560 460" aria-label="教育の付加価値が広がっていく">
+      <div class="ripple rv r d1"><svg viewBox="0 0 560 490" aria-label="教育の付加価値が広がっていく">
           <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9e1218"/><stop offset="1" stop-color="#e8463f"/></linearGradient></defs>
           <g class="ring r4" style="transform-origin:250px 230px"><circle cx="250" cy="230" r="215" fill="rgba(199,162,46,.06)" stroke="#c7a22e" stroke-width="2" stroke-dasharray="10 8"/></g>
           <g class="ring r3" style="transform-origin:250px 230px"><circle cx="250" cy="230" r="160" fill="rgba(200,16,46,.06)" stroke="#e8a0a5" stroke-width="2"/></g>
@@ -936,7 +938,7 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
           <g class="lab l2"><text x="250" y="150" text-anchor="middle" font-size="17" font-weight="900" fill="#9e1218" font-family="Zen Kaku Gothic New,sans-serif">家族</text></g>
           <g class="lab l3"><text x="250" y="95" text-anchor="middle" font-size="17" font-weight="900" fill="#9e1218" font-family="Zen Kaku Gothic New,sans-serif">職場・友人</text></g>
           <g class="lab l4"><text x="250" y="40" text-anchor="middle" font-size="17" font-weight="900" fill="#a8861a" font-family="Zen Kaku Gothic New,sans-serif">地域・社会</text></g>
-          <g class="lab l5"><text x="250" y="452" text-anchor="middle" font-size="14" fill="#7a6e70" font-family="Zen Kaku Gothic New,sans-serif">判断できる人が増え 付加価値は広がり続ける</text></g>
+          <g class="lab l5"><text x="250" y="478" text-anchor="middle" font-size="18" font-weight="700" fill="#7a6e70" font-family="Zen Kaku Gothic New,sans-serif">判断できる人が増え 付加価値は広がり続ける</text></g>
         </svg></div>
     </div>
 
@@ -1132,13 +1134,13 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
     <div class="sec-h">
       <div class="ch rv"><b>START</b>HOW TO JOIN</div>
       <h2 class="rv d1 sp"><span class="kw">0 から 1 を</span> <span class="kw">教える側に、</span><em class="kw">立ってみませんか</em></h2>
-      <p class="rv d2">まずは金融教育家育成セミナー（動画・約60分）から。まだ決めていなくて大丈夫です。関心の度合いだけ教えていただければ、講師制度の資料と説明会のご案内をお送りします。</p>
+      <p class="rv d2">まずは金融教育家育成セミナー（動画・約2時間）から。まだ決めていなくて大丈夫です。関心の度合いだけ教えていただければ、講師制度の資料と説明会のご案内をお送りします。</p>
     </div>
     <div class="howto">
       <div class="sys rv">
         <h3><span>3 STEPS</span>認定講師になるまで</h3>
         <ol>
-          <li><i>1</i><div><b>金融教育家育成セミナーを動画で受講する</b><span>3000円・約60分。制度の全体像と、講師としての伝え方の基本。</span></div></li>
+          <li><i>1</i><div><b>金融教育家育成セミナーを動画で受講する</b><span>3000円・約2時間。制度の全体像と、講師としての伝え方の基本。</span></div></li>
           <li><i>2</i><div><b>研修と理解度テストで認定</b><span>初級編・中級編の教材をそのまま使えるよう、講師育成アプリと勉強会で学びます。</span></div></li>
           <li><i>3</i><div><b>開催する・伴走する</b><span>教材・申込フォーム・受講後のフォローまで、本部の仕組みの上で開催。受講者の「次の一歩」まで一緒に。</span></div></li>
         </ol>
@@ -1297,7 +1299,7 @@ document.querySelectorAll(".hero .rule,.band").forEach(el=>io.observe(el));
   <text x="${L}" y="${H-B+26}" font-size="13" fill="#7a6e70">AI 時代のはじまり</text><text x="${W-R+20}" y="${H-B+26}" text-anchor="end" font-size="13" fill="#7a6e70">時間 →</text>
   <g clip-path="url(#clc)"><path d="${a} L${px(n)} ${py(0)} L${px(0)} ${py(0)} Z" fill="url(#cla)"/><path d="${b}" fill="none" stroke="#a9abb4" stroke-width="5" stroke-linecap="round"/><path d="${a}" fill="none" stroke="url(#cll)" stroke-width="6" stroke-linecap="round"/></g>
   <g id="cl1" opacity="0"><circle cx="${px(n)}" cy="${py(100)}" r="8" fill="#c8102e"/><text x="${px(n)+16}" y="${py(100)+2}" font-size="19" font-weight="900" fill="#9e1218">資本</text><text x="${px(n)+16}" y="${py(100)+24}" font-size="13" fill="#4a3f41">複利で増え続ける</text></g>
-  <g id="cl2" opacity="0"><circle cx="${px(n)}" cy="${py(14.5)}" r="7" fill="#a9abb4"/><text x="${px(n)+16}" y="${py(14.5)+2}" font-size="19" font-weight="900" fill="#4a3f41">労働</text><text x="${px(n)+16}" y="${py(14.5)+24}" font-size="13" fill="#7a6e70">AI に代替され 相対的に下がる</text></g>
+  <g id="cl2" opacity="0"><circle cx="${px(n)}" cy="${py(14.5)}" r="7" fill="#a9abb4"/><text x="${px(n)+16}" y="${py(14.5)-12}" font-size="19" font-weight="900" fill="#4a3f41">労働</text><text x="${px(n)+16}" y="${py(14.5)+9}" font-size="13" fill="#7a6e70">AI に代替され</text><text x="${px(n)+16}" y="${py(14.5)+27}" font-size="13" fill="#7a6e70">相対的に下がる</text></g>
   <g id="cl3" opacity="0"><rect x="${px(10)}" y="${py(55)-18}" width="110" height="36" rx="18" fill="#fff" stroke="#c7a22e" stroke-width="2"/><text x="${px(10)+55}" y="${py(55)+6}" text-anchor="middle" font-size="15" font-weight="900" fill="#a8861a">格差が開く</text></g>`;
   const rect=svg.querySelector("#clr"); rect.style.transition="width 2.2s ease-in-out";
   ["cl1","cl2","cl3"].forEach(id=>svg.querySelector("#"+id).style.transition="opacity .6s");
