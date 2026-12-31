@@ -14,3 +14,4 @@
 - `art/video/digest.mp4` … 現代アート講座のダイジェスト（3分25秒 音声つき。日程は「ホームページからご覧ください」と案内）
 - `sound/logo.js` … ロゴの画面（`#splash`）の効果音。ホーム・corporate・educator・art・lab・app の全ページ共通で、各ページから `/sound/logo.js` を読み込む。ブラウザの決まりで自動では鳴らせない端末（多くのスマホ）では音のボタンが出て、さわるとロゴが出直して鳴る。各ページの「2.1秒で閉じる」処理は `window.__ceHold` を待つ形。元の音は `sound/logo.mp3`（Material Design Sound Resources / Google CC BY 4.0 を加工。フッターにクレジットあり 消さない）
 - 動画の効果音 … `video/intro.mp4` `corporate/video/*.mp4` `lab/video/sandbox_lab.mp4` `art/video/digest.mp4` のロゴが出る場面にも同じ音が入っている
+- `app/` の管理ホーム「お問い合わせ」… 外から届いた連絡（法人ページのフォーム＝台帳「法人アンケート」／ホームページ・SANDBOX LAB のアンケート＝台帳「アンケート流入」）を一覧で見て 進み具合とメモを付ける。裏側は管理台帳のスクリプトの `aqAdminInbox` `aqAdminInboxSet` `aqAdminInboxResend`。法人のお問い合わせには `onCorpSubmit` が調査レポート（`corporate/doc/report-2027.pdf`）と料金のご案内（ドライブのPDF スクリプトのプロパティ `PRICE_PDF_ID`）を自動で返信し 台帳の「自動返信」列に記録する。料金のPDFはサイトには置かない

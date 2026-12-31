@@ -2740,7 +2740,7 @@ const _render22=render;render=function(){
  const hb=document.querySelector('#nav [data-v="vHome"]');if(hb){const lb=[...hb.childNodes].find(x=>x.nodeType===3&&x.textContent.trim())||hb.querySelector('span:last-child');if(lb&&lb.textContent.trim()!==(u2OwnOn()?'管理ホーム':'ホーム'))lb.textContent=u2OwnOn()?'管理ホーム':'ホーム'}
 };
 function u2AdmTool(t){const k=u2Key(),g=GS();
- if(t==='mt')return u2MtAdmin(); if(t==='tl')return u2TlOpen(); if(t==='perm')return u2PermAdmin(); if(t==='lib')return u2Lib(); if(t==='score'){goView('vScore');return}
+ if(t==='inq')return u2InqAdmin(); if(t==='mt')return u2MtAdmin(); if(t==='tl')return u2TlOpen(); if(t==='perm')return u2PermAdmin(); if(t==='lib')return u2Lib(); if(t==='score'){goView('vScore');return}
  if(t==='lect'){S.ownView='lect';save();render();goView('vHome');toast('講師と同じ画面にしました 上の「管理ホームに戻る」で戻れます');return}
  if(!g||!k){toast('管理の合言葉を確かめてください');return}
  const run=d=>{const tabs={ppl:1,req:1,cal:1,voice:1,sum:1,sc:1};if(tabs[t]){adminView(k,d,t);return}adminView(k,d,'sum');setTimeout(()=>{const b=$(t);if(b)b.click();else toast('ひらけませんでした')},120)};
@@ -2748,7 +2748,7 @@ function u2AdmTool(t){const k=u2Key(),g=GS();
  over('管理','<p class="small" style="margin-top:20px;text-align:center">読み込んでいます…</p>','',null,true);
  g.withSuccessHandler(d=>{U2ADD=d;U2ADDT=Date.now();run(d)}).withFailureHandler(()=>{closeO();toast('読み込めませんでした')}).aqAdmin(k)}
 const U2AM=[
- ['ppl','講師の進み具合','一人ずつの段階と止まっている人','👥'],['req','確認待ち・認定','面談済み 完コピ認定 契約の確認','✔'],['mt','面談の予約','講師からの予約に日時を返す','📅'],
+ ['inq','お問い合わせ','外から届いた連絡と返信の進み','✉'],['ppl','講師の進み具合','一人ずつの段階と止まっている人','👥'],['req','確認待ち・認定','面談済み 完コピ認定 契約の確認','✔'],['mt','面談の予約','講師からの予約に日時を返す','📅'],
  ['u2VsBtn','完コピ動画のチェック','提出された動画を見て認定','🎬'],['u2AtBtn','出欠管理','予定を入れる 出欠を見る','✋'],['cal','予定の承認','申請された予定とカレンダー','🗓'],
  ['u2NtBtn','講師への連絡','お知らせを出す','📣'],['u2FdBtn','継続配信','動画とボイスを届ける','🎧'],['u2DrBtn','今日の日報','全員の日報とコメント','📝'],
  ['score','成績','チームと全員の実績','📊'],['u2AnBtn','成績分析','全員の月別の数字','📈'],['u2GdBtn','ガーディアンの手続き','入社手続きの進み','🛡'],
@@ -2756,7 +2756,7 @@ const U2AM=[
  ['lib','教材をひらく','動画とボイスを全部すぐ再生','▶'],['lect','講師の画面で見る','講師と同じ画面を確かめる','📱']];
 function u2OwnHome(){const v=$('vHome');if(!v)return;const k=u2Key(),D=(U2DASH&&U2DASH.d)||{},q=x=>x==null?'—':x;
  const now=new Date(),dt=`${now.getMonth()+1}月${now.getDate()}日（${WD[now.getDay()]}）`;
- const todo=[['mt',D.mt,'面談の予約に 返事をしていません'],['u2VsBtn',D.vs,'完コピ動画が 確認を待っています'],['cal',D.ev,'予定の申請が 届いています'],['voice',D.voice,'みんなの声が 届いています']].filter(x=>x[1]>0);
+ const todo=[['inq',D.inq,'お問い合わせに 対応が残っています'],['mt',D.mt,'面談の予約に 返事をしていません'],['u2VsBtn',D.vs,'完コピ動画が 確認を待っています'],['cal',D.ev,'予定の申請が 届いています'],['voice',D.voice,'みんなの声が 届いています']].filter(x=>x[1]>0);
  const lib=STAGES.map((st,ci)=>{const ids=PATH.filter(p=>p[0]===ci).map(p=>p[1]).filter(id=>MEDIA[id]||QZ[id]);if(!ids.length)return '';
   return `<div class="u2libc u2c${ci%10}"><div class="u2libh"><span>${esc(st[0])}</span><b>${esc(st[1])}</b></div>${ids.map(id=>{const m=MEDIA[id];return `<button class="u2libi" data-lib="${id}" data-open="${id}"><i>${m?(m[0]==='動画'?'▶':'♪'):'問'}</i><span><b>${esc(m?m[2]:QZ[id].t)}</b><small>${esc(m?m[0]+' '+m[1]+(m[3]?'  約'+m[3]+'分':''):QZ[id].n+'問')}</small></span></button>`}).join('')}</div>`}).join('');
  v.innerHTML=`<div class="u2ad">
@@ -2778,6 +2778,61 @@ const _renderHome22=renderHome;renderHome=function(){
  if(!isOwner())u2TeamBtn()};
 /* 教材の一覧（管理者は全部ひらける） */
 function u2Lib(){goView('vHome');if(u2OwnOn()){setTimeout(()=>{const l=document.querySelector('.u2lib');if(l)l.scrollIntoView({behavior:'smooth',block:'start'})},200);return}S.ownView='';save();render();setTimeout(()=>{const l=document.querySelector('.u2lib');if(l)l.scrollIntoView({behavior:'smooth'})},300)}
+
+/* ===== お問い合わせ（外から届いた連絡と 返信の進み具合）2026/12/31 ===== */
+let U2INQ=null,U2INQF='todo';
+const INQ_NEXT={corp:{'未対応':'定型の返信がまだ届いていません 下の「定型の返信を送る」を押してください','資料送付済み':'次は 面談の日程を相手に連絡します','日程連絡済み':'面談の日を待っています 終わったら「面談済み」に','面談済み':'ご提案の結果が出たら「完了」か「見送り」に','完了':'','見送り':''},
+ flow:{'未対応':'まだ連絡していません','連絡済み':'返事を待っています 終わったら「完了」に','完了':'','対象外':''}};
+const INQ_OPEN={'未対応':1,'資料送付済み':1};
+function u2InqAdmin(){const k=u2Key(),g=GS();if(!g||!k){toast('管理の合言葉を確かめてください');return}
+ if(!U2INQ){over('お問い合わせ','<p class="small" style="margin-top:20px;text-align:center">読み込んでいます…</p>','',null,true);
+  g.withSuccessHandler(r=>{if(!r||!r.ok){toast('読み込めませんでした');closeO();return}U2INQ=r;u2InqAdmin()}).withFailureHandler(e=>{toast(e&&e.message&&e.message.indexOf('しばらく')>=0?e.message:'読み込めませんでした');closeO()}).aqAdminInbox(k);return}
+ const R=U2INQ,L=R.list||[],todo=L.filter(x=>INQ_OPEN[x.st]||x.re),rest=L.filter(x=>!(INQ_OPEN[x.st]||x.re)),show=U2INQF==='todo'?todo:L;
+ const track=x=>{const S=(R.steps&&R.steps[x.src])||[],off=x.st==='見送り'||x.st==='対象外',T=S.filter(s=>s!=='見送り'&&s!=='対象外'),i=T.indexOf(x.st);
+  return `<div class="u2iqt">${T.map((s,j)=>`<span class="${!off&&j<=i?'on':''}${!off&&j===i?' now':''}">${esc(s==='未対応'?'受付':s.replace('済み',''))}</span>`).join('<i></i>')}${off?`<em>${esc(x.st)}</em>`:''}</div>`};
+ const row=(a,b)=>b?`<p class="u2iqr"><small>${a}</small><span>${esc(b)}</span></p>`:'';
+ const card=(x,n)=>{const id=x.src+x.row,S=(R.steps&&R.steps[x.src])||[],nx=(INQ_NEXT[x.src]||{})[x.st]||'';
+  return `<div class="card u2iq${INQ_OPEN[x.st]||x.re?' open':''}" style="margin-top:12px;padding:16px">
+   <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="tag" style="${x.src==='corp'?'background:#0e3f3c;color:#f0d48a':'background:var(--mint);color:var(--green)'}">${esc(x.kind)}</span><span class="small">${esc(x.at)} 受付</span></div>
+   <b style="display:block;font-size:17px;margin-top:8px">${esc(x.co||x.who||'お名前なし')}</b>${x.co?`<p class="small" style="margin-top:2px">${esc(x.who)}様${x.role?'（'+esc(x.role)+'）':''}</p>`:''}
+   ${track(x)}
+   ${x.re?`<p class="u2iqre">相手からメールが届いています　${esc(x.re)}${x.reSub?'「'+esc(x.reSub)+'」':''}</p>`:''}
+   ${nx?`<p class="u2iqn">${esc(nx)}</p>`:''}
+   ${row('届いた形',x.via)}${row('こちらからの返信',x.auto||(x.src==='corp'?'まだ送っていません':''))}${row('従業員数',x.emp)}${row(x.src==='corp'?'関心の度合い':'投資の経験',x.lv)}${row(x.src==='corp'?'ご相談':'気になること',x.need)}${row('自由記入',x.free)}${row('テーマ',x.theme)}${row('面談の希望',x.want?x.want+(x.style&&x.src==='corp'?'　'+x.style:''):'')}${x.src==='flow'?row('希望',x.style):''}${row('ご紹介者',x.ref)}${row('メール',x.mail)}
+   <div class="u2iqs">${S.map(s=>`<button class="${s===x.st?'main':'sub'}" data-iqs="${n}" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+   <input type="text" id="iqM${id}" maxlength="300" placeholder="メモ（次にすること 電話した日など）" value="${esc(x.memo||'')}" style="margin-top:8px">
+   <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="sub" data-iqm="${n}" style="min-height:40px;font-size:13px;flex:1">メモを保存</button><a class="sub" href="mailto:${encodeURIComponent(x.mail)}" style="min-height:40px;font-size:13px;flex:1;display:flex;align-items:center;justify-content:center;text-decoration:none;border-radius:12px">メールを書く</a>${x.src==='corp'?`<button class="sub" data-iqr="${n}" style="min-height:40px;font-size:13px;flex:1">${x.auto&&x.auto.indexOf('レポート')===0?'定型の返信を送り直す':'定型の返信を送る'}</button>`:''}</div>
+   <p class="er" id="iqE${id}"></p></div>`};
+ over('お問い合わせ',`<span class="tag">管理</span><h2 style="margin-top:8px">外から届いたお問い合わせ</h2>
+  <p class="small" style="margin-top:6px">法人ページのお問い合わせには 調査レポートと料金のご案内を 届いてすぐ自動で返信しています${R.price?'':'（料金のご案内のPDFが未登録のため いまはレポートのみ）'}　面談の日程の連絡から先が 竹田さんの出番です</p>
+  <div class="u2iqk"><div><small>対応が残っている</small><b>${todo.length}<i>件</i></b></div><div><small>相手から返信あり</small><b>${L.filter(x=>x.re).length}<i>件</i></b></div><div><small>届いた合計</small><b>${L.length}<i>件</i></b></div></div>
+  <div style="display:flex;gap:8px;margin-top:14px"><button class="${U2INQF==='todo'?'main':'sub'}" data-iqf="todo" style="flex:1;min-height:42px">対応が残っている</button><button class="${U2INQF==='all'?'main':'sub'}" data-iqf="all" style="flex:1;min-height:42px">すべて</button></div>
+  ${show.length?show.map(x=>card(x,L.indexOf(x))).join(''):`<div class="card" style="margin-top:14px"><p>${U2INQF==='todo'?'対応が残っているお問い合わせはありません':'まだ届いていません'}</p></div>`}
+  ${U2INQF==='todo'&&rest.length?`<p class="small" style="margin-top:14px;text-align:center">対応が済んだもの ${rest.length}件は「すべて」で見られます</p>`:''}
+  <p class="small" style="margin-top:14px;text-align:center">最新 ${esc(R.at||'')}　台帳の「法人アンケート」「アンケート流入」と同じ内容です</p>`,`<button class="sub" id="iqRe">最新にする</button><button class="sub" id="oC">とじる</button>`,null,true);
+ const O_=O(),done=()=>{U2DASH=null};
+ $('oC').onclick=()=>{U2INQ=null;closeO();if($('vHome').classList.contains('on'))renderHome()};
+ $('iqRe').onclick=()=>{U2INQ=null;u2InqAdmin()};
+ O_.querySelectorAll('[data-iqf]').forEach(b=>b.onclick=()=>{U2INQF=b.dataset.iqf;u2InqAdmin()});
+ const send=(x,st,memo,b)=>{const er=$('iqE'+x.src+x.row);b.disabled=true;er.textContent='';
+  g.withSuccessHandler(r=>{b.disabled=false;if(!r||!r.ok){er.textContent=(r&&r.msg)||'保存できませんでした';return}if(st)x.st=st;if(memo!=null)x.memo=memo;done();toast('保存しました');u2InqAdmin()}).withFailureHandler(()=>{b.disabled=false;er.textContent='保存できませんでした 電波をご確認ください'}).aqAdminInboxSet(k,x.src,x.row,x.at,st||'',memo)};
+ O_.querySelectorAll('[data-iqs]').forEach(b=>b.onclick=()=>{const x=L[+b.dataset.iqs];if(b.dataset.v===x.st)return;send(x,b.dataset.v,$('iqM'+x.src+x.row).value.trim(),b)});
+ O_.querySelectorAll('[data-iqm]').forEach(b=>b.onclick=()=>{const x=L[+b.dataset.iqm];send(x,'',$('iqM'+x.src+x.row).value.trim(),b)});
+ O_.querySelectorAll('[data-iqr]').forEach(b=>b.onclick=()=>{const x=L[+b.dataset.iqr],er=$('iqE'+x.src+x.row);
+  if(!confirm((x.co||x.who)+' '+x.mail+' あてに\n調査レポートと料金のご案内を メールで送ります\nよろしいですか'))return;b.disabled=true;er.textContent='';
+  g.withSuccessHandler(r=>{b.disabled=false;if(!r||!r.ok){er.textContent=(r&&r.msg)||'送れませんでした';return}done();toast('送りました');U2INQ=null;u2InqAdmin()}).withFailureHandler(()=>{b.disabled=false;er.textContent='送れませんでした 電波をご確認ください'}).aqAdminInboxResend(k,x.row,x.at)})}
+(function(){const st=document.createElement('style');st.textContent=`
+.u2iq.open{border:2px solid #e2c06a}
+.u2iqt{display:flex;align-items:center;gap:4px;margin-top:12px;flex-wrap:wrap}
+.u2iqt span{padding:5px 8px;border-radius:99px;background:#eef3f2;color:#8aa3a0;font-size:11px;font-weight:800;white-space:nowrap}
+.u2iqt span.on{background:#d6efe9;color:#0e5c55}.u2iqt span.now{background:linear-gradient(135deg,#0e3f3c,#14806f);color:#fff}
+.u2iqt i{width:5px;height:2px;background:#cfdcda;flex:none}.u2iqt em{font-style:normal;padding:5px 10px;border-radius:99px;background:#eee;color:#666;font-size:12px;font-weight:800}
+.u2iqre{margin-top:10px;padding:10px 12px;border-radius:12px;background:#fff6dc;color:#7a5200;font-weight:800;font-size:14px}
+.u2iqn{margin-top:10px;font-weight:800;font-size:15px;color:var(--gt,#0e5c55)}
+.u2iqr{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px;margin-top:6px;font-size:14px;line-height:1.5}.u2iqr small{color:#7d9390;font-size:12px;padding-top:2px}.u2iqr span{word-break:break-word;white-space:pre-wrap}
+.u2iqs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}.u2iqs button{min-height:40px;font-size:13px;padding:6px 4px}
+.u2iqk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.u2iqk div{padding:12px;border-radius:14px;background:#f1f7f6}.u2iqk small{display:block;font-size:11px;color:#6b8582}.u2iqk b{font-size:24px}.u2iqk i{font-style:normal;font-size:12px;margin-left:2px}
+`;document.head.appendChild(st)})();
 
 /* ===== 管理権限 ===== */
 function u2PermAdmin(q){const k=u2Key(),g=GS();if(!g||!k)return;
