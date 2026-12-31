@@ -12,3 +12,5 @@
 - `lab/video/sandbox_lab.mp4` … SANDBOX LAB の紹介動画（3分42秒 音声つき）。`sandbox_lab_loop.mp4` は音なしの冒頭。初めての人だけロゴの後に全画面で表示（localStorage `ce_lab_film_seen`）、2回目からは最初の画面の動画（`sandbox_lab_card.mp4` 音なし）から再生。字幕の時刻は `lab/index.html` 内の `CC`
 - `art/` … 経営者のための現代アート講座（https://cloud-edge.tokyo/art/ ）。ホーム画面名は CLOUD EDGE ART。`art/index.html` が正本。初めての人だけロゴの後に全画面で動画を表示（localStorage `artlp_seen`）。開催日程は `#schedule`（第1回 2027-01-30 13:00 渋谷区宇田川町 定員20名）。参加申し込みは Google フォーム「現代アート講座 参加申し込み」（cloudedge.inc アカウント）へ。参加費 3000円
 - `art/video/digest.mp4` … 現代アート講座のダイジェスト（3分25秒 音声つき。日程は「ホームページからご覧ください」と案内）
+- `sound/logo.js` … ロゴの画面（`#splash`）の効果音。ホーム・corporate・educator・art・lab・app の全ページ共通で、各ページから `/sound/logo.js` を読み込む。ブラウザの決まりで自動では鳴らせない端末（多くのスマホ）では音のボタンが出て、さわるとロゴが出直して鳴る。各ページの「2.1秒で閉じる」処理は `window.__ceHold` を待つ形。元の音は `sound/logo.mp3`（Material Design Sound Resources / Google CC BY 4.0 を加工。フッターにクレジットあり 消さない）
+- 動画の効果音 … `video/intro.mp4` `corporate/video/*.mp4` `lab/video/sandbox_lab.mp4` `art/video/digest.mp4` のロゴが出る場面にも同じ音が入っている

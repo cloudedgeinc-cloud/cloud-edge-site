@@ -21,6 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="../img/brand/mark_gold.png"><link rel="preload" as="image" href="../img/brand/word_white.png">
 <script>try{var nav=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(!location.hash&&!(nav&&nav.type==="back_forward")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("splash");}}catch(e){}</script>
+<script src="/sound/logo.js" async></script>
 <style id="splash-css">
 #splash{display:none;position:fixed;inset:0;z-index:200;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#d81b23 0%,#9e1218 55%,#5a0a0e 100%);overflow:hidden;min-height:100dvh}
 html.splash #splash{display:grid}
@@ -1195,7 +1196,7 @@ img{max-width:100%;height:auto;display:block}a{color:inherit}
       <p><a href="../corporate/">法人・経営者の方へ</a></p>
       <p><a href="https://sites.google.com/view/cloudedge-privacy" target="_blank" rel="noopener">個人情報保護方針</a></p>
     </div>
-    <div class="legal"><span>© 株式会社 CLOUD EDGE</span><span>本ページの試算は将来の成果を約束するものではありません。動画の効果音：Material Design Sound Resources（Google）CC BY 4.0</span></div>
+    <div class="legal"><span>© 株式会社 CLOUD EDGE</span><span>本ページの試算は将来の成果を約束するものではありません。効果音：Material Design Sound Resources（Google）CC BY 4.0</span></div>
   </div>
 </footer>
 
@@ -1211,7 +1212,7 @@ document.getElementById("applylink").href = CONFIG.applyFormUrl;
 (function(){
   const sp = document.getElementById("splash"); if(!document.documentElement.classList.contains("splash")) return;
   const end = () => { if (sp.classList.contains("out")) return; document.documentElement.classList.add("ready"); sp.classList.add("out"); setTimeout(()=>{ document.documentElement.classList.remove("splash"); sp.remove(); }, 800); };
-  sp.addEventListener("click", end); setTimeout(end, 2100);
+  sp.addEventListener("click", end); setTimeout(function w(){var h=(window.__ceHold||0)-Date.now();h>0?setTimeout(w,h):end()},2100);
 })();
 
 // 9割 dots

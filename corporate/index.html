@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{var nav=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(!location.hash&&!(nav&&nav.type==="back_forward")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("splash");try{if(!localStorage.getItem("ce_corp_film_seen"))document.documentElement.classList.add("film-open")}catch(e){}setTimeout(function(){document.documentElement.classList.remove("splash")},4500)}}catch(e){}</script>
+<script src="/sound/logo.js" async></script>
 <style id="splash-css">
 #splash{display:none;position:fixed;inset:0;z-index:200;place-items:center;background:linear-gradient(135deg,#0A3A39 0%,#0B5C59 45%,#0E8C86 100%);overflow:hidden;min-height:100dvh}
 html.splash #splash{display:grid}
@@ -647,6 +648,7 @@ html.film-open body{overflow:hidden}
 <p style="margin: 0 0 6px"><span class="ph">厚生労働省 新規学卒就職者の離職状況</span> <span class="ph">厚生労働省 賃金構造基本統計調査</span> <span class="ph">就職みらい研究所 就職白書2020</span> <span class="ph">産労総合研究所 教育研修費用の実態調査</span> <span class="ph">マイナビ 大学生就職意識調査ほか</span></p>
 <p style="margin: 0 0 6px"><span class="ph">試算や数値は将来の成果を約束するものではありません</span>　<span class="ph">本ページは特定の金融商品の勧誘を目的としたものではありません</span></p>
 <p style="margin: 0"><span class="ph">©</span> <span class="ph">株式会社CLOUD</span> <span class="ph">EDGE</span></p>
+<p style="margin: 4px 0 0; font-size: 12px; opacity: .8">効果音：Material Design Sound Resources（Google）CC BY 4.0</p>
 </div>
 </footer>
 
@@ -664,7 +666,7 @@ addEventListener('keydown',function(e){if(e.key==='Escape'&&r.classList.contains
 Array.prototype.forEach.call(document.querySelectorAll('[data-film]'),function(b){b.addEventListener('click',function(e){e.preventDefault();r.classList.add('film-open');f.classList.remove('bye');f.scrollTop=0;start()})});
 if(r.classList.contains('film-open')){seen();v.loop=true;var go=function(){var p=v.play();if(p&&p.catch)p.catch(function(){})};setTimeout(go,2300)}
 })();
-(function(){var sp=document.getElementById('splash'),r=document.documentElement;if(!sp||!r.classList.contains('splash'))return;requestAnimationFrame(function(){requestAnimationFrame(function(){r.classList.add('ready');});});var done=false;function end(){if(done)return;done=true;sp.classList.add('out');setTimeout(function(){r.classList.remove('splash');sp.remove();},820);}sp.addEventListener('click',end);setTimeout(end,2100);})();
+(function(){var sp=document.getElementById('splash'),r=document.documentElement;if(!sp||!r.classList.contains('splash'))return;requestAnimationFrame(function(){requestAnimationFrame(function(){r.classList.add('ready');});});var done=false;function end(){if(done)return;done=true;sp.classList.add('out');setTimeout(function(){r.classList.remove('splash');sp.remove();},820);}sp.addEventListener('click',end);setTimeout(function w(){var h=(window.__ceHold||0)-Date.now();h>0?setTimeout(w,h):end()},2100);})();
 (function(){
   var REFS={"shigeta": "重田詩織", "taniguchi": "谷口晋哉", "oguma": "小熊智尋", "watanabe": "渡邊義明", "yoshikawa": "吉川大輔", "osada": "長田圭太郎", "murayama": "村山義博", "maeda": "前田利也", "usui": "碓井 月輝", "horinouchi": "堀之内渉", "fukada": "深田仁美", "abiko": "安彦 健一", "kinoshita": "木下健一", "hoshi": "星大介", "suemitsu": "末光友和", "kakui": "角井勇紀", "mitsuoka": "光岡 陵子", "yamada": "山田真人", "shibata": "柴田翔", "nagura": "名倉怜央", "ando": "安藤拓馬", "takeda-m": "竹田萌里"};
   var ref=(new URLSearchParams(location.search).get('ref')||'').trim(); if(REFS[ref])ref=REFS[ref];

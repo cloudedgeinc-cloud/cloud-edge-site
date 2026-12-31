@@ -15,6 +15,7 @@
 <meta name="theme-color" content="#d81b23">
 <link rel="preload" as="image" href="img/brand/mark_gold.png"><link rel="preload" as="image" href="img/brand/word_white.png">
 <script>try{var nav=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];if(!location.hash&&!(nav&&nav.type==="back_forward")&&!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("splash");try{if(!localStorage.getItem("ce_film_seen"))document.documentElement.classList.add("film-open")}catch(e){}setTimeout(function(){document.documentElement.classList.remove("splash")},4500)}}catch(e){}</script>
+<script src="/sound/logo.js" async></script>
 <style id="splash-css">
 #splash{display:none;position:fixed;inset:0;z-index:200;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#d81b23 0%,#9e1218 55%,#5a0a0e 100%);overflow:hidden}
 html.splash #splash{display:grid}
@@ -874,7 +875,7 @@ html.film-open #film{display:grid}
     </div>
     <div class="legal">
       <span>本サイトおよびセミナーは金融教育を目的としたものであり、特定の金融商品の勧誘や投資助言を行うものではありません。試算はすべて一定の前提に基づく概算で、将来の運用成果を保証するものではありません。</span>
-      <span>© 2026 CLOUD EDGE</span>
+      <span>© 2026 CLOUD EDGE　効果音：Material Design Sound Resources（Google）CC BY 4.0</span>
     </div>
   </div>
 </footer>
@@ -949,7 +950,7 @@ for (const link of document.querySelectorAll("#formlink,#formlink2")) {
   let done = false;
   const end = () => { if (done) return; done = true; sp.classList.add("out"); setTimeout(() => { root.classList.remove("splash"); sp.remove(); }, 820); };
   sp.addEventListener("click", end);
-  setTimeout(end, 2100);
+  setTimeout(function w(){var h=(window.__ceHold||0)-Date.now();h>0?setTimeout(w,h):end()},2100);   // 音つきでロゴを出し直している間は待つ（sound/logo.js）
 })();
 
 // 講師希望アンケート：同じ受け口へ 流入元「講師希望」で送る（台帳の列：気になること＝伝えたい相手 / 投資の経験 / 希望スタイル＝関心（お仕事））

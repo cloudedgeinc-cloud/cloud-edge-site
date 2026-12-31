@@ -55,6 +55,7 @@ html.js .bridge.rv{transform:none}html.js .bridge.rv i{transform:scaleY(0)}html.
 @keyframes bob{0%,100%{translate:0 0}50%{translate:0 -8px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html.js .rv{opacity:1;transform:none;filter:none}html.js .bridge.rv i{transform:none}}
 </style>
+<script src="/sound/logo.js" async></script>
 </head>
 <body>
 
@@ -68,9 +69,18 @@ html.js .bridge.rv{transform:none}html.js .bridge.rv i{transform:scaleY(0)}html.
 .nav a{text-decoration:none}
 .nav a:hover{color:var(--teal)}
 .hd .btn{padding:11px 20px;font-size:14px}
-.splash{position:fixed;inset:0;z-index:100;background:var(--grad-tif);display:none;place-items:center;transition:opacity .7s ease,visibility .7s}
+.splash{position:fixed;inset:0;z-index:100;background:var(--grad-tif);display:none;place-items:center;overflow:hidden;transition:opacity .7s ease,visibility .7s}
 html.js .splash{display:grid}
-.splash img{width:min(300px,56vw);animation:pop .7s cubic-bezier(.2,1.5,.4,1) .15s both}
+/* ロゴの出方は会社ホームページと同じ（金のマークが飛び出し 名前がふわっと出る） */
+.splash .in{display:grid;justify-items:center;gap:clamp(18px,3vw,30px);transform:translateY(-2vh)}
+.splash .mark{width:clamp(96px,16vw,180px);height:auto;opacity:0;transform:scale(.2);filter:drop-shadow(0 16px 32px rgba(0,60,58,.4));animation:sp-pop .75s cubic-bezier(.3,1.6,.5,1) .18s forwards}
+.splash .word{width:clamp(220px,38vw,440px);height:auto;opacity:0;transform:translateY(14px);animation:sp-word .6s ease-out .7s forwards}
+.splash .ring{position:absolute;width:clamp(96px,16vw,180px);aspect-ratio:1;border-radius:50%;border:2px solid rgba(255,255,255,.85);opacity:0;animation:sp-ring .9s ease-out .35s forwards}
+.splash.off .in{animation:sp-lift .8s ease-in-out forwards}
+@keyframes sp-pop{0%{opacity:0;transform:scale(.2)}60%{opacity:1}100%{opacity:1;transform:scale(1)}}
+@keyframes sp-word{to{opacity:1;transform:translateY(0)}}
+@keyframes sp-ring{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(2.6)}}
+@keyframes sp-lift{to{transform:translateY(-6vh) scale(1.06);filter:blur(6px)}}
 .splash.off{opacity:0;visibility:hidden}
 @keyframes pop{from{opacity:0;transform:scale(.55)}to{opacity:1;transform:none}}
 .first{position:fixed;inset:0;z-index:90;background:var(--grad-tif);display:grid;place-items:center;padding:20px;transition:opacity .6s,visibility .6s}
@@ -91,7 +101,7 @@ html.js .splash{display:grid}
 @media (max-width:980px){.nav{display:none}.hd .btn{margin-left:auto}}
 </style>
 <div class="prog" id="prog" aria-hidden="true"></div>
-<div class="splash" id="splash" aria-hidden="true"><img src="img/logo_white.png" alt=""></div>
+<div class="splash" id="splash" aria-hidden="true"><span class="ring"></span><div class="in"><img class="mark" src="../img/brand/mark_gold.png" alt="" width="410" height="616"><img class="word" src="../img/brand/word_white.png" alt="" width="710" height="96"></div></div>
 <div class="first" id="first" role="dialog" aria-modal="true" aria-label="はじめての方へ ダイジェスト動画" hidden>
   <div class="in">
     <p class="fe">はじめての方へ</p>
@@ -534,7 +544,7 @@ html.js .pp .c.g.rv.in{box-shadow:0 26px 60px rgba(168,132,66,.38),0 0 0 2px #c8
 .apply .s{margin-top:18px;font-size:clamp(15px,1.8vw,18px)}
 .apply .btn{margin-top:30px;padding:20px 44px;font-size:18px}
 .apply .mini{margin-top:16px;font-size:13px;opacity:.9}
-.apply .lg{width:150px;margin:34px auto 0;opacity:.95}
+.apply .lg{display:grid;justify-items:center;gap:14px;width:150px;margin:34px auto 0}.apply .lg img{display:block;width:100%;height:auto}.apply .lg img:first-child{width:52px}
 html.js .apply .lg.rv{filter:blur(10px);transition:opacity 1.8s,filter 1.8s,transform 1.8s}html.js .apply .lg.rv.in{filter:none}
 .yes,.gap .a,.why .lead2,.why .close,.apply .s,.rule3 .biz,.apply .t,.gap .q{text-wrap:balance}
 @media (max-width:520px){.rule3 .yes{font-size:8.2vw;white-space:nowrap}}
@@ -549,10 +559,10 @@ html.js .apply .lg.rv{filter:blur(10px);transition:opacity 1.8s,filter 1.8s,tran
     <p class="s rv" style="--d:.9s">第1回は 2027年1月30日（土）13時 渋谷にて 定員20名 参加費3000円<br>お申し込みの方へ 詳しい場所をメールでご案内します</p>
     <a class="btn btn-gold rv" style="--d:1.2s" href="https://docs.google.com/forms/d/1STKcN34WJao1t9nqLz2UlS1AbxkwvurxgaL9AcCJuPw/viewform" target="_blank" rel="noopener">1月30日の回に 参加を申し込む</a>
     <p class="mini rv" style="--d:.4s">1分ほどで終わります</p>
-    <img class="lg rv" style="--d:.6s" src="img/logo_white.png" alt="CLOUD EDGE" loading="lazy">
+    <span class="lg rv" style="--d:.6s"><img src="../img/brand/mark_gold.png" alt="" width="410" height="616" loading="lazy"><img src="../img/brand/word_white.png" alt="CLOUD EDGE" width="710" height="96" loading="lazy"></span>
   </div>
 </section>
-<footer class="ft"><div class="wrap">主催 株式会社 CLOUD EDGE</div></footer>
+<footer class="ft"><div class="wrap">主催 株式会社 CLOUD EDGE<br><small>効果音：Material Design Sound Resources（Google）CC BY 4.0</small></div></footer>
 
 <script>
 (function(){
@@ -581,7 +591,7 @@ html.js .apply .lg.rv{filter:blur(10px);transition:opacity 1.8s,filter 1.8s,tran
   ["pointerdown","touchstart","wheel","focusin"].forEach(function(ev){rail.addEventListener(ev,function(){hold=true},{passive:true})});
   if("IntersectionObserver" in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting},{threshold:.4}).observe(rail);
   if(!rm)setInterval(function(){if(vis&&!hold)step(1)},3200);
-  var sp=document.getElementById("splash");setTimeout(function(){sp.classList.add("off")},rm?0:1500);
+  var sp=document.getElementById("splash");setTimeout(function w(){var h=(window.__ceHold||0)-Date.now();h>0?setTimeout(w,h):sp.classList.add("off")},rm?0:2100);
   // はじめての訪問だけ まず動画を見せる。2回目以降は出さない
   var first=document.getElementById("first"),fv=document.getElementById("fvid"),fp=document.getElementById("fplay"),seen=false;
   try{seen=localStorage.getItem("artlp_seen")==="1"}catch(e){}
