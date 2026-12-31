@@ -1115,6 +1115,7 @@ function calCard(){
  ${up.map(e=>{const d=pd(e.d);return `<button data-cal="1" style="display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;width:100%;text-align:left;padding:10px 0 2px;border-top:1px solid var(--line);margin-top:8px"><span style="text-align:center;border-radius:12px;padding:5px 0;background:linear-gradient(150deg,#fffaf0,#fdf3d4)"><b style="display:block;font-size:17px;color:var(--gt)">${d.getMonth()+1}/${d.getDate()}</b><span style="font-size:11px;color:var(--gt)">${WD[d.getDay()]}</span></span><span><b style="display:block;font-size:15px;line-height:1.4">${esc(e.t)}</b><span class="small">${esc(evTime(e))}${e.p?'  '+esc(e.p):''}</span></span></button>`}).join('')||`<p class="small" style="margin-top:6px">これからの予定は まだありません</p>`}
  ${ev.length>2?`<p class="small" style="margin-top:6px;text-align:right">ほか ${ev.length-2}件</p>`:''}</div></div>`;
 }
+const EV_KIND=[['初級編','初級編',3000,'投資信託教育 初級編'],['中級編','中級編',5000,'投資信託教育 中級編'],['育成セミナー','育成セミナー',5000,'金融教育家育成セミナー'],['勉強会','勉強会',0,''],['交流会','交流会',0,''],['その他','その他',0,'']];
 function openCal(tab,ym0,sel){
  tab=tab||'cal';const now=new Date();let base=ym0||new Date(now.getFullYear(),now.getMonth(),1);
  const ev=(S.ev||[]).slice().sort(evSort);
@@ -1139,7 +1140,9 @@ function openCal(tab,ym0,sel){
   <div class="card"><h3>日付</h3><input type="date" id="eD" style="width:100%;min-height:52px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;font-size:16px;background:#fff;margin-top:6px">
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><div><p class="small">開始（なくても可）</p><input type="time" id="eS" style="width:100%;min-height:48px;padding:6px 10px;border:2px solid var(--line);border-radius:12px;font-size:16px;background:#fff"></div><div><p class="small">終了（なくても可）</p><input type="time" id="eE" style="width:100%;min-height:48px;padding:6px 10px;border:2px solid var(--line);border-radius:12px;font-size:16px;background:#fff"></div></div>
   <h3 style="margin-top:14px">タイトル</h3><input type="text" id="eT" maxlength="80" placeholder="例 初級編セミナー（新宿）" style="margin-top:6px">
-  <h3 style="margin-top:14px">種類</h3><div class="seg" style="grid-template-columns:repeat(4,1fr)">${['セミナー','勉強会','交流会','その他'].map((v,i)=>`<button aria-pressed="${i===0}" data-ek="${v}" style="font-size:13px">${v}</button>`).join('')}</div>
+  <h3 style="margin-top:14px">種類</h3><div class="seg" style="grid-template-columns:repeat(3,1fr)">${EV_KIND.map((v,i)=>`<button aria-pressed="${i===0}" data-ek="${v[0]}" style="font-size:13px;white-space:nowrap;padding:0 2px">${v[1]}</button>`).join('')}</div>
+  <div id="eFeeBox" style="margin-top:10px"></div>
+  <h3 style="margin-top:14px">形式</h3><div class="seg" style="grid-template-columns:repeat(3,1fr)">${['リアル','オンライン','両方'].map((v,i)=>`<button aria-pressed="${i===0}" data-ef="${v}" style="font-size:13px">${v}</button>`).join('')}</div>
   <h3 style="margin-top:14px">場所（なくても可）</h3><input type="text" id="eP" maxlength="60" placeholder="例 新宿 Zoom" style="margin-top:6px">
   <h3 style="margin-top:14px">対象（なくても可）</h3><input type="text" id="eO" maxlength="40" placeholder="例 一般の方 講師" style="margin-top:6px">
   <h3 style="margin-top:14px">説明（なくても可）</h3><textarea id="eM" rows="3" maxlength="300" style="width:100%;margin-top:6px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;font-size:16px"></textarea>
@@ -1154,7 +1157,11 @@ function openCal(tab,ym0,sel){
  O().querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>openCal('cal',new Date(base.getFullYear(),base.getMonth()+(+b.dataset.mv),1)));
  O().querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>openCal('cal',base,b.dataset.day&&b.dataset.day!==sel?b.dataset.day:''));
  if(tab==='req'&&S.calOk){
-  let kind='セミナー';O().querySelectorAll('[data-ek]').forEach(b=>b.onclick=()=>{O().querySelectorAll('[data-ek]').forEach(x=>x.setAttribute('aria-pressed',x===b));kind=b.dataset.ek});
+  let kind=EV_KIND[0][0],form='リアル';
+  const feeUI=()=>{const k=EV_KIND.find(x=>x[0]===kind);$('eFeeBox').innerHTML=k[2]?`<div class="gcard" style="padding:12px 14px"><b>参加費 ${k[2]}円</b><span class="small" style="display:block;margin-top:2px">${esc(k[3])}の参加費は 全国共通です リアルもオンラインも同じです</span></div>`:`<p class="small">参加費（なくても可）</p><input type="text" id="eFee" maxlength="20" placeholder="例 1000円 無料" style="margin-top:6px">`;const t=$('eT');if(k[2]&&(!t.value.trim()||EV_KIND.some(x=>x[3]===t.value.trim())))t.value=k[3]};
+  feeUI();
+  O().querySelectorAll('[data-ek]').forEach(b=>b.onclick=()=>{O().querySelectorAll('[data-ek]').forEach(x=>x.setAttribute('aria-pressed',x===b));kind=b.dataset.ek;feeUI()});
+  O().querySelectorAll('[data-ef]').forEach(b=>b.onclick=()=>{O().querySelectorAll('[data-ef]').forEach(x=>x.setAttribute('aria-pressed',x===b));form=b.dataset.ef});
   $('eGo').onclick=()=>{
    const dv=$('eD').value,t=$('eT').value.trim(),g=GS(),P=S.prof||{};
    if(!dv||!t){$('eEr').textContent='日付とタイトルを入れてください';return}
@@ -1163,7 +1170,7 @@ function openCal(tab,ym0,sel){
    $('eGo').disabled=true;$('eGo').textContent='送っています…';
    g.withSuccessHandler(r=>{if(r&&r.ok){toast('申請しました 竹田が確認すると カレンダーに載ります');loadEvents(()=>openCal('mine',base))}else{$('eEr').textContent=(r&&r.msg)||'申請できませんでした';$('eGo').disabled=false;$('eGo').textContent='竹田に申請する'}})
     .withFailureHandler(()=>{$('eEr').textContent='申請できませんでした 通信を確かめてください';$('eGo').disabled=false;$('eGo').textContent='竹田に申請する'})
-    .aqEventRequest({n:S.name,m:P.mail,d:dv.replace(/-/g,'/'),s:$('eS').value,e:$('eE').value,t,p:$('eP').value.trim(),k:kind,to:$('eO').value.trim(),memo:$('eM').value.trim()});
+    .aqEventRequest({n:S.name,m:P.mail,d:dv.replace(/-/g,'/'),s:$('eS').value,e:$('eE').value,t,p:$('eP').value.trim(),k:kind,to:$('eO').value.trim(),memo:(()=>{const k=EV_KIND.find(x=>x[0]===kind),f=k[2]?k[2]+'円':($('eFee')&&$('eFee').value.trim());return ('形式 '+form+(f?'  参加費 '+f:'')+'\n'+$('eM').value.trim()).trim()})()});
   };
  }
 }
@@ -1555,6 +1562,7 @@ function u2Sheet(){
  ${it('deal','deal','契約を報告する','成績表に入り チームの実績にも反映されます')}
  ${it('tl','line','タイムライン','みんなの日報 契約 ひとこと アプリへの声')}
  ${it('req','req','予定を申請する','勉強会やセミナーの予定をカレンダーに')}
+ ${it('mt','me','竹田との面談を予約する','日時を3つまで選んで リアルかオンラインか')}
  ${it('cal','cal','みんなのカレンダーを見る','これからの予定')}
  ${it('video','video','動画の視聴を申し込む','初級編 中級編 育成セミナー')}
 </div>`,`<button class="sub" id="oC">とじる</button>`,null,true);
@@ -2648,6 +2656,78 @@ const _renderMe21=renderMe;renderMe=function(){_renderMe21();const lb=$('licBox'
   .withFailureHandler(()=>{$('ipGo').disabled=false;$('ipGo').textContent='保存する';$('ipEr').textContent='通信がうまくいきませんでした もう一度押してください'}).aqIntSet({n:S.name,m:P2.mail,int:v})};
 };
 render();
+
+/* ===== 竹田との面談（いつでも予約 第3候補まで リアルかオンライン 竹田の回答は未読で届く） ===== */
+let U2MT=null,U2MTA=null;
+const MT_TIMES=(()=>{const a=[];for(let h=9;h<=21;h++){a.push(h+':00');if(h<21)a.push(h+':30')}return a})();
+function mtFmt(dv,tv){const d=pd(dv.replace(/-/g,'/'));if(!d||!tv)return '';return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}（${WD[d.getDay()]}）${tv}`}
+function mtShow(s){return String(s||'').replace(/^\d{4}\//,'')}
+function u2MtLoad(cb){const g=GS(),P=S.prof||{};if(!g||!S.name||!P.mail){U2MT=U2MT||{list:[],unread:0};cb&&cb();return}
+ g.withSuccessHandler(r=>{U2MT=r&&r.ok?r:(U2MT||{list:[],unread:0});cb&&cb()}).withFailureHandler(()=>{U2MT=U2MT||{list:[],unread:0};cb&&cb()}).aqMtList({n:S.name,m:P.mail})}
+function u2MtBtn(){const M=U2MT||{list:[]},L=M.list||[],un=M.unread||0,next=L.find(x=>x.dec&&x.st!=='取消'&&!x.past),wait=L.filter(x=>!x.dec&&x.st!=='取消').length;
+ const sub=un?'竹田から面談日時の連絡が届いています':next?'面談 '+mtShow(next.dec)+'  '+next.fm:wait?'日時の連絡を待っています':'日時を3つまで選んで予約できます';
+ return `<button data-u2="mt" id="u2MtBtn" style="display:flex;align-items:center;gap:10px;width:calc(100% - 32px);margin:-4px 16px 12px;padding:10px 14px;border-radius:14px;text-align:left;position:relative;z-index:2;${un?'background:linear-gradient(135deg,#fbefc9,#e9c96f);color:#3a2b08;border:1px solid #e3cf8a':'background:#fff;border:1px solid var(--line)'}"><span style="width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:${un?'#fff8e3':'var(--mint)'};color:var(--green);font-weight:900">竹</span><span style="flex:1;min-width:0"><b style="font-size:14px">竹田との面談</b><span class="small" style="display:block;font-size:12px;color:inherit;opacity:.85">${esc(sub)}</span></span>${un?`<span style="min-width:24px;height:24px;border-radius:12px;background:#b0413a;color:#fff;font-weight:800;display:grid;place-items:center;font-size:12px">${un}</span>`:'<span style="color:var(--green)">›</span>'}</button>`}
+function u2MtOpen(){
+ if(U2MT===null){over('竹田との面談','<p class="small" style="margin-top:20px;text-align:center">読み込んでいます…</p>','',null,true);u2MtLoad(u2MtOpen);return}
+ const L=(U2MT.list||[]).filter(x=>x.st!=='取消'),P=S.prof||{};
+ const sel=(i)=>`<div style="display:grid;grid-template-columns:1.3fr 1fr;gap:8px;margin-top:6px"><input type="date" id="mtD${i}" style="width:100%;min-height:48px;padding:6px 10px;border:2px solid var(--line);border-radius:12px;font-size:16px;background:#fff"><select id="mtT${i}" style="width:100%;min-height:48px;padding:6px 10px;border:2px solid var(--line);border-radius:12px;font-size:16px;background:#fff"><option value="">時間</option>${MT_TIMES.map(t=>`<option>${t}</option>`).join('')}</select></div>`;
+ const item=x=>{const un=x.dec&&!x.rd;return `<div class="card" style="margin-top:12px;padding:16px;${un?'border:2px solid #e2c06a':''}"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">${x.dec?`<span class="tag" style="background:linear-gradient(90deg,#f0d48a,#e3c06a);color:#3a2b08">日時が決まりました</span>`:'<span class="tag">日時の調整中</span>'}${un?'<span class="tag" style="background:#b0413a;color:#fff">新着</span>':''}<span class="small">${esc(x.fm)}  ${esc(x.at)} に予約</span></div>
+  ${x.dec?`<p style="margin-top:10px;font-size:20px;font-weight:900;color:var(--gt)">${esc(mtShow(x.dec))}</p>${x.msg?`<div style="margin-top:8px;padding:10px 14px;border-radius:12px;background:#fffaf0;border:1px solid #f0e2b8"><span class="small" style="font-size:11px">竹田から</span><p style="font-size:14px;white-space:pre-wrap;margin-top:2px">${esc(x.msg)}</p></div>`:''}`:`<p class="small" style="margin-top:8px;line-height:1.9">希望の日時<br>${x.c.map((c,i)=>`第${i+1}候補  ${esc(mtShow(c))}`).join('<br>')}</p><button class="sub" data-mtx="${esc(x.id)}" style="margin-top:8px;min-height:40px;font-size:13px">この予約を取り消す</button>`}
+  ${x.memo?`<p class="small" style="margin-top:6px">相談したいこと  ${esc(x.memo)}</p>`:''}</div>`};
+ over('竹田との面談',`<span class="tag">面談の予約</span><h2 style="margin-top:8px">竹田との面談を予約する</h2><p class="small" style="margin-top:6px">都合のよい日時を 第3候補まで選んで送ってください 竹田が日時を決めると このアプリに届きます メールでもお知らせします</p>
+ ${L.map(item).join('')}
+ <div class="card" style="margin-top:14px"><h3>希望の日時</h3>${[1,2,3].map(i=>`<p class="small" style="margin-top:10px">第${i}候補${i>1?'（なくても可）':''}</p>${sel(i)}`).join('')}
+ <h3 style="margin-top:16px">面談の形式</h3><div class="seg" style="grid-template-columns:1fr 1fr">${['リアル','オンライン'].map(v=>`<button aria-pressed="false" data-mtf="${v}">${v}</button>`).join('')}</div>
+ <h3 style="margin-top:16px">相談したいこと（なくても可）</h3><textarea id="mtM" rows="3" maxlength="300" placeholder="例 セミナーの進め方 契約の流れ" style="width:100%;margin-top:6px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;font-size:16px"></textarea>
+ <p class="er" id="mtE"></p><button class="main" id="mtGo" style="margin-top:8px">面談を予約する</button></div>`,`<button class="sub" id="oC">とじる</button>`,null,true);
+ $('oC').onclick=()=>{closeO();if($('vHome').classList.contains('on'))renderHome()};
+ let fm='';O().querySelectorAll('[data-mtf]').forEach(b=>b.onclick=()=>{fm=b.dataset.mtf;O().querySelectorAll('[data-mtf]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ const tm=new Date();tm.setDate(tm.getDate()+1);const mn=`${tm.getFullYear()}-${String(tm.getMonth()+1).padStart(2,'0')}-${String(tm.getDate()).padStart(2,'0')}`;[1,2,3].forEach(i=>$('mtD'+i).min=mn);
+ if(L.some(x=>x.dec&&!x.rd)&&GS()&&P.mail){GS().withSuccessHandler(()=>{(U2MT.list||[]).forEach(x=>{if(x.dec)x.rd=1});U2MT.unread=0}).aqMtRead({n:S.name,m:P.mail})}
+ O().querySelectorAll('[data-mtx]').forEach(b=>b.onclick=()=>{if(!confirm('この予約を取り消しますか'))return;b.disabled=true;GS().withSuccessHandler(r=>{toast(r&&r.ok?'予約を取り消しました':'取り消せませんでした');u2MtLoad(u2MtOpen)}).withFailureHandler(()=>{toast('取り消せませんでした');b.disabled=false}).aqMtCancel({n:S.name,m:P.mail,id:b.dataset.mtx})});
+ $('mtGo').onclick=()=>{const c=[1,2,3].map(i=>mtFmt($('mtD'+i).value,$('mtT'+i).value)),er=$('mtE');
+  if([1,2,3].some(i=>!!$('mtD'+i).value!==!!$('mtT'+i).value)){er.textContent='日付と時間を両方選んでください';return}
+  const cc=c.filter(Boolean);if(!cc.length){er.textContent='第1候補の日時を選んでください';return}
+  if(new Set(cc).size<cc.length){er.textContent='同じ日時が入っています';return}
+  if(!fm){er.textContent='リアルかオンラインかを選んでください';return}
+  if(!GS()){er.textContent='ウェブアプリ版から予約してください';return}
+  if(!P.mail){er.textContent='先に講師登録を済ませてください';return}
+  const b=$('mtGo');b.disabled=true;b.textContent='送っています…';
+  GS().withSuccessHandler(r=>{if(!r||!r.ok){er.textContent=(r&&r.msg)||'送れませんでした';b.disabled=false;b.textContent='面談を予約する';return}toast('面談の予約を送りました 竹田からの連絡を待ちましょう');u2MtLoad(u2MtOpen)})
+   .withFailureHandler(()=>{er.textContent='通信がうまくいきませんでした もう一度押してください';b.disabled=false;b.textContent='面談を予約する'}).aqMtReq({n:S.name,m:P.mail,c:cc,fm,memo:$('mtM').value.trim()})};
+}
+/* 竹田さん用：面談の予約に日時を返す */
+function u2MtAdmin(){const k=u2Key();if(!k){toast('管理の合言葉を入れてください');return}
+ if(!U2MTA){over('面談の予約','<p class="small" style="margin-top:20px;text-align:center">読み込んでいます…</p>','',null,true);
+  GS().withSuccessHandler(r=>{if(!r||!r.ok){toast('読み込めませんでした');closeO();return}U2MTA=r.list;u2MtAdmin()}).withFailureHandler(()=>{toast('読み込めませんでした');closeO()}).aqAdminMt(k);return}
+ const L=U2MTA,wait=L.filter(x=>!x.dec),done=L.filter(x=>x.dec);
+ const card=x=>`<div class="card" style="margin-top:12px;padding:16px;${!x.dec?'border:2px solid #e2c06a':''}"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><b style="font-size:16px">${esc(x.n)}</b><span class="tag" style="background:var(--mint);color:var(--green)">${esc(x.fm)}</span><span class="small">${esc(x.at)} 受付</span>${x.dec?(x.rd?'<span class="small" style="color:var(--green)">本人が確認ずみ</span>':'<span class="small" style="color:#a2701a">本人はまだ見ていません</span>'):''}</div>
+  ${x.memo?`<p class="small" style="margin-top:6px">相談したいこと  ${esc(x.memo)}</p>`:''}
+  ${x.dec?`<p style="margin-top:10px;font-size:18px;font-weight:900;color:var(--gt)">${esc(mtShow(x.dec))}</p>${x.msg?`<p class="small" style="margin-top:4px;white-space:pre-wrap">送った一言  ${esc(x.msg)}</p>`:''}<button class="sub" data-mte="${x.sr}" style="margin-top:8px;min-height:40px;font-size:13px">日時を変える</button>`
+  :`<p class="small" style="margin-top:10px">希望の日時（押して選ぶ）</p><div style="display:grid;gap:6px;margin-top:6px">${x.c.map(c=>`<button class="sub" data-mtc="${x.sr}" data-v="${esc(c)}" style="min-height:42px">${esc(mtShow(c))}</button>`).join('')}</div>
+  <input type="text" id="mtV${x.sr}" placeholder="ほかの日時（例 1/10（土）14:00）" style="margin-top:8px"><textarea id="mtW${x.sr}" rows="2" maxlength="300" placeholder="本人への一言（場所やZoomのことなど なくても可）" style="width:100%;margin-top:8px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;font-size:15px"></textarea>
+  <p class="er" id="mtR${x.sr}"></p><button class="main" data-mtg="${x.sr}" style="margin-top:6px">この日時で返事をする</button>`}</div>`;
+ over('面談の予約',`<span class="tag">管理</span><h2 style="margin-top:8px">竹田との面談の予約</h2><p class="small" style="margin-top:6px">日時を選んで返事をすると 本人のアプリに新着で届き メールでも知らせます</p>
+ ${wait.length?`<h3 style="margin-top:16px;color:#a2701a">返事がまだの予約 ${wait.length}件</h3>`+wait.map(card).join(''):'<div class="card" style="margin-top:14px"><p>返事がまだの予約はありません</p></div>'}
+ ${done.length?`<h3 style="margin-top:18px">日時を返した予約</h3>`+done.map(card).join(''):''}`,`<button class="sub" id="oC">とじる</button>`,null,true);
+ $('oC').onclick=()=>{U2MTA=null;closeO();if($('vHome').classList.contains('on'))renderHome()};
+ O().querySelectorAll('[data-mtc]').forEach(b=>b.onclick=()=>{O().querySelectorAll(`[data-mtc="${b.dataset.mtc}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));$('mtV'+b.dataset.mtc).value=b.dataset.v});
+ O().querySelectorAll('[data-mte]').forEach(b=>b.onclick=()=>{const x=L.find(z=>String(z.sr)===b.dataset.mte);x.dec='';x.old=1;u2MtAdmin()});
+ O().querySelectorAll('[data-mtg]').forEach(b=>b.onclick=()=>{const sr=b.dataset.mtg,v=$('mtV'+sr).value.trim(),w=$('mtW'+sr).value.trim(),er=$('mtR'+sr);
+  if(!v){er.textContent='日時を選ぶか 入れてください';return}
+  b.disabled=true;b.textContent='送っています…';
+  GS().withSuccessHandler(r=>{if(!r||!r.ok){er.textContent=(r&&r.msg)||'送れませんでした';b.disabled=false;b.textContent='この日時で返事をする';return}toast('返事をしました 本人のアプリに届きます');U2MTA=null;u2MtAdmin()})
+   .withFailureHandler(()=>{er.textContent='送れませんでした';b.disabled=false;b.textContent='この日時で返事をする'}).aqAdminMtDec(k,sr,v,w)});
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-u2="mt"],[data-u2="mtA"]');if(!b)return;e.preventDefault();e.stopPropagation();closeO();if(b.dataset.u2==='mtA')u2MtAdmin();else u2MtOpen()},true);
+const _renderHome21=renderHome;renderHome=function(){_renderHome21();if($('u2MtBtn'))return;
+ if(isOwner()){const a=$('u2AtCard');if(!a||!u2Key())return;const n=U2MTA?U2MTA.filter(x=>!x.dec).length:(U2MT&&U2MT.wait)||0;
+  a.insertAdjacentHTML('afterend',`<button data-u2="mtA" id="u2MtBtn" style="display:flex;align-items:center;gap:10px;width:calc(100% - 32px);margin:-4px 16px 12px;padding:10px 14px;border-radius:14px;background:#fff;border:1px solid var(--line);text-align:left;position:relative;z-index:2"><span style="width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:var(--mint);color:var(--green);font-weight:900">竹</span><span style="flex:1"><b style="font-size:14px">面談の予約</b><span class="small" style="display:block;font-size:12px">講師からの予約に 日時を返す</span></span>${n?`<span style="min-width:24px;height:24px;border-radius:12px;background:#b0413a;color:#fff;font-weight:800;display:grid;place-items:center;font-size:12px">${n}</span>`:'<span style="color:var(--green)">›</span>'}</button>`);
+  if(!U2MT&&GS()){U2MT={};GS().withSuccessHandler(r=>{if(r&&r.ok){U2MT.wait=r.list.filter(x=>!x.dec).length;const bb=$('u2MtBtn');if(bb&&U2MT.wait&&$('vHome').classList.contains('on')){bb.remove();renderHome()}}}).aqAdminMt(u2Key())}
+  return}
+ const anc=$('u2TlBtn')||$('u2AtCard');if(!anc)return;
+ if(U2MT===null){U2MT={list:[],unread:0};u2MtLoad(()=>{const bb=$('u2MtBtn');if(bb){bb.outerHTML=u2MtBtn()}})}
+ anc.insertAdjacentHTML('afterend',u2MtBtn())};
 }
 </script>
 </body>
