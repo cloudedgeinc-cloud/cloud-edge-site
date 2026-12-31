@@ -537,7 +537,7 @@ const xpOf=()=>{let x=0;
  if(S.lic)x+=LIC;x+=((S.study||[]).length+(+S.studyInit||0))*STUDY;x+=(+S.scXp||0);if(typeof isOwner==='function'&&isOwner())x=Math.max(x,need(99));return x};
 const isDone=id=>id==='contract'?(!!S.done.contract||(S.direct===0&&!!S.upline)):TASKS[id]?!!S.done[id]:QZ[id]?(S.best[id]||0)>=QZ[id].pass:(S.best[id]||0)>=PASS;
 const GATE=()=>{if(typeof isOwner==='function'&&isOwner())return -1;const g=PATH.findIndex(p=>p[1]==='contract');return g>=0&&!isDone('contract')?g:-1};
-var OWNER='竹田陽一';var isOwner=()=>{try{return String(S.name||'').replace(/[\s　]/g,'')===OWNER&&!!S.owner}catch(e){return false}};
+var OWNER='竹田陽一';var OWNER_ALIAS=['竹田陽一','武田陽一','竹田洋一','武田洋一','たけだよういち','タケダヨウイチ'];var isOwnerName=n=>OWNER_ALIAS.includes(String(n||'').normalize('NFKC').replace(/[\s　]/g,''));var isOwner=()=>{try{return String(S.name||'').replace(/[\s　]/g,'')===OWNER&&!!S.owner}catch(e){return false}};
 const isOpen=i=>{if(isOwner())return true;const g=GATE();if(g>=0&&i>g)return false;return i===0||isDone(PATH[i-1][1])};
 const stageItems=s=>PATH.map((p,i)=>[p[1],i]).filter((_,i)=>PATH[i][0]===s);
 const stageOpen=s=>isOpen(PATH.findIndex(p=>p[0]===s));
@@ -749,7 +749,7 @@ function welcome(){
  <div class="card"><h3>お名前</h3><p class="small">認定コードは この名前で発行されます 竹田に伝える名前と同じにしてください</p><input type="text" id="wName" maxlength="20" placeholder="例 山田太郎" style="margin-top:8px"><p class="er" id="wEr"></p></div></div>`,`<button class="main" id="wOk">はじめる</button>`,null,true);
  $('oX').style.visibility='hidden';
  const ok=()=>{const v=$('wName').value.trim();if(!v){$('wEr').textContent='お名前を入れてください';return}
-  if(v.replace(/[\s　]/g,'')===OWNER){S.name=OWNER;S.owner=1;S.checkin=true;save();closeO();lastLv=null;render();toast('管理者モードで開きました すべての項目を自由に行き来できます');setTimeout(adminOpen,600);return}
+  if(isOwnerName(v)){S.name=OWNER;S.owner=1;S.checkin=true;save();closeO();lastLv=null;render();toast('管理者モードで開きました すべての項目を自由に行き来できます');setTimeout(adminOpen,600);return}
   S.name=v;save();checkin()};
  $('wOk').onclick=ok;$('wName').onkeydown=e=>{if(e.key==='Enter')ok()};
 }
@@ -2728,6 +2728,139 @@ const _renderHome21=renderHome;renderHome=function(){_renderHome21();if($('u2MtB
  const anc=$('u2TlBtn')||$('u2AtCard');if(!anc)return;
  if(U2MT===null){U2MT={list:[],unread:0};u2MtLoad(()=>{const bb=$('u2MtBtn');if(bb){bb.outerHTML=u2MtBtn()}})}
  anc.insertAdjacentHTML('afterend',u2MtBtn())};
+
+/* ===================== 竹田さんの管理ホーム（どの端末でも 名前＋暗証番号） ===================== */
+let U2DASH=null,U2DASHT=0,U2ADD=null,U2ADDT=0,U2PERM=null,U2TEAM=null,u2TeamAsked=false;
+const u2OwnOn=()=>isOwner()&&S.ownView!=='lect';
+/* 名前が竹田陽一（武田・洋一の打ち間違いも）になったら 管理者の暗証番号へ */
+const _render22=render;render=function(){
+ if(isOwnerName(S.name)&&(!S.owner||S.name!==OWNER)){S.name=OWNER;S.owner=1;S.checkin=true;save()}
+ _render22();
+ if(S.owner&&S.name===OWNER&&!u2OwnOk()&&!$('u2Pin')&&!window.__u2PinAsk){window.__u2PinAsk=1;setTimeout(()=>{window.__u2PinAsk=0;if(!u2OwnOk()&&!$('u2Pin'))u2OwnPin(null)},400)}
+ const hb=document.querySelector('#nav [data-v="vHome"]');if(hb){const lb=[...hb.childNodes].find(x=>x.nodeType===3&&x.textContent.trim())||hb.querySelector('span:last-child');if(lb&&lb.textContent.trim()!==(u2OwnOn()?'管理ホーム':'ホーム'))lb.textContent=u2OwnOn()?'管理ホーム':'ホーム'}
+};
+function u2AdmTool(t){const k=u2Key(),g=GS();
+ if(t==='mt')return u2MtAdmin(); if(t==='tl')return u2TlOpen(); if(t==='perm')return u2PermAdmin(); if(t==='lib')return u2Lib(); if(t==='score'){goView('vScore');return}
+ if(t==='lect'){S.ownView='lect';save();render();goView('vHome');toast('講師と同じ画面にしました 上の「管理ホームに戻る」で戻れます');return}
+ if(!g||!k){toast('管理の合言葉を確かめてください');return}
+ const run=d=>{const tabs={ppl:1,req:1,cal:1,voice:1,sum:1,sc:1};if(tabs[t]){adminView(k,d,t);return}adminView(k,d,'sum');setTimeout(()=>{const b=$(t);if(b)b.click();else toast('ひらけませんでした')},120)};
+ if(U2ADD&&Date.now()-U2ADDT<60000){run(U2ADD);return}
+ over('管理','<p class="small" style="margin-top:20px;text-align:center">読み込んでいます…</p>','',null,true);
+ g.withSuccessHandler(d=>{U2ADD=d;U2ADDT=Date.now();run(d)}).withFailureHandler(()=>{closeO();toast('読み込めませんでした')}).aqAdmin(k)}
+const U2AM=[
+ ['ppl','講師の進み具合','一人ずつの段階と止まっている人','👥'],['req','確認待ち・認定','面談済み 完コピ認定 契約の確認','✔'],['mt','面談の予約','講師からの予約に日時を返す','📅'],
+ ['u2VsBtn','完コピ動画のチェック','提出された動画を見て認定','🎬'],['u2AtBtn','出欠管理','予定を入れる 出欠を見る','✋'],['cal','予定の承認','申請された予定とカレンダー','🗓'],
+ ['u2NtBtn','講師への連絡','お知らせを出す','📣'],['u2FdBtn','継続配信','動画とボイスを届ける','🎧'],['u2DrBtn','今日の日報','全員の日報とコメント','📝'],
+ ['score','成績','チームと全員の実績','📊'],['u2AnBtn','成績分析','全員の月別の数字','📈'],['u2GdBtn','ガーディアンの手続き','入社手続きの進み','🛡'],
+ ['tl','タイムライン','みんなの動き','💬'],['voice','みんなの声','アプリへの声と要望','🗣'],['perm','管理権限','講師に自分以下の数字を見せる','🔑'],
+ ['lib','教材をひらく','動画とボイスを全部すぐ再生','▶'],['lect','講師の画面で見る','講師と同じ画面を確かめる','📱']];
+function u2OwnHome(){const v=$('vHome');if(!v)return;const k=u2Key(),D=(U2DASH&&U2DASH.d)||{},q=x=>x==null?'—':x;
+ const now=new Date(),dt=`${now.getMonth()+1}月${now.getDate()}日（${WD[now.getDay()]}）`;
+ const todo=[['mt',D.mt,'面談の予約に 返事をしていません'],['u2VsBtn',D.vs,'完コピ動画が 確認を待っています'],['cal',D.ev,'予定の申請が 届いています'],['voice',D.voice,'みんなの声が 届いています']].filter(x=>x[1]>0);
+ const lib=STAGES.map((st,ci)=>{const ids=PATH.filter(p=>p[0]===ci).map(p=>p[1]).filter(id=>MEDIA[id]||QZ[id]);if(!ids.length)return '';
+  return `<div class="u2libc u2c${ci%10}"><div class="u2libh"><span>${esc(st[0])}</span><b>${esc(st[1])}</b></div>${ids.map(id=>{const m=MEDIA[id];return `<button class="u2libi" data-lib="${id}" data-open="${id}"><i>${m?(m[0]==='動画'?'▶':'♪'):'問'}</i><span><b>${esc(m?m[2]:QZ[id].t)}</b><small>${esc(m?m[0]+' '+m[1]+(m[3]?'  約'+m[3]+'分':''):QZ[id].n+'問')}</small></span></button>`}).join('')}</div>`}).join('');
+ v.innerHTML=`<div class="u2ad">
+  <div class="u2adh"><div><span class="u2adt">管理ホーム</span><h1>竹田陽一さん</h1><p>${dt}　${U2DASH?'最新 '+esc(U2DASH.at):'数字を読み込んでいます…'}</p></div><div class="u2adhb"><button data-adx="re">最新にする</button><button data-adx="lect">講師の画面で見る</button></div></div>
+  <div class="u2kpi">${[['講師',q(D.ppl),'人',`業務委託 ${q(D.ct)}人`],['アプリを使っている',q(D.app),'人','講師アプリの一覧'],['今月の契約',q(D.sc),'件','報告された件数'],['今日の日報',q(D.dr),'人','23時30分まで']].map(x=>`<div><small>${x[0]}</small><b>${x[1]}<i>${x[2]}</i></b><span>${x[3]}</span></div>`).join('')}</div>
+  <div class="u2adg"><section><div class="u2sec">いま対応すること</div><div class="u2todo">${todo.length?todo.map(x=>`<button data-adx="${x[0]}"><b>${x[1]}</b><span>${x[2]}</span><em>›</em></button>`).join(''):`<p>${U2DASH?'いま対応することはありません':'確かめています…'}</p>`}</div>
+   <div class="u2sec" style="margin-top:22px">管理メニュー</div><div class="u2menu">${U2AM.map(x=>`<button data-adx="${x[0]}"><i>${x[3]}</i><b>${x[1]}</b><span>${x[2]}</span></button>`).join('')}</div>
+   <div class="u2sec" style="margin-top:22px">台帳</div><div class="u2menu"><a href="https://docs.google.com/spreadsheets/d/1afVAy3xGctrTvp2rMDr5zQUohZURJHPokxED4siI8XI/edit#gid=102193367" target="_blank" rel="noopener"><i>📒</i><b>講師管理台帳</b><span>スプレッドシートで開く</span></a><a href="https://docs.google.com/spreadsheets/d/1afVAy3xGctrTvp2rMDr5zQUohZURJHPokxED4siI8XI/edit#gid=43231192" target="_blank" rel="noopener"><i>🗂</i><b>講師アプリの一覧</b><span>全員の進み具合の表</span></a></div></section>
+  <section><div class="u2sec">教材 すべて開けます</div><p class="small" style="margin:6px 2px 10px">押すとすぐ再生できます 誰かに見せるときにどうぞ</p><div class="u2lib">${lib}</div></section></div></div>`;
+ v.querySelectorAll('[data-adx]').forEach(b=>b.onclick=()=>{const t=b.dataset.adx;if(t==='re'){U2DASH=null;U2ADD=null;u2DashLoad(true);return}u2AdmTool(t)});
+ u2DashLoad(false)}
+function u2DashLoad(force){const g=GS(),k=u2Key();if(!g||!k)return;if(!force&&U2DASH&&Date.now()-U2DASHT<90000)return;if(window.__u2DashBusy)return;window.__u2DashBusy=1;
+ g.withSuccessHandler(r=>{window.__u2DashBusy=0;if(r&&r.ok){U2DASH=r;U2DASHT=Date.now();if(u2OwnOn()&&$('vHome').classList.contains('on'))u2OwnHome()}}).withFailureHandler(()=>{window.__u2DashBusy=0}).aqAdminDash(k)}
+const _renderHome22=renderHome;renderHome=function(){
+ if(u2OwnOn()){u2OwnHome();return}
+ _renderHome22();
+ if(isOwner()&&S.ownView==='lect'&&!$('u2BackAdm'))$('vHome').insertAdjacentHTML('afterbegin','<button id="u2BackAdm" style="display:block;width:calc(100% - 32px);margin:12px 16px;padding:12px;border-radius:14px;background:linear-gradient(135deg,#0e3f3c,#14605a);color:#f0d48a;font-weight:800">管理ホームに戻る</button>');
+ const bb=$('u2BackAdm');if(bb)bb.onclick=()=>{S.ownView='';save();render()};
+ if(!isOwner())u2TeamBtn()};
+/* 教材の一覧（管理者は全部ひらける） */
+function u2Lib(){goView('vHome');if(u2OwnOn()){setTimeout(()=>{const l=document.querySelector('.u2lib');if(l)l.scrollIntoView({behavior:'smooth',block:'start'})},200);return}S.ownView='';save();render();setTimeout(()=>{const l=document.querySelector('.u2lib');if(l)l.scrollIntoView({behavior:'smooth'})},300)}
+
+/* ===== 管理権限 ===== */
+function u2PermAdmin(q){const k=u2Key(),g=GS();if(!g||!k)return;
+ if(!U2PERM){over('管理権限','<p class="small" style="margin-top:20px;text-align:center">読み込んでいます…</p>','',null,true);g.withSuccessHandler(r=>{if(!r||!r.ok){toast('読み込めませんでした');closeO();return}U2PERM=r.list;u2PermAdmin()}).withFailureHandler(()=>{toast('読み込めませんでした');closeO()}).aqAdminPerm(k);return}
+ q=q||'';const L=U2PERM.filter(x=>!q||x.n.includes(q)||x.up.includes(q)).sort((a,b)=>(b.perm-a.perm)||(b.down-a.down)||a.n.localeCompare(b.n,'ja'));
+ over('管理権限',`<span class="tag">管理</span><h2 style="margin-top:8px">管理権限を分ける</h2><p class="small" style="margin-top:6px">権限をつけた講師は アプリのホームに「チームの数字」が出て 自分より下の代理店全員の 進み具合 今月の契約 日報 を見られます 竹田さんの管理ホームや 他のチームは見えません</p>
+  <input type="search" id="pmQ" placeholder="名前で探す" value="${esc(q)}" style="margin-top:12px">
+  <div class="u2perm">${L.map(x=>`<div class="u2pmr${x.perm?' on':''}"><div><b>${esc(x.n)}</b>${x.sm?'<span class="tag" style="margin-left:6px;font-size:10px">Statesman</span>':''}<small>直の上位 ${esc(x.up||'—')}　自分より下 ${x.down}人</small></div><div style="display:flex;gap:6px">${x.down?`<button class="sub" data-pmv="${esc(x.n)}">チームを見る</button>`:''}<button class="${x.perm?'main':'sub'}" data-pms="${esc(x.n)}" data-m="${esc(x.m)}" data-on="${x.perm?0:1}">${x.perm?'✓ 権限あり':'権限をつける'}</button></div></div>`).join('')}</div>`,`<button class="sub" id="oC">とじる</button>`,null,true);
+ $('oC').onclick=()=>{closeO()};let tm;$('pmQ').oninput=e=>{clearTimeout(tm);const v=e.target.value.trim();tm=setTimeout(()=>{u2PermAdmin(v);const i=$('pmQ');if(i){i.focus();i.setSelectionRange(v.length,v.length)}},350)};
+ O().querySelectorAll('[data-pms]').forEach(b=>b.onclick=()=>{const on=b.dataset.on==='1',n=b.dataset.pms;if(on&&!confirm(n+'さんに 管理権限をつけますか\n自分より下の代理店の数字が見えるようになります'))return;b.disabled=true;
+  g.withSuccessHandler(r=>{if(!r||!r.ok){toast((r&&r.msg)||'変えられませんでした');b.disabled=false;return}const x=U2PERM.find(z=>z.n===n);if(x)x.perm=on?1:0;toast(on?n+'さんに管理権限をつけました':n+'さんの管理権限を外しました');u2PermAdmin($('pmQ')?$('pmQ').value.trim():'')}).withFailureHandler(()=>{toast('変えられませんでした');b.disabled=false}).aqAdminPermSet(k,n,b.dataset.m,on)});
+ O().querySelectorAll('[data-pmv]').forEach(b=>b.onclick=()=>{const n=b.dataset.pmv;over('チームの数字','<p class="small" style="margin-top:20px;text-align:center">読み込んでいます…</p>','',null,true);g.withSuccessHandler(r=>u2TeamView(r,n+'さんのチーム',()=>u2PermAdmin($('pmQ')?'':''))).withFailureHandler(()=>toast('読み込めませんでした')).aqAdminTeam(k,n)})}
+
+/* ===== チームの数字（管理権限がある講師） ===== */
+function u2TeamBtn(){const P=S.prof||{},g=GS();if(!g||!P.mail||!S.name)return;
+ const put=()=>{if(!U2TEAM||!U2TEAM.ok||$('u2TeamBtn'))return;const anc=$('u2MtBtn')||$('u2TlBtn')||$('u2AtCard');if(!anc)return;const s=U2TEAM.sum||{};
+  anc.insertAdjacentHTML('afterend',`<button id="u2TeamBtn" style="display:flex;align-items:center;gap:10px;width:calc(100% - 32px);margin:-4px 16px 12px;padding:12px 14px;border-radius:14px;text-align:left;position:relative;z-index:2;background:linear-gradient(135deg,#0e3f3c,#14605a);color:#fff;border:0"><span style="width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#f0d48a;font-weight:900">🔑</span><span style="flex:1"><b style="font-size:14px">チームの数字</b><span style="display:block;font-size:12px;opacity:.85">自分より下 ${s.n||0}人　今月の契約 ${s.sc||0}件　今日の日報 ${s.dr||0}人</span></span><span style="color:#f0d48a">›</span></button>`);
+  $('u2TeamBtn').onclick=()=>u2TeamView(U2TEAM,'わたしのチーム')};
+ if(U2TEAM){put();return}if(u2TeamAsked)return;u2TeamAsked=true;
+ g.withSuccessHandler(r=>{U2TEAM=r&&r.ok?r:{ok:false};put()}).withFailureHandler(()=>{}).aqTeam({n:S.name,m:P.mail})}
+function u2TeamView(r,title,back){if(!r||!r.ok){toast('読み込めませんでした');return}const s=r.sum||{},L=(r.list||[]).slice().sort((a,b)=>a.d-b.d||(b.sc-a.sc)||a.n.localeCompare(b.n,'ja'));
+ const ym=String(r.ym||'').replace(/^\d{4}\//,'').replace(/^0/,'');
+ const card=x=>{const p=parseInt(x.pct)||0;return `<div class="u2tm"><div class="u2tmh"><b>${esc(x.n)}</b><span class="tag" style="font-size:10px">${x.d===1?'直':x.d+'段下'}</span></div><small>直の上位 ${esc(x.up||'—')}${x.ct?'　業務委託 '+esc(x.ct):''}</small>
+  <div class="u2tmb"><i style="width:${Math.min(100,p)}%"></i></div><small>${x.pct?'進み '+esc(x.pct):'アプリ未使用'}${x.now?'　いま '+esc(x.now):''}</small>
+  <div class="u2tmk"><div><b>${x.sc}</b><span>${ym}月の契約</span></div><div><b style="${x.drToday?'color:#0b6b66':''}">${x.dr?esc(x.dr.replace(/^\d{4}\//,'')):'—'}</b><span>最後の日報</span></div><div><b>${esc(String(x.at||'—').replace('未使用','—'))}</b><span>最終利用</span></div></div></div>`};
+ over(title,`<span class="tag">チームの数字</span><h2 style="margin-top:8px">${esc(title)}</h2><p class="small" style="margin-top:4px">${esc(r.me)}さんより下の代理店 ${s.n||0}人（直の上位をたどった全員）</p>
+  <div class="u2kpi" style="margin-top:12px">${[['自分より下',s.n||0,'人'],[ym+'月の契約（自分も含む）',s.sc||0,'件'],['今日の日報',s.dr||0,'人'],['アプリを使っている',s.app||0,'人']].map(x=>`<div><small>${x[0]}</small><b>${x[1]}<i>${x[2]}</i></b></div>`).join('')}</div>
+  <div class="u2tms">${L.map(card).join('')||'<p class="small" style="margin-top:12px">直の上位に名前が入っている代理店がまだいません</p>'}</div>`,`<button class="sub" id="oC">${back?'もどる':'とじる'}</button>`,null,true);
+ $('oC').onclick=()=>{if(back)back();else closeO()}}
+
+/* ===== わたし：管理者として開く入口 ===== */
+const _renderMe22=renderMe;renderMe=function(){_renderMe22();const el=$('vMe');if(!el)return;let a=$('admLink');
+ if(!a){el.insertAdjacentHTML('beforeend','<p style="text-align:center;margin:18px 0 90px"><button id="admLink" style="background:none;border:0;color:#8aa3a0;font-size:12px;text-decoration:underline"></button></p>');a=$('admLink')}
+ a.id='u2OwnLink';a.textContent=isOwner()?'管理ホームをひらく':'管理者の方はこちら（竹田さん専用）';
+ a.onclick=()=>{if(isOwner()){S.ownView='';save();render();goView('vHome');return}if(!confirm('竹田さん専用の管理者モードに切り替えます\n暗証番号が必要です'))return;S.prevName=S.name;S.name=OWNER;S.owner=1;S.checkin=true;save();u2OwnPin(()=>{goView('vHome')})}};
+setTimeout(()=>{try{renderMe()}catch(e){}},0);
+const _u2OwnPinNo=u2OwnPin;u2OwnPin=function(after){_u2OwnPinNo(after);const no=$('u2PinNo');if(no&&S.prevName){no.textContent=S.prevName+'さんの画面に戻る';no.onclick=()=>{S.owner=0;S.name=S.prevName;delete S.prevName;save();closeO();render()}}};
+
+/* ===== 見た目（管理ホーム・チーム・パソコン） ===== */
+(function(){const st=document.createElement('style');st.textContent=`
+.u2ad{padding:16px 16px 110px}
+.u2adh{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;padding:22px 20px;border-radius:22px;background:linear-gradient(135deg,#0e3f3c,#0b6b66 70%,#14806f);color:#fff;box-shadow:0 14px 34px rgba(14,63,60,.18)}
+.u2adh h1{font-size:24px;margin-top:4px}.u2adh p{font-size:12px;opacity:.8;margin-top:4px}
+.u2adt{display:inline-block;padding:3px 10px;border-radius:99px;background:linear-gradient(135deg,#f3dc8a,#c9a23a);color:#3a2b08;font-size:11px;font-weight:800;letter-spacing:.08em}
+.u2adhb{display:flex;gap:8px;flex-wrap:wrap}.u2adhb button{padding:9px 14px;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);font-size:13px;font-weight:700}
+.u2kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.u2kpi>div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;box-shadow:0 6px 18px rgba(14,63,60,.06)}
+.u2kpi small{display:block;font-size:11px;color:#6f8a87;font-weight:700}.u2kpi b{display:block;font-size:28px;font-weight:900;color:#0e3f3c;margin-top:2px;line-height:1.2}.u2kpi b i{font-style:normal;font-size:13px;margin-left:2px;color:#6f8a87}.u2kpi span{display:block;font-size:11px;color:#8aa3a0;margin-top:2px}
+.u2sec{font-size:12px;font-weight:800;letter-spacing:.12em;color:#6f8a87;margin:18px 2px 8px}
+.u2todo{display:grid;gap:8px}.u2todo p{padding:14px 16px;border-radius:14px;background:#fff;border:1px dashed var(--line);font-size:13px;color:#6f8a87}
+.u2todo button{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:14px;background:linear-gradient(135deg,#fff8e6,#fdf0cc);border:1px solid #ecd9a0;text-align:left}
+.u2todo b{min-width:34px;height:34px;border-radius:17px;background:#b0413a;color:#fff;display:grid;place-items:center;font-size:15px}.u2todo span{flex:1;font-size:14px;font-weight:700;color:#3a2b08}.u2todo em{font-style:normal;color:#a2701a;font-size:20px}
+.u2menu{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.u2menu>*{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px;border-radius:16px;background:#fff;border:1px solid var(--line);text-align:left;text-decoration:none;color:inherit;box-shadow:0 4px 14px rgba(14,63,60,.05);transition:transform .15s,box-shadow .15s}
+.u2menu>*:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(14,63,60,.12)}
+.u2menu i{font-style:normal;font-size:20px;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--mint);margin-bottom:6px}.u2menu b{font-size:14px;color:#0e3f3c}.u2menu span{font-size:11px;color:#6f8a87;line-height:1.4}
+.u2lib{display:grid;gap:10px}.u2libc{border-radius:16px;background:#fff;border:1px solid var(--line);padding:12px;box-shadow:0 4px 14px rgba(14,63,60,.05)}
+.u2libh{display:flex;align-items:baseline;gap:8px;padding:2px 4px 8px}.u2libh span{font-size:11px;font-weight:800;color:#0b6b66;background:var(--mint);padding:2px 8px;border-radius:99px}.u2libh b{font-size:15px;color:#0e3f3c}
+.u2libi{display:flex;align-items:center;gap:10px;width:100%;padding:10px;border-radius:12px;background:#f6faf9;border:1px solid transparent;text-align:left;margin-top:6px}.u2libi:hover{border-color:#9fd6cc;background:#eef8f6}
+.u2libi i{font-style:normal;width:32px;height:32px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#0e3f3c,#14605a);color:#f0d48a;font-size:13px}.u2libi b{display:block;font-size:13px;color:#17302e}.u2libi small{display:block;font-size:11px;color:#6f8a87}
+.u2perm{display:grid;gap:8px;margin-top:12px}.u2pmr{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:#fff;border:1px solid var(--line)}.u2pmr.on{border:2px solid #e2c06a;background:#fffbef}
+.u2pmr small{display:block;font-size:11px;color:#6f8a87;margin-top:2px}.u2pmr button{min-height:38px!important;width:auto!important;padding:4px 12px!important;font-size:12px!important;margin:0!important}
+.u2tms{display:grid;gap:10px;margin-top:14px}.u2tm{padding:14px;border-radius:16px;background:#fff;border:1px solid var(--line)}.u2tmh{display:flex;justify-content:space-between;align-items:center}.u2tmh b{font-size:16px}
+.u2tm small{display:block;font-size:11px;color:#6f8a87;margin-top:3px}.u2tmb{height:6px;border-radius:4px;background:#e8efee;margin-top:8px;overflow:hidden}.u2tmb i{display:block;height:100%;background:linear-gradient(90deg,#0b6b66,#00a3a6)}
+.u2tmk{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.u2tmk div{background:#f6faf9;border-radius:10px;padding:8px;text-align:center}.u2tmk b{display:block;font-size:15px;color:#0e3f3c}.u2tmk span{font-size:10px;color:#6f8a87}
+@media(min-width:1000px){
+ .u2ad{max-width:1160px;margin:0 auto;padding:28px 32px 48px}
+ .u2adh{padding:28px 32px}.u2adh h1{font-size:30px}
+ .u2kpi{grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}.u2kpi b{font-size:34px}
+ .u2adg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:26px;align-items:start}
+ .u2menu{grid-template-columns:repeat(3,1fr);gap:10px}
+ .u2adg>section:last-child{position:sticky;top:12px;max-height:calc(100vh - 110px);overflow:auto;padding-right:4px}
+ .u2tms{grid-template-columns:repeat(2,1fr)}
+ #vHome .u2dk>div>*{margin-top:0!important;margin-bottom:0!important}
+ #vHome #u2AtCard,#vHome #u2TlBtn,#vHome #u2MtBtn,#vHome #u2TeamBtn{width:100%!important;margin:0!important;box-shadow:0 6px 18px rgba(14,63,60,.07)}
+ #vHome .u2dkh{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:stretch}
+ #vHome .u2dkh #u2Tiles{margin:0!important;padding:0!important;align-self:stretch}
+ #vHome .u2dkh #u2Tiles>*{height:100%}
+ #vHome #u2BackAdm{width:auto!important;max-width:1120px;margin:16px auto 0!important;display:block}
+}`;document.head.appendChild(st)})();
+/* パソコン：数字のタイルを上の帯の横へ */
+const _renderHome23=renderHome;renderHome=function(){_renderHome23();if(!u2Wide()||u2OwnOn())return;const h=document.querySelector('#vHome .u2dkh'),t=$('u2Tiles');if(h&&t&&t.parentElement!==h)h.appendChild(t)};
+window.addEventListener('resize',(()=>{let w=u2Wide();return()=>{const n=u2Wide();if(n!==w){w=n;if($('vHome').classList.contains('on'))renderHome()}}})());
 }
 </script>
 </body>
