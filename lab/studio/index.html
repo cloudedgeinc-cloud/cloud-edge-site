@@ -47,7 +47,7 @@ const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&n
 let docs=null,subs=[],at=0,tk=ls.get(K),go;const ready=new Promise(r=>go=r);
 const post=async(act,d={},signal)=>{let j;try{j=await(await fetch(U,{method:'POST',body:JSON.stringify({act,...d}),signal})).json()}catch(e){throw signal?.aborted?e:{code:'net'}}if(!j.ok)throw j;return j.data};
 const call=async(act,d,signal)=>{await ready;try{return await post(act,{token:tk,...d},signal)}catch(e){if(e?.code=='auth'){tk=null;ls.set(K,null);login('登録が外れています　もう一度 合言葉を入れてください')}throw e}};
-const ER={word:'合言葉が違います',wait:'まちがいが続いたので 1時間ほど おいてください',code:'このリンクは もう使えません',short:'8文字より長くしてください',net:'つながりませんでした　電波を確かめてください',unset:'まだ合言葉が決まっていません　設定用のリンクから開いてください'},er=e=>ER[e?.code]||'うまくいきませんでした　もう一度お試しください';
+const ER={word:'合言葉が違います',wait:'まちがいが続いたので 1時間ほど おいてください',code:'このリンクは もう使えません',short:'6文字以上にしてください',lock:'まちがいが多いので 新しい登録を止めています　設定用のリンクを作り直してください',net:'つながりませんでした　電波を確かめてください',unset:'まだ合言葉が決まっていません　設定用のリンクから開いてください'},er=e=>ER[e?.code]||'うまくいきませんでした　もう一度お試しください';
 const show=h=>{$('gb').innerHTML=h;$('gate').hidden=false;document.documentElement.style.overflow='hidden'},open=()=>{$('gate').hidden=true;document.documentElement.style.overflow='';go();if(subs.length&&!at)load()};
 const form=(t,lb,bt,msg,nw)=>`<p>${t}</p><form id="gf"><input type="text" name="username" value="掛け合わせ台" autocomplete="username" hidden><label for="gw">${lb}</label><div class="iw"><input id="gw" type="password" autocomplete="${nw?'new':'current'}-password" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="100" required><button type="button" id="gv">見る</button></div><button class="go" id="gs">${bt}</button><p class="er" id="ge" role="alert">${msg||''}</p></form>`;
 const bind=f=>{$('gv').onclick=()=>{const p=$('gw'),s=p.type=='password';p.type=s?'text':'password';$('gv').textContent=s?'隠す':'見る'};$('gf').onsubmit=async e=>{e.preventDefault();const b=$('gs'),w=$('gw').value.trim().normalize('NFKC');b.disabled=true;$('ge').textContent='確かめています';try{await f(w)}catch(x){if($('ge'))$('ge').textContent=er(x);b.disabled=false}}};
@@ -55,7 +55,7 @@ const enter=async(word,swap)=>{try{const d=await post('st_login',{word,name:NM+(
 function login(m){show(form('','合言葉','開く',m));bind(enter)}
 function guide(){show(`<h2 class="mi" style="margin-top:18px">先に ホーム画面へ置いてください</h2><p>置いたアイコンから開くと 次に合言葉を入れる画面になります</p><div class="bx2"><ol><li>共有ボタンを押す</li><li>「ホーム画面に追加」を選ぶ</li><li>「Webアプリとして開く」が出たら オンのまま「追加」</li><li>できたアイコンから 開く</li></ol></div><button type="button" class="lk" id="gx">置かずに ここで使う</button>`);$('gx').onclick=()=>login()}
 const first=()=>ios&&!app?guide():login();
-function setup(code){show(form('最初に一度だけ 決めます　携帯とパソコンで同じものを使います','合言葉を決める（8文字以上）','これに決める','',1));bind(async w=>{await post('st_setup',{code,word:w});history.replaceState(null,'',location.pathname);if(ios&&!app)guide();else await enter(w)})}
+function setup(code){show(form('最初に一度だけ 決めます　携帯とパソコンで同じものを使います','合言葉を決める（6文字以上）','これに決める','',1));bind(async w=>{await post('st_setup',{code,word:w});history.replaceState(null,'',location.pathname);if(ios&&!app)guide();else await enter(w)})}
 const st=location.hash.match(/^#start=([a-z0-9]{20})$/)?.[1];
 if(location.search)history.replaceState(null,'',location.pathname+location.hash);
 document.addEventListener('DOMContentLoaded',()=>{const b=$('byebye');b.onclick=async()=>{if(!b.dataset.s){b.dataset.s=1;b.textContent='もう一度押すと 登録を外します';return}try{await call('st_out',{})}catch(e){}ls.set(K,null);ls.set('sbx-adm',null);location.reload()}});
