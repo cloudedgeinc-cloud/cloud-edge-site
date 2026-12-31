@@ -52,8 +52,8 @@ html.splash #splash{display:grid}
 @keyframes sp-out{to{opacity:0;visibility:hidden}}
 @keyframes sp-lift{to{transform:translateY(-6vh) scale(1.06);filter:blur(6px)}}
 </style></head>
-<script src="/sound/logo.js" async></script><body><div id="splash" aria-hidden="true"><span class="ring"></span><div class="in"><img class="mark" src="https://cloud-edge.tokyo/img/brand/mark_gold.png" alt=""><img class="word" src="https://cloud-edge.tokyo/img/brand/word_white.png" alt="CLOUD EDGE"></div></div>
-<script>(function(){var sp=document.getElementById("splash"),r=document.documentElement;if(!r.classList.contains("splash")){sp.remove();return}var d=0;function end(){if(d)return;d=1;sp.classList.add("out");setTimeout(function(){r.classList.remove("splash");sp.remove()},820)}sp.addEventListener("click",end);setTimeout(function w(){var h=(window.__ceHold||0)-Date.now();h>0?setTimeout(w,h):end()},2100)})();</script>
+<body><div id="splash" aria-hidden="true"><span class="ring"></span><div class="in"><img class="mark" src="https://cloud-edge.tokyo/img/brand/mark_gold.png" alt=""><img class="word" src="https://cloud-edge.tokyo/img/brand/word_white.png" alt="CLOUD EDGE"></div></div>
+<script>(function(){var sp=document.getElementById("splash"),r=document.documentElement;if(!r.classList.contains("splash")){sp.remove();return}var d=0;function end(){if(d)return;d=1;sp.classList.add("out");setTimeout(function(){r.classList.remove("splash");sp.remove()},820)}sp.addEventListener("click",end);setTimeout(end,2100)})();</script>
 
 <style>
 .app{position:relative;background:#fff;display:flex;flex-direction:column;overflow:hidden;height:100%;width:100%;max-width:520px;margin:0 auto}
@@ -1561,8 +1561,8 @@ function u2Sheet(){
  over('報告・申し込み',`<h2>報告・申し込み</h2><p class="small" style="margin-top:4px">やりたいことを選んでください</p><div class="u2sheet" style="margin-top:8px">
  ${it('deal','deal','契約を報告する','成績表に入り チームの実績にも反映されます')}
  ${it('tl','line','タイムライン','みんなの日報 契約 ひとこと アプリへの声')}
- ${it('req','req','予定を申請する','勉強会やセミナーの予定をカレンダーに')}
  ${it('mt','me','竹田との面談を予約する','日時を3つまで選んで リアルかオンラインか')}
+ ${it('req','req','予定を申請する','勉強会やセミナーの予定をカレンダーに')}
  ${it('cal','cal','みんなのカレンダーを見る','これからの予定')}
  ${it('video','video','動画の視聴を申し込む','初級編 中級編 育成セミナー')}
 </div>`,`<button class="sub" id="oC">とじる</button>`,null,true);
