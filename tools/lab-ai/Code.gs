@@ -131,7 +131,7 @@ const ST_TAB = '掛け合わせ台';
 function makeStart() {
   const p = props(), w = Utilities.getUuid().replace(/-/g, '').slice(0, 20);
   p.setProperties({ ST_CODE: stHash('code:' + w), ST_CODE_END: String(Date.now() + 7 * 864e5) });
-  ['ST_WORD', 'ST_DEV', 'ST_FAIL'].forEach(k => p.deleteProperty(k));
+  ['ST_WORD', 'ST_DEV', 'ST_FAIL', 'ST_MISS'].forEach(k => p.deleteProperty(k));
   console.log('最初の設定リンク（7日間 1回だけ）：https://cloud-edge.tokyo/lab/studio/#start=' + w);
 }
 function stHash(s) {
@@ -146,15 +146,17 @@ function studio(q) {
   const p = props();
   if (q.act === 'st_setup' || q.act === 'st_login') return stLock(() => {
     const h = Math.floor(Date.now() / 36e5), f = String(p.getProperty('ST_FAIL') || '0|0').split('|').map(Number), n = f[1] === h ? f[0] : 0;
-    if (n >= 10) return stNo('wait');
-    const miss = c => { p.setProperty('ST_FAIL', (n + 1) + '|' + h); return stNo(c); }, w = String(q.word || '');
+    if (n >= 5) return stNo('wait');
+    if (q.act === 'st_login' && +(p.getProperty('ST_MISS') || 0) >= 20) return stNo('lock');  // 通しで20回まちがえたら makeStart まで新しい登録を止める（登録済みの機械は使える）
+    const miss = c => { p.setProperty('ST_FAIL', (n + 1) + '|' + h); if (c === 'word') p.setProperty('ST_MISS', String(+(p.getProperty('ST_MISS') || 0) + 1)); return stNo(c); }, w = String(q.word || '');
     if (q.act === 'st_setup') {
       const c = p.getProperty('ST_CODE'); if (!c || Date.now() > +(p.getProperty('ST_CODE_END') || 0) || c !== stHash('code:' + String(q.code || ''))) return miss('code');
-      if (w.length < 8 || w.length > 100) return stNo('short');
+      if (w.length < 6 || w.length > 100) return stNo('short');
       p.setProperty('ST_WORD', stHash('word:' + w)); p.deleteProperty('ST_CODE'); return { ok: true };
     }
     const have = p.getProperty('ST_WORD'); if (!have) return stNo('unset');
     if (have !== stHash('word:' + w)) return miss('word');
+    p.deleteProperty('ST_MISS');
     let d = stDevs();
     if (d.length >= ST_DEVS) { const k = String(q.swap || ''), m = d.filter(x => x.h.slice(0, 10) !== k); if (m.length === d.length) return stNo('full', { devs: d.map(x => ({ id: x.h.slice(0, 10), name: x.name, at: x.at })) }); d = m; }
     const t = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '');
