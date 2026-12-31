@@ -53,7 +53,8 @@ const out = o => ContentService.createTextOutput(JSON.stringify(o)).setMimeType(
 
 function doPost(e) {
   try {
-    const raw = e.postData.contents; if (raw.length > 12000) return out({ ok: false, code: 'size' });
+    const raw = e.postData.contents; if (raw.length < 400000 && raw.indexOf('"act":"st_') === 1) return out(studio(JSON.parse(raw)));  // 掛け合わせ台（Studio.gs）
+    if (raw.length > 12000) return out({ ok: false, code: 'size' });
     const q = JSON.parse(raw), id = String(q.id || ''); if (!/^[a-z0-9]{12}$/.test(id)) return out({ ok: false, code: 'id' });
     if (q.act === 'log') { if (!take('log_' + id, 4, 0)) return out({ ok: false, code: 'limit' }); (Array.isArray(q.pair) ? q.pair : []).slice(0, 2).forEach(x => save(id, q, clean(x || {}), '見本')); return out({ ok: true }); }
     if (q.act === 'apply') { mark(id, 18, now()); return out({ ok: true }); }
@@ -115,4 +116,83 @@ function mark(id, col, v, title) {
   const s = sheet(), n = s.getLastRow(); if (n < 2) return;
   const r = s.getRange(2, 1, n - 1, HEAD.length).getValues();
   r.forEach((w, i) => { if (w[1] === id && (!title || w[14] === title)) s.getRange(i + 2, col).setValue(v); });
+}
+
+/**
+ * 掛け合わせ台（竹田さん専用）　cloud-edge.tokyo/lab/studio/ から呼ばれる
+ * 合言葉と登録した機械は 元に戻せない形（鍵つきハッシュ）だけを スクリプト プロパティに置く
+ * 合言葉を忘れたとき・最初に使うとき：makeStart を実行し 出てきたリンクを開く（7日間 1回だけ使える）
+ */
+const ST_DEVS = 2;       // 登録できる機械の数
+const ST_RUNS = 50;      // 1日に使える回数
+const ST_CALLS = 250;    // 1日にAIを呼ぶ回数の上限
+const ST_TAB = '掛け合わせ台';
+
+function makeStart() {
+  const p = props(), w = Utilities.getUuid().replace(/-/g, '').slice(0, 20);
+  p.setProperties({ ST_CODE: stHash('code:' + w), ST_CODE_END: String(Date.now() + 7 * 864e5) });
+  ['ST_WORD', 'ST_DEV', 'ST_FAIL'].forEach(k => p.deleteProperty(k));
+  console.log('最初の設定リンク（7日間 1回だけ）：https://cloud-edge.tokyo/lab/studio/#start=' + w);
+}
+function stHash(s) {
+  const p = props(); let k = p.getProperty('ST_SALT'); if (!k) { k = Utilities.getUuid() + Utilities.getUuid(); p.setProperty('ST_SALT', k); }
+  return Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(String(s), k));
+}
+const stDevs = () => JSON.parse(props().getProperty('ST_DEV') || '[]');
+const stLock = f => { const l = LockService.getScriptLock(); l.waitLock(15000); try { return f(); } finally { l.releaseLock(); } };
+const stNo = (code, x) => ({ ok: false, code, ...(x || {}) });
+
+function studio(q) {
+  const p = props();
+  if (q.act === 'st_setup' || q.act === 'st_login') return stLock(() => {
+    const h = Math.floor(Date.now() / 36e5), f = String(p.getProperty('ST_FAIL') || '0|0').split('|').map(Number), n = f[1] === h ? f[0] : 0;
+    if (n >= 10) return stNo('wait');
+    const miss = c => { p.setProperty('ST_FAIL', (n + 1) + '|' + h); return stNo(c); }, w = String(q.word || '');
+    if (q.act === 'st_setup') {
+      const c = p.getProperty('ST_CODE'); if (!c || Date.now() > +(p.getProperty('ST_CODE_END') || 0) || c !== stHash('code:' + String(q.code || ''))) return miss('code');
+      if (w.length < 8 || w.length > 100) return stNo('short');
+      p.setProperty('ST_WORD', stHash('word:' + w)); p.deleteProperty('ST_CODE'); return { ok: true };
+    }
+    const have = p.getProperty('ST_WORD'); if (!have) return stNo('unset');
+    if (have !== stHash('word:' + w)) return miss('word');
+    let d = stDevs();
+    if (d.length >= ST_DEVS) { const k = String(q.swap || ''), m = d.filter(x => x.h.slice(0, 10) !== k); if (m.length === d.length) return stNo('full', { devs: d.map(x => ({ id: x.h.slice(0, 10), name: x.name, at: x.at })) }); d = m; }
+    const t = (Utilities.getUuid() + Utilities.getUuid()).replace(/-/g, '');
+    d.push({ h: stHash('dev:' + t), name: cut(q.name, 20) || '機械', at: now() }); p.setProperty('ST_DEV', JSON.stringify(d)); return { ok: true, data: { token: t } };
+  });
+  const me = q.token && stDevs().find(x => x.h === stHash('dev:' + String(q.token))); if (!me) return stNo('auth');
+  if (q.act === 'st_out') return stLock(() => { p.setProperty('ST_DEV', JSON.stringify(stDevs().filter(x => x.h !== me.h))); return { ok: true }; });
+  if (q.act === 'st_list') return { ok: true, data: stRows().map(r => { try { return { id: r[0], data: JSON.parse(r.slice(3).join('')) }; } catch (e) { return null; } }).filter(Boolean) };
+  if (q.act === 'st_put' || q.act === 'st_del') {
+    const id = String(q.doc || ''); if (!/^i[a-z0-9]{6,20}$/.test(id)) return stNo('doc');
+    return stLock(() => {
+      const s = stSheet(), i = stRows().findIndex(r => r[0] === id);
+      if (q.act === 'st_del') { if (i >= 0) s.deleteRow(i + 2); return { ok: true }; }
+      const j = JSON.stringify(q.data || {}); if (j.length > 300000) return stNo('size');
+      const c = j.match(/[\s\S]{1,40000}/g), v = (q.data.ver || []).slice(-1)[0] || {}, row = [id, now(), cell(cut(v.title, 60)), ...c.map(x => "'" + x)]; while (row.length < 11) row.push('');
+      if (i < 0 && s.getLastRow() > 1000) return stNo('size');
+      s.getRange(i < 0 ? s.getLastRow() + 1 : i + 2, 1, 1, row.length).setValues([row]); return { ok: true };
+    });
+  }
+  if (q.act === 'st_ai') {
+    const k = 'st_' + q.kind, t = String(q.text || ''); stSchema(); if (!SCHEMA[k] || !t || t.length > 60000) return stNo('kind');
+    const ok = stLock(() => { const d = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyyMMdd'), u = String(p.getProperty('ST_USE') || '').split('|'), a = u[0] === d ? [+u[1], +u[2]] : [0, 0]; if (q.first) a[0]++; a[1]++; if (a[0] > ST_RUNS || a[1] > ST_CALLS) return false; p.setProperty('ST_USE', [d, ...a].join('|')); return true; });
+    if (!ok) return stNo('day');
+    const d = ask(k, t); delete d.koho; return { ok: true, data: d };
+  }
+  return stNo('act');
+}
+function stSheet() {
+  const ss = SpreadsheetApp.openById(props().getProperty('SHEET_ID')); let s = ss.getSheetByName(ST_TAB);
+  if (!s) { s = ss.insertSheet(ST_TAB); s.getRange(1, 1, 1, 4).setValues([['番号', '更新', '案の名前', '中身（書き換えない）']]).setFontWeight('bold'); s.setFrozenRows(1); }
+  return s;
+}
+function stRows() { const s = stSheet(), n = s.getLastRow(); return n < 2 ? [] : s.getRange(2, 1, n - 1, 11).getValues().map(r => r.map(String)); }
+function stSchema() {
+  if (SCHEMA.st_idea) return;
+  const F = { title: str('企画の名前 12字まで'), catch: str('お客様が思わず聞き返す一言 28字まで'), turn: str('ふつうの売り方と この案の売り方の違い 「ふつうは◯◯と売る　この案は△△」の形で 60字まで'), product: str('誰に 何を いつ どう渡すのか 目に浮かぶように 130字まで'), bridge: str('本業のお客様の口に出さない気持ちと αに人が夢中になる仕掛けが どこで同じ形をしているか 100字まで'), mk: str('企画に触れた人が どの瞬間に本業の商品やサービスを欲しくなり 買うのか 100字まで'), ai: str('AIに任せる仕事 60字まで'), first: str('明日できる最初の一歩 50字まで'), caution: str('気をつけること 60字まで') };
+  const K = n => ({ type: 'array', description: '先に ' + n + ' 一言ずつ書き それぞれどの試験で落ちるか または通過かを正直に書く', items: str('一言の案（落ちる試験か 通過）') });
+  SCHEMA.st_pick = obj({ l: { type: 'array', description: 'ちょうど8つ', items: obj({ w: str('一覧にある言葉'), why: str('本業のどんな気持ちと どこが似ているか 40字まで') }) } });
+  SCHEMA.st_idea = obj({ koho: K('角度の違う案を8個'), alpha: str('掛けたαの名前 14字まで'), ...F });
+  SCHEMA.st_polish = obj({ koho: K('直し方の候補を角度を変えて5つ'), reply: str('竹田さんへの返事 200字まで。発想のどこが効くか、足した一歩、気になる点を1つ。普通の話し言葉で、句読点を使ってよい'), next: { type: 'array', description: 'ちょうど2つ', items: str('次に試すと面白そうな方向 22字まで') }, idea: obj(F) });
 }
