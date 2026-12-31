@@ -315,12 +315,12 @@ function wrapJ(e){const w=document.createTreeWalker(e,4),L=[];while(w.nextNode()
 function draw(){$('app').innerHTML=S.out?outv():askv();const t=document.querySelector('.tabs [aria-selected=true]');if(t)t.parentElement.scrollLeft=t.offsetLeft-20;box();wrapJ($('app'));wrapJ($('mybox'));save()}
 // 1回に1案　1回目は あなたのα　2回目は AIのα（AIは2案を一緒に考えるので 残りは取っておき 次の回で出す）
 const FL=['title','catch','turn','product','bridge','mk'],fit=(v,src,b)=>({src,a:A(),b:cut(src=='you'?b:v.alpha,24),...Object.fromEntries(FL.map(k=>[k,cut(v[k],300)]))});
-async function spin(){if(busy||!left())return;const t=prof(),src=S.list.length%2?'ai':'you',keep=src=='ai'&&S.hold&&S.sig==t,n=S.spin;busy=keep||!AI_URL?'まもなく 出てきます':'40秒ほどで 出てきます　そのまま お待ちください';S.out=1;$('note').textContent='';draw();to($('app'));let x=null,stop='';
+async function spin(){if(busy||!left())return;const t=prof(),src=S.list.length%2?'ai':'you',keep=src=='ai'&&S.hold&&S.sig==t,n=S.spin;busy=keep||!AI_URL?'まもなく 出てきます':'1分ほどで 出てきます　そのまま お待ちください';S.out=1;$('note').textContent='';draw();to($('app'));let x=null,stop='';
  if(keep){lines(['今度は AIが αを 持ってきます','あなたの知らない世界を のぞいています'],2300);await nap(calm?300:4600);x=S.hold;S.hold=null}
  else{lines(['あなたの答えを 読んでいます','答えと答えの つながりを 探しています','あなただけの αを 見つけています'],4200);const ip=AI_URL?await myip():'';let P=null;
  if(!S.me||S.sig!=t){let m=null;if(AI_URL)try{const r=await limit(relay('read',{ip}),50);m={type:cut(r.type,40),read:cut(r.read,300),traits:[],b:arr(r.b).slice(0,10).map(x=>({w:cut(x?.w,20),why:cut(x?.why,120)})).filter(x=>x.w)};if(!m.b.length)m=null}catch(e){if(e?.code=='limit')stop=1}S.me=m||readMe();S.sig=t}
  const had=S.list.map(x=>x.b);S.b=(S.me.b.find(x=>!had.includes(x.w))||S.me.b[0]).w;if(!stop){$('mid').innerHTML=whov();wrapJ($('mid'))}
- lines([`${A()}の ふつうの売り方を いったん 忘れています`,src=='you'?`「${S.b}」に 夢中になる理由を 考えています`:'あなたの知らない世界を のぞいています','角度の違う案を ならべています','見たことのある案を 捨てています','人に 話したくなるか 確かめています','お客様が 欲しくなるか 確かめています','もうすぐ 形になります'],5200);
+ lines([`${A()}の ふつうの売り方を いったん 忘れています`,src=='you'?`「${S.b}」に 夢中になる理由を 考えています`:'あなたの知らない世界を のぞいています','角度の違う案を ならべています','見たことのある案を 捨てています','人に 話したくなるか 確かめています','お客様が 欲しくなるか 確かめています','もうすぐ 形になります'],7000);
  if(AI_URL&&!stop)try{const r=await limit(relay('pair',{ip,b:S.b,why:(S.me.b.find(x=>x.w==S.b)||{}).why||'',n,prev:S.list.map(x=>x.b+'「'+x.title+'」')}),70);if(r?.you?.title&&r?.ai?.title)P=[fit(r.you,'you',S.b),fit(r.ai,'ai','')]}catch(e){if(e?.code=='limit')stop=1}else if(!AI_URL)await nap(calm?100:4200);
  if(!stop){if(!P){P=[mkYou(S.b),mkAi(n)];if(AI_URL)relay('log',{b:S.b,n,pair:P}).catch(()=>{})}x=P[src=='you'?0:1];S.hold=src=='you'?P[1]:null}}
  clearInterval(tick);
