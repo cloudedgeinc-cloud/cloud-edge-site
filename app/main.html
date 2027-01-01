@@ -1121,6 +1121,8 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 /* ===== 業務委託契約（竹田と直接の代理店だけ） ===== */
 function openContract(){
  const t=TASKS.contract,P=S.prof||{},sent=(S.sent||{}).contract;
+ let ctm=null,ck='',cf='',cmemo='';
+ const loadCt=()=>{const g=GS();if(!g||!S.name||!P.mail){ctm=[];if(O().querySelector('#ctBox'))draw();return}g.withSuccessHandler(r=>{ctm=r&&r.ok?r.list:[];if(O().querySelector('#ctBox'))draw()}).withFailureHandler(()=>{ctm=[];if(O().querySelector('#ctBox'))draw()}).aqCtMine({n:S.name,m:P.mail})};
  let dir=S.direct!=null?S.direct:(/竹田/.test(P.upper||'')?1:P.upper?0:null),up=S.upline||(P.upper&&!/竹田/.test(P.upper)?P.upper:''),upNames=null,upErr='';
  const loadUp=()=>{const g=GS();if(!g){upErr='上位代理店の一覧は ウェブアプリ版で表示されます';draw();return}
   g.withSuccessHandler(r=>{if(r&&r.ok){upNames=r.names}else upErr='講師登録が まだ台帳で確認できません 講師登録フォームを送ってから1〜2分ほどで反映されます 少し待ってから下のボタンを押してください（登録と同じお名前とメールアドレスで照合しています）';if(O().querySelector('#ctBox'))draw()}).withFailureHandler(()=>{upErr='一覧を読み込めませんでした 通信を確かめてください';if(O().querySelector('#ctBox'))draw()}).aqUplines(S.name,P.mail||'')};
@@ -1130,28 +1132,44 @@ function openContract(){
    :upErr?`<p class="er" style="margin-top:8px">${esc(upErr)}</p><button class="sub" id="upRe" style="margin-top:8px">もう一度 確かめる</button>`:`<p class="small" style="margin-top:10px">一覧を読み込んでいます…</p>`}</div>
    <div class="gcard" style="margin-top:14px;padding:16px"><span class="tag">竹田との契約は不要です</span><p style="margin-top:8px;font-size:15px;line-height:1.8">上位代理店の下で活動する方は 竹田ではなく その上位代理店の方と 別途 業務委託契約を結んでいただきます お手数ですが 上位代理店の方にご連絡のうえ おふたりの間で契約を進めてください 上位代理店を選ぶと このアプリでは先へ進めます</p></div>`;
   if(dir!==1)return '';
-  const st=sent?`<div class="gcard" style="margin-top:14px;padding:16px"><span class="tag">署名ずみ ${esc(sent)}</span><p style="margin-top:8px;font-size:15px">いまは確定待ちです 次の2つがそろうと アプリが自動で先へ進みます</p><p style="margin-top:6px;font-size:14px;line-height:1.8">1 Adobeから届く「メールアドレスの確認」のメールで 確認ボタンを押す<br>2 竹田が署名する</p></div>
-  <div class="card"><h3>Adobeのメールが届かないとき</h3><p class="small" style="margin-top:6px;line-height:1.9">・迷惑メールやプロモーションのフォルダを見てください 差出人は Adobe Acrobat Sign（adobesign.com）です<br>・署名のときに入れたメールアドレスが違っていた場合は 下のボタンから もう一度署名してください<br>・それでも届かないときは 竹田に知らせてください 竹田の側で契約を記録できます</p>${SIGN_URL?`<a class="sub" id="ctAgain" href="${SIGN_URL}" target="_blank" rel="noopener" style="margin-top:10px;display:flex;align-items:center;justify-content:center">もう一度 契約書を開いて署名する</a>`:''}</div>`:'';
-  return `${st}<div class="card"><h3>契約の流れ</h3><p class="small" style="margin-top:6px;line-height:1.9">1 下のボタンから契約書を開き 内容を確かめて 電子署名します（Adobe Acrobat Sign）<br>2 署名のあと Adobeから「メールアドレスの確認」のメールが届きます そのメールの確認ボタンを押すと 署名が確定します<br>3 続いて竹田が署名します<br>4 署名ずみの契約書PDFが あなたと竹田の双方にメールで届き このアプリが自動で先へ進みます</p></div>
-  <div class="card"><h3>主な内容</h3><p class="small" style="margin-top:6px;line-height:1.9">・教材 資料 動画は 契約した活動の中だけで使い 外へ出さない<br>・お客様や講師の引き抜きはしない（契約終了後2年まで）<br>・報酬は 毎月の支払明細のとおり<br>・継続報酬は お客様の管理を続けることが前提<br>・法人で結ぶ場合は 代表者も同じ約束を負う</p></div>
-  <p class="small" style="margin-top:12px">メールアドレスは 講師登録と同じもの（${esc(P.mail||'未入力')}）で署名してください 契約の確認に使います 法人で結ぶ方は 契約者の欄に法人名 代表者の欄に代表者のお名前を入れてください</p>
-  ${sent?'':SIGN_URL?`<a class="main gold" id="ctGo" href="${SIGN_URL}" target="_blank" rel="noopener" style="margin-top:14px">契約書を開いて 署名する</a>`:`<div class="card" style="background:var(--mint);border-color:#cfe9e5"><p style="font-size:15px">署名用の契約書を いま準備しています 準備ができたら このボタンから署名できるようになります</p></div>`}`;
+  if(ctm===null)return `<p class="small" style="margin-top:14px">契約書の状況を確かめています…</p>`;
+  const cur=ctm.find(x=>x.st!=='締結ずみ'),last=ctm.find(x=>x.st==='締結ずみ');
+  const flow=`<div class="card"><h3>契約の流れ</h3><p class="small" style="margin-top:6px;line-height:1.9">1 このアプリから 竹田に契約書を依頼します<br>2 竹田が 契約の効力が始まる日（適用開始日）を決めて あなた専用の契約書を作ります<br>3 Adobe Acrobat Sign から 署名のお願いのメールが届きます 内容を確かめて電子署名してください 署名した日が 締結日として自動で入ります<br>4 竹田が署名すると 署名ずみの契約書PDFが双方にメールで届き このアプリが自動で先へ進みます</p></div>
+  <div class="card"><h3>主な内容</h3><p class="small" style="margin-top:6px;line-height:1.9">・教材 資料 動画は 契約した活動の中だけで使い 外へ出さない<br>・お客様や講師の引き抜きはしない（契約終了後2年まで）<br>・報酬は 毎月の支払明細のとおり<br>・継続報酬は お客様の管理を続けることが前提<br>・法人で結ぶ場合は 代表者も同じ約束を負う</p></div>`;
+  const done=last?`<div class="gcard" style="margin-top:14px;padding:16px"><span class="tag">締結ずみ</span><p style="margin-top:8px;font-size:15px;line-height:1.8">締結日 ${esc(last.signed||'—')}<br>適用開始日 ${esc(last.date||'—')}</p></div>`:'';
+  if(cur){const made=cur.st!=='依頼中';
+   return `<div class="gcard" style="margin-top:14px;padding:16px"><span class="tag">${made?'契約書ができました':'竹田に依頼ずみ'}</span><p style="margin-top:8px;font-size:15px;line-height:1.8">${esc(cur.kind)}  ${esc(cur.form)}<br>${made?`適用開始日 <b>${esc(cur.date)}</b>`:'受付 '+esc(cur.at)}</p>
+   <p style="margin-top:8px;font-size:14px;line-height:1.8">${made?'Adobe Acrobat Sign から 署名のお願いのメールが届きます 差出人は adobesign.com です 届かないときは 迷惑メールのフォルダも見てください 署名した日が締結日として自動で入ります':'竹田が 契約の効力が始まる日（適用開始日）を決めて あなた専用の契約書を作ります できあがると Adobe Acrobat Sign から 署名のお願いのメールが届きます'}</p>
+   <p class="small" style="margin-top:8px">適用開始日は 竹田が決めた日が契約書に印字されます あとから変えることはできません</p></div>${done}${flow}`}
+  return `${done}<div class="card"><h3>${last?'契約書の結び直しを依頼する':'竹田に契約書を依頼する'}</h3><p class="small" style="margin-top:4px">どの依頼かを選んでください</p>
+   <div style="display:grid;gap:6px;margin-top:8px">${['新しく契約する','個人から法人に切り替える','住所や会社名などの変更'].map(k=>`<button class="sub" aria-pressed="${ck===k}" data-ck="${k}" style="min-height:44px">${k}</button>`).join('')}</div>
+   <p class="small" style="margin-top:12px">契約するのは</p><div class="seg">${['個人','法人'].map(k=>`<button aria-pressed="${cf===k}" data-cf="${k}">${k}</button>`).join('')}</div>
+   <textarea id="ctMemo" rows="3" maxlength="300" placeholder="竹田へのメモ（例 2026年10月に法人を設立しました 法人名は…）なくても可" style="width:100%;margin-top:12px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;font-size:15px">${esc(cmemo)}</textarea>
+   <p class="small" style="margin-top:8px">契約の効力が始まる日（適用開始日）は 竹田が決めて 契約書に印字します 署名の連絡は 講師登録のメールアドレス（${esc(P.mail||'未入力')}）に届きます</p>
+   <p class="er" id="ctEr"></p><button class="main gold" id="ctReq" style="margin-top:8px">竹田に契約書を依頼する</button></div>${flow}`;
  };
  const draw=()=>{
   over(t.t,`<span class="tag">${esc(t.t)}</span><h2 style="margin-top:8px">${esc(t.t)}</h2>
   <p style="margin-top:10px;line-height:1.8">竹田陽一（株式会社CLOUD EDGE）と直接お取引をする代理店の方は 先へ進む前に 竹田との業務委託基本契約を結びます この場合は「はい 直接」を選んでください</p><p style="margin-top:8px;line-height:1.8">上位の代理店がいらっしゃる方は 竹田との契約は不要です その上位代理店の方と 別途 業務委託契約を結んでいただきます 上位代理店の方にご連絡のうえ 契約を進めてください この場合は「いいえ 上位経由」を選んでください</p>
   <div class="card"><h3>竹田と直接契約する代理店ですか</h3>${S.dirLock?`<p style="margin-top:8px;font-weight:700;color:var(--green)">直接契約の代理店として 登録されています</p>`:`<div class="seg">${[[1,'はい 直接'],[0,'いいえ 上位経由']].map(([v,l])=>`<button aria-pressed="${dir===v}" data-dir="${v}">${l}</button>`).join('')}</div><p class="small" style="margin-top:8px">個人から法人に切り替えた方も 法人として結び直します</p>`}</div>
   <div id="ctBox">${box()}</div>`,
-  dir===1?`<button class="sub" id="ctDone">${sent?'とじる':'署名しました'}</button>`:dir===0?`<button class="main" id="ctNext" ${up?'':'disabled'}>この上位代理店で 先へ進む</button>`:`<button class="sub" id="oC">とじる</button>`,null,true);
+  dir===1?`<button class="sub" id="ctDone">とじる</button>`:dir===0?`<button class="main" id="ctNext" ${up?'':'disabled'}>この上位代理店で 先へ進む</button>`:`<button class="sub" id="oC">とじる</button>`,null,true);
   if($('upRe'))$('upRe').onclick=()=>{upErr='';upNames=null;draw();loadUp()};
-  O().querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{dir=+b.dataset.dir;S.direct=dir;if(dir===1)S.dirSent=0;save();draw();if(dir===0&&!upNames&&!upErr)loadUp()});
+  O().querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{dir=+b.dataset.dir;S.direct=dir;if(dir===1)S.dirSent=0;save();draw();if(dir===0&&!upNames&&!upErr)loadUp();if(dir===1&&ctm===null)loadCt()});
   if($('upSel'))$('upSel').onchange=e=>{up=e.target.value;$('ctNext').disabled=!up};
-  if($('ctDone'))$('ctDone').onclick=()=>{if(S.direct!==1){S.direct=1;S.dirSent=0}if(!sent){S.sent=Object.assign(S.sent||{},{contract:today()});save();toast('署名を記録しました 竹田の署名を待っています')}closeO()};
+  if($('ctDone'))$('ctDone').onclick=()=>{if(S.direct!==1){S.direct=1;S.dirSent=0;save()}closeO()};
+  const keepMemo=()=>{if($('ctMemo'))cmemo=$('ctMemo').value};
+  O().querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{keepMemo();ck=b.dataset.ck;if(ck==='個人から法人に切り替える')cf='法人';draw()});
+  O().querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{keepMemo();cf=b.dataset.cf;draw()});
+  if($('ctReq'))$('ctReq').onclick=()=>{keepMemo();const er=$('ctEr'),b=$('ctReq');if(!ck){er.textContent='どの依頼かを選んでください';return}if(!cf){er.textContent='個人か法人かを選んでください';return}
+   const g=GS();if(!g){er.textContent='依頼はウェブアプリ版から送れます';return}if(!P.mail){er.textContent='講師登録のメールアドレスが確認できません';return}
+   b.disabled=true;b.textContent='送っています…';
+   g.withSuccessHandler(r=>{if(!r||!r.ok){er.textContent=(r&&r.msg)||'送れませんでした';b.disabled=false;b.textContent='竹田に契約書を依頼する';return}if(S.direct!==1){S.direct=1;S.dirSent=0}save();toast('竹田に契約書を依頼しました');ctm=null;cmemo='';draw();loadCt()})
+    .withFailureHandler(()=>{er.textContent='通信がうまくいきませんでした もう一度押してください';b.disabled=false;b.textContent='竹田に契約書を依頼する'}).aqCtReq({n:S.name,m:P.mail,kind:ck,form:cf,memo:cmemo.trim()})};
   if($('ctNext'))$('ctNext').onclick=()=>{if(!up)return;S.direct=0;S.upline=up;S.upSent=0;save();toast('上位代理店 '+up+' さんを記録しました');closeO()};
   if($('oC'))$('oC').onclick=closeO;
-  if($('ctGo'))$('ctGo').onclick=()=>{if(S.direct!==1){S.direct=1;S.dirSent=0}S.pf={id:'contract',t:Date.now()};save()};
  };
- draw();if(dir===0)loadUp();
+ draw();if(dir===0)loadUp();if(dir===1)loadCt();
 }
 
 /* ===== みんなのカレンダー ===== */
@@ -1673,6 +1691,7 @@ function u2Sheet(){
  ${it('deal','deal','契約を報告する','成績表に入り チームの実績にも反映されます')}
  ${it('tl','line','タイムライン','みんなの日報 契約 ひとこと アプリへの声')}
  ${it('mt','me','竹田との面談を予約する','日時を3つまで選んで リアルかオンラインか')}
+ ${it('ct','me','業務委託契約書を依頼する','新しく契約 法人への切り替え 変更のとき')}
  ${it('req','req','予定を申請する','勉強会やセミナーの予定をカレンダーに')}
  ${it('cal','cal','みんなのカレンダーを見る','これからの予定')}
  ${it('video','video','動画の視聴を申し込む','初級編 中級編 育成セミナー')}
@@ -2879,7 +2898,7 @@ function u2ElPerson(p){const B=p.b||{},D=p.d||{},sd=v=>{const m=String(v||'').ma
  ${EL_CO.map((c,k)=>{const ids=c.ch.map((_,i)=>`e${k+1}_${i+1}`),any=ids.some(x=>elPass(x,B)||D['w:'+x]);return `<details ${any&&!elDone(k,B)?'open':''} style="margin-top:16px"><summary style="display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none">${elRing(k,B,{px:64})}<span><b style="font-size:17px;display:block">${esc(c.n)}</b><span class="small">${ids.filter(x=>elPass(x,B)).length} / ${ids.length}章 修了${B[`e${k+1}_9`]!=null?'　まとめテスト '+B[`e${k+1}_9`]+'/20':''}　押すと章ごとに見られます</span></span></summary><div style="margin-top:8px">${ids.map((x,i)=>{const d=elPass(x,B),w=!!D['w:'+x];return `<div class="elch ${d?'d':w?'w':''}"><i>${d?'✓':i+1}</i><span>${esc(c.ch[i][0])}</span><small>${d?`テスト ${B[x]}/3　${sd(D[x])}`:B[x]!=null?`テスト ${B[x]}/3 まだ合格していません`:w?'動画は '+sd(D['w:'+x])+' に見終わり':'まだ'}</small></div>`}).join('')}${(()=>{const f=`e${k+1}_9`,v=B[f],d=elPass(f,B);return `<div class="elch ${d?'d':''}"><i>${d?'✓':'20'}</i><span><b>まとめテスト</b></span><small>${v==null?'まだ':`${v}/20　${d?sd(D[f]):'まだ合格していません'}`}</small></div>`})()}</div></details>`}).join('')}`,`<button class="sub" id="elBk">一覧にもどる</button>`,null,true);$('elBk').onclick=u2ElDraw}
 
 function u2AdmTool(t){const k=u2Key(),g=GS();
- if(t==='el')return u2ElAdmin(); if(t==='elo')return elHome(0); if(t==='inq')return u2InqAdmin(); if(t==='mt')return u2MtAdmin(); if(t==='tl')return u2TlOpen(); if(t==='perm')return u2PermAdmin(); if(t==='lib')return u2Lib(); if(t==='score'){goView('vScore');return}
+ if(t==='el')return u2ElAdmin(); if(t==='elo')return elHome(0); if(t==='inq')return u2InqAdmin(); if(t==='mt')return u2MtAdmin(); if(t==='ct')return u2CtAdmin(); if(t==='tl')return u2TlOpen(); if(t==='perm')return u2PermAdmin(); if(t==='lib')return u2Lib(); if(t==='score'){goView('vScore');return}
  if(t==='lect'){S.ownView='lect';save();render();goView('vHome');toast('講師と同じ画面にしました 上の「管理ホームに戻る」で戻れます');return}
  if(!g||!k){toast('管理の合言葉を確かめてください');return}
  const run=d=>{const tabs={ppl:1,req:1,cal:1,voice:1,sum:1,sc:1};if(tabs[t]){adminView(k,d,t);return}adminView(k,d,'sum');setTimeout(()=>{const b=$(t);if(b)b.click();else toast('ひらけませんでした')},120)};
@@ -2887,7 +2906,7 @@ function u2AdmTool(t){const k=u2Key(),g=GS();
  over('管理','<p class="small" style="margin-top:20px;text-align:center">読み込んでいます…</p>','',null,true);
  g.withSuccessHandler(d=>{U2ADD=d;U2ADDT=Date.now();run(d)}).withFailureHandler(()=>{closeO();toast('読み込めませんでした')}).aqAdmin(k)}
 const U2AM=[
- ['el','eラーニングの進み','全員の円のたまり方と 止まっている人','◔'],['elo','eラーニングをひらく','全部の動画とテスト 発表にも','▷'],['inq','お問い合わせ','外から届いた連絡と返信の進み','✉'],['ppl','講師の進み具合','一人ずつの段階と止まっている人','👥'],['req','確認待ち・認定','面談済み 完コピ認定 契約の確認','✔'],['mt','面談の予約','講師からの予約に日時を返す','📅'],
+ ['el','eラーニングの進み','全員の円のたまり方と 止まっている人','◔'],['elo','eラーニングをひらく','全部の動画とテスト 発表にも','▷'],['inq','お問い合わせ','外から届いた連絡と返信の進み','✉'],['ppl','講師の進み具合','一人ずつの段階と止まっている人','👥'],['req','確認待ち・認定','面談済み 完コピ認定 契約の確認','✔'],['mt','面談の予約','講師からの予約に日時を返す','📅'],['ct','契約書の依頼','適用開始日を決めて契約書を作る','✍'],
  ['u2VsBtn','完コピ動画のチェック','提出された動画を見て認定','🎬'],['u2AtBtn','出欠管理','予定を入れる 出欠を見る','✋'],['cal','予定の承認','申請された予定とカレンダー','🗓'],
  ['u2NtBtn','講師への連絡','お知らせを出す','📣'],['u2FdBtn','継続配信','動画とボイスを届ける','🎧'],['u2DrBtn','今日の日報','全員の日報とコメント','📝'],
  ['score','成績','チームと全員の実績','📊'],['u2AnBtn','成績分析','全員の月別の数字','📈'],['u2GdBtn','ガーディアンの手続き','入社手続きの進み','🛡'],
@@ -2895,7 +2914,7 @@ const U2AM=[
  ['lib','教材をひらく','5つの講座と 元の動画 ボイス','▶'],['lect','講師の画面で見る','講師と同じ画面を確かめる','📱']];
 function u2OwnHome(){const v=$('vHome');if(!v)return;const k=u2Key(),D=(U2DASH&&U2DASH.d)||{},q=x=>x==null?'—':x;
  const now=new Date(),dt=`${now.getMonth()+1}月${now.getDate()}日（${WD[now.getDay()]}）`;
- const todo=[['inq',D.inq,'お問い合わせに 対応が残っています'],['mt',D.mt,'面談の予約に 返事をしていません'],['u2VsBtn',D.vs,'完コピ動画が 確認を待っています'],['cal',D.ev,'予定の申請が 届いています'],['voice',D.voice,'みんなの声が 届いています']].filter(x=>x[1]>0);
+ const todo=[['ct',D.cq,'契約書の依頼が 届いています'],['ct',D.cs,'契約書を Acrobatで まだ送っていません'],['inq',D.inq,'お問い合わせに 対応が残っています'],['mt',D.mt,'面談の予約に 返事をしていません'],['u2VsBtn',D.vs,'完コピ動画が 確認を待っています'],['cal',D.ev,'予定の申請が 届いています'],['voice',D.voice,'みんなの声が 届いています']].filter(x=>x[1]>0);
  const lib=STAGES.map((st,ci)=>{const ids=PATH.filter(p=>p[0]===ci).map(p=>p[1]).filter(id=>MEDIA[id]||QZ[id]);if(!ids.length)return '';
   return `<div class="u2libc u2c${ci%10}"><div class="u2libh"><span>${esc(st[0])}</span><b>${esc(st[1])}</b></div>${ids.map(id=>{const m=MEDIA[id];return `<button class="u2libi" data-lib="${id}" data-open="${id}"><i>${m?(m[0]!=='ボイス'?'▶':'♪'):'問'}</i><span><b>${esc(m?m[2]:QZ[id].t)}</b><small>${esc(m?(m[0]?m[0]+' ':'')+m[1]+(m[3]?'  約'+m[3]+'分':''):QZ[id].n+'問')}</small></span></button>`}).join('')}</div>`}).join('');
  v.innerHTML=`<div class="u2ad">
@@ -3055,6 +3074,43 @@ const _u2OwnPinNo=u2OwnPin;u2OwnPin=function(after){_u2OwnPinNo(after);const no=
 /* パソコン：数字のタイルを上の帯の横へ */
 const _renderHome23=renderHome;renderHome=function(){_renderHome23();if(!u2Wide()||u2OwnOn())return;const h=document.querySelector('#vHome .u2dkh'),t=$('u2Tiles');if(h&&t&&t.parentElement!==h)h.appendChild(t)};
 window.addEventListener('resize',(()=>{let w=u2Wide();return()=>{const n=u2Wide();if(n!==w){w=n;if($('vHome').classList.contains('on'))renderHome()}}})());
+/* ===================== 業務委託契約書の依頼（適用開始日は竹田が決める） ===================== */
+let U2CTA=null;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-u2="ct"]');if(!b)return;e.preventDefault();e.stopPropagation();closeO();if(isOwner()&&u2OwnOn())u2CtAdmin();else openContract()},true);
+function u2CtAdmin(){const k=u2Key(),g=GS();if(!k||!g){toast('管理の合言葉を確かめてください');return}
+ if(!U2CTA){over('契約書の依頼','<p class="small" style="margin-top:20px;text-align:center">読み込んでいます…</p>','',null,true);
+  g.withSuccessHandler(r=>{if(!r||!r.ok){toast('読み込めませんでした');closeO();return}U2CTA=r.list;u2CtAdmin()}).withFailureHandler(()=>{toast('読み込めませんでした');closeO()}).aqAdminCt(k);return}
+ const L=U2CTA,wait=L.filter(x=>x.st==='依頼中'),made=L.filter(x=>x.st==='作成ずみ'||x.st==='送付ずみ'),fin=L.filter(x=>x.st==='締結ずみ'||x.st==='取消');
+ const d0=new Date(),iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,mx=new Date();mx.setDate(mx.getDate()+92);
+ const head=x=>`<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><b style="font-size:16px">${esc(x.n)}</b><span class="tag" style="background:var(--mint);color:var(--green)">${esc(x.kind)}</span><span class="tag">${esc(x.form)}</span><span class="small">${esc(x.at)} 受付</span></div>${x.memo?`<p class="small" style="margin-top:6px;white-space:pre-wrap">メモ  ${esc(x.memo)}</p>`:''}<p class="small" style="margin-top:2px">${esc(x.m)}</p>`;
+ const cW=x=>`<div class="card" style="margin-top:12px;padding:16px;border:2px solid #e2c06a">${head(x)}
+  <p style="margin-top:12px;font-weight:800">適用開始日（契約の効力が始まる日）</p><input type="date" id="ctD${x.sr}" value="${iso(d0)}" max="${iso(mx)}" style="margin-top:6px;font-size:17px">
+  <p class="small" style="margin-top:6px;line-height:1.7">新しく契約する方は 今日のままで大丈夫です 個人から法人に切り替えた方などは 過去の日付も入れられます 決めると契約書に印字され あとから変えることはできません</p>
+  <p class="er" id="ctR${x.sr}"></p><button class="main gold" data-ctd="${x.sr}" style="margin-top:6px">この日付で契約書を作る</button>
+  <button class="sub" data-ctx="${x.sr}" style="margin-top:8px;min-height:38px;font-size:13px">この依頼を取り消す</button></div>`;
+ const cM=x=>`<div class="card" style="margin-top:12px;padding:16px;${x.st==='作成ずみ'?'border:2px solid #e2c06a':''}">${head(x)}
+  <p style="margin-top:10px;font-size:13px;color:#6f8a87">適用開始日（印字ずみ 変更できません）</p><p style="font-size:20px;font-weight:900;color:var(--gt)">${esc(x.date)}</p>
+  ${x.pdf?`<a class="sub" href="${esc(x.pdf)}" target="_blank" rel="noopener" style="margin-top:10px;display:flex;align-items:center;justify-content:center">契約書PDFをひらく</a>`:''}
+  ${x.st==='作成ずみ'?`<p class="small" style="margin-top:10px;line-height:1.8">送り方  このPDF（メールにも添付しています）を Adobe Acrobat（sisi.inc1@gmail.com）でひらき 「署名を依頼」 受信者の1人目に ${esc(x.n)}さん（${esc(x.m)}） 2人目に 竹田（cloudedge.inc@gmail.com）を入れて送信します</p>
+  <p class="er" id="ctR${x.sr}"></p><button class="main" data-cts="${x.sr}" style="margin-top:6px">Acrobatで送った</button>`:`<p class="small" style="margin-top:10px">Acrobatで送付ずみ ${esc(x.sent)}  お二人の署名が終わると 自動で締結ずみになります</p><p class="er" id="ctR${x.sr}"></p>`}
+  <button class="sub" data-ctx="${x.sr}" style="margin-top:8px;min-height:38px;font-size:13px">この依頼を取り消す（Adobe側の依頼も取り消してください）</button></div>`;
+ over('契約書の依頼',`<span class="tag">管理</span><h2 style="margin-top:8px">業務委託契約書の依頼</h2><p class="small" style="margin-top:6px;line-height:1.7">適用開始日を決めると その日付を印字した契約書PDFができます 締結日は 署名した日がAdobeで自動で入ります</p>
+ ${wait.length?`<h3 style="margin-top:16px;color:#a2701a">適用開始日を決める ${wait.length}件</h3>`+wait.map(cW).join(''):'<div class="card" style="margin-top:14px"><p>新しい依頼はありません</p></div>'}
+ ${made.length?`<h3 style="margin-top:18px">署名待ち</h3>`+made.map(cM).join(''):''}
+ ${fin.length?`<h3 style="margin-top:18px">これまで</h3><div class="card" style="margin-top:8px;padding:12px 16px">${fin.map(x=>`<p class="small" style="padding:6px 0;border-bottom:1px solid var(--line)"><b>${esc(x.n)}</b>  ${esc(x.kind)}  ${x.st==='取消'?'取消':'締結 '+esc(x.signed)+'  適用開始日 '+esc(x.date)}</p>`).join('')}</div>`:''}`,`<button class="sub" id="oC">とじる</button>`,null,true);
+ $('oC').onclick=()=>{U2CTA=null;U2DASHT=0;closeO();if($('vHome').classList.contains('on'))renderHome()};
+ const redo=()=>{U2CTA=null;U2DASHT=0;u2CtAdmin()};
+ O().querySelectorAll('[data-ctd]').forEach(b=>b.onclick=()=>{const sr=b.dataset.ctd,v=($('ctD'+sr).value||'').replace(/-/g,'/'),er=$('ctR'+sr);
+  if(!v){er.textContent='日付を入れてください';return}
+  if(b.dataset.ok!==v){b.dataset.ok=v;b.textContent=v+' で確定する（もう一度押す）';er.textContent='確定すると あとから変えられません';return}
+  b.disabled=true;b.textContent='契約書を作っています…';
+  g.withSuccessHandler(r=>{if(!r||!r.ok){er.textContent=(r&&r.msg)||'作れませんでした';b.disabled=false;b.dataset.ok='';b.textContent='この日付で契約書を作る';return}toast('契約書ができました PDFはメールにも届きます');redo()})
+   .withFailureHandler(()=>{er.textContent='通信がうまくいきませんでした';b.disabled=false;b.dataset.ok='';b.textContent='この日付で契約書を作る'}).aqAdminCtDec(k,sr,v)});
+ O().querySelectorAll('[data-cts]').forEach(b=>b.onclick=()=>{const sr=b.dataset.cts,er=$('ctR'+sr);b.disabled=true;
+  g.withSuccessHandler(r=>{if(!r||!r.ok){er.textContent=(r&&r.msg)||'記録できませんでした';b.disabled=false;return}toast('送付を記録しました');redo()}).withFailureHandler(()=>{er.textContent='通信がうまくいきませんでした';b.disabled=false}).aqAdminCtSent(k,sr)});
+ O().querySelectorAll('[data-ctx]').forEach(b=>b.onclick=()=>{const sr=b.dataset.ctx;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='本当に取り消す（もう一度押す）';return}b.disabled=true;
+  g.withSuccessHandler(r=>{if(!r||!r.ok){toast((r&&r.msg)||'取り消せませんでした');b.disabled=false;return}toast('依頼を取り消しました');redo()}).withFailureHandler(()=>{toast('通信がうまくいきませんでした');b.disabled=false}).aqAdminCtCancel(k,sr)});
+}
 /* ホームのつぎの一歩：講座の章のときは 赤い画面と円で出す */
 const _renderHomeEl=renderHome;renderHome=function(){_renderHomeEl();const nx=$('u2Next'),n=nextIdx();if(!nx||n<0||isOwner())return;const id=PATH[n][1];if(!elIs(id))return;
  const h=nx.querySelector('h2'),g=nx.querySelector('.u2gold'),sg=nx.querySelector('.u2seg'),b=nx.querySelector('button.main');if(!h)return;const p=h.nextElementSibling;h.insertAdjacentHTML('beforebegin',elBan(elK(id),itemTitle(id),elFin(id)?'16問 正解で この講座が修了します':'動画 約'+MEDIA[id][3]+'分　テスト3問'));
