@@ -1607,6 +1607,7 @@ nav#nav .u2plus{color:#3a2b08;font-weight:700}
 .u2seg{display:flex;gap:5px;margin-top:14px}.u2seg i{flex:1;height:8px;border-radius:4px;background:#e3eaea}.u2seg i.d{background:var(--green)}.u2seg i.n{background:linear-gradient(90deg,var(--gold),var(--gold2))}
 .u2tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 16px 0}
 .u2tiles button{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 4px;text-align:center}
+.cvCoach{display:flex;align-items:center;gap:14px;margin:14px 16px 0;padding:12px 14px;border-radius:18px;text-decoration:none;color:#083a62;background:linear-gradient(120deg,#fff,#dff2fc 45%,#b4def4)}.cvCoach img{border-radius:13px;flex:none}.cvCoach span{flex:1}.cvCoach b{display:block;font-size:18px;line-height:1.4}.cvCoach small{display:block;font-size:13px;color:#33566f}.cvCoach em{font-style:normal;font-size:26px}.u2ad .cvCoach{margin:8px 0 0}@media(min-width:1000px){#vHome .cvCoach{margin:0}}
 .u2tiles span{display:block;font-size:11px;color:var(--mute)}.u2tiles b{font-size:22px;color:var(--green);line-height:1.3}.u2tiles b small{font-size:12px}
 .u2road{padding:4px 16px 0}
 .u2st{display:grid;grid-template-columns:30px 1fr;gap:12px}
@@ -1678,6 +1679,9 @@ function u2Sheet(){
 </div>`,`<button class="sub" id="oC">とじる</button>`,null,true);
  $('oC').onclick=closeO;
 }
+/* 伝え方コーチ（別アプリ /coach/）への入口。押した時だけ開くので この画面は重くならない */
+function coachLink(){return `<a class="cvCoach" id="cvCoachA" href="/coach/?openExternalBrowser=1" target="_blank" rel="noopener"><img src="/coach/icon-192.png" alt="" width="52" height="52" loading="lazy"><span><b>伝え方コーチ</b><small>答える力と 聞く力の練習</small></span><em aria-hidden="true">›</em></a>`}
+document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#cvCoachA'))return;try{const m=((S.prof||{}).mail||'').trim();if(m&&!localStorage.getItem('coach_mail'))localStorage.setItem('coach_mail',JSON.stringify(m))}catch(x){}},true);
 /* ホーム */
 function u2Ring(p){const r=32,c=2*Math.PI*r;return `<div class="u2ring" id="u2Ring"><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="${r}" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="8"/><circle cx="38" cy="38" r="${r}" fill="none" stroke="url(#u2g)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(c*p/100).toFixed(1)} ${c.toFixed(1)}"/><defs><linearGradient id="u2g"><stop offset="0" stop-color="#c9a24a"/><stop offset="1" stop-color="#f0d48a"/></linearGradient></defs></svg><div><b>${p}<small style="font-size:12px;color:#fff">%</small></b><small>歩み</small></div></div>`}
 function u2Kind(id){return TASKS[id]?(TASKS[id].cert?'認定':'課題'):QZ[id]||elFin(id)?'テスト':MEDIA[id][0]||'動画'}
@@ -1695,7 +1699,7 @@ renderHome=function(){
  const t2=(own||!GS()||!(S.prof||{}).mail||scErr)?'<b>—</b>':SC?`<b>${(SC.now||{}).cnt||0}<small>件</small></b>`:'<b>…</b>';
  $('vHome').innerHTML=`<div class="u2band">${u2Ring(P.pct)}<div style="flex:1"><div class="nm">${esc(who())}さん</div><div class="st">いまは ${esc(stg[0])}</div><h1>${esc(stg[1])}</h1></div>${isAdm()?'<button class="tag" data-adm="1" style="border:0;align-self:flex-start">管理</button>':''}</div>
  <div class="u2next" id="u2Next">${q}</div>
- <div class="u2tiles" id="u2Tiles"><button data-u2="score"><span>チーム順位</span>${t1}</button><button data-u2="score"><span>今月の契約</span>${t2}</button><button data-u2="road"><span>クリア</span><b>${P.d}<small>/${P.t}</small></b></button></div>
+ <div class="u2tiles" id="u2Tiles"><button data-u2="score"><span>チーム順位</span>${t1}</button><button data-u2="score"><span>今月の契約</span>${t2}</button><button data-u2="road"><span>クリア</span><b>${P.d}<small>/${P.t}</small></b></button></div>${coachLink()}
  ${cur===0?applyCard():''}${calCard()}<div style="height:24px"></div>`;
  if(!SC&&!scBusy&&!scErr&&GS()&&(S.prof||{}).mail&&S.name.trim()&&!isOwner())scLoad(()=>{if($('vHome').classList.contains('on'))renderHome()});
 };
@@ -2900,7 +2904,7 @@ function u2OwnHome(){const v=$('vHome');if(!v)return;const k=u2Key(),D=(U2DASH&&
   <div class="u2adg"><section><div class="u2sec">いま対応すること</div><div class="u2todo">${todo.length?todo.map(x=>`<button data-adx="${x[0]}"><b>${x[1]}</b><span>${x[2]}</span><em>›</em></button>`).join(''):`<p>${U2DASH?'いま対応することはありません':'確かめています…'}</p>`}</div>
    <div class="u2sec" style="margin-top:22px">管理メニュー</div><div class="u2menu">${U2AM.map(x=>`<button data-adx="${x[0]}"><i>${x[3]}</i><b>${x[1]}</b><span>${x[2]}</span></button>`).join('')}</div>
    <div class="u2sec" style="margin-top:22px">台帳</div><div class="u2menu"><a href="https://docs.google.com/spreadsheets/d/1afVAy3xGctrTvp2rMDr5zQUohZURJHPokxED4siI8XI/edit#gid=102193367" target="_blank" rel="noopener"><i>📒</i><b>講師管理台帳</b><span>スプレッドシートで開く</span></a><a href="https://docs.google.com/spreadsheets/d/1afVAy3xGctrTvp2rMDr5zQUohZURJHPokxED4siI8XI/edit#gid=43231192" target="_blank" rel="noopener"><i>🗂</i><b>講師アプリの一覧</b><span>全員の進み具合の表</span></a></div></section>
-  <section><div class="u2sec">教材 すべて開けます</div><p class="small" style="margin:6px 2px 10px">押すとすぐ再生できます 誰かに見せるときにどうぞ</p><div class="u2lib">${lib}<details class="u2libc"><summary style="cursor:pointer;font-weight:800;color:#0e3f3c;padding:4px">元の長い動画とボイス（14本）</summary><p class="small" style="margin:4px 4px 2px">もっと深く聞きたい講師に渡すときに 竹田さんの画面だけに残しています</p>${Object.keys(YT).map(id=>{const m=MEDIA[id];return `<button class="u2libi" data-open="${id}"><i>${m[0]==='動画'?'▶':'♪'}</i><span><b>${esc(m[2])}</b><small>${m[0]} ${m[1]}  約${m[3]}分</small></span></button>`}).join('')}</details></div></section></div></div>`;
+  <section><div class="u2sec">講師の練習</div>${coachLink()}<div class="u2sec" style="margin-top:22px">教材 すべて開けます</div><p class="small" style="margin:6px 2px 10px">押すとすぐ再生できます 誰かに見せるときにどうぞ</p><div class="u2lib">${lib}<details class="u2libc"><summary style="cursor:pointer;font-weight:800;color:#0e3f3c;padding:4px">元の長い動画とボイス（14本）</summary><p class="small" style="margin:4px 4px 2px">もっと深く聞きたい講師に渡すときに 竹田さんの画面だけに残しています</p>${Object.keys(YT).map(id=>{const m=MEDIA[id];return `<button class="u2libi" data-open="${id}"><i>${m[0]==='動画'?'▶':'♪'}</i><span><b>${esc(m[2])}</b><small>${m[0]} ${m[1]}  約${m[3]}分</small></span></button>`}).join('')}</details></div></section></div></div>`;
  v.querySelectorAll('[data-adx]').forEach(b=>b.onclick=()=>{const t=b.dataset.adx;if(t==='re'){U2DASH=null;U2ADD=null;u2DashLoad(true);return}u2AdmTool(t)});
  u2DashLoad(false)}
 function u2DashLoad(force){const g=GS(),k=u2Key();if(!g||!k)return;if(!force&&U2DASH&&Date.now()-U2DASHT<90000)return;if(window.__u2DashBusy)return;window.__u2DashBusy=1;
