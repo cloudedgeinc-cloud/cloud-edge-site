@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>伝え方コーチ｜CLOUD EDGE</title>
+<title>TALK EDGE 伝え方コーチング｜CLOUD EDGE</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#dff2fc">
-<meta name="apple-mobile-web-app-title" content="伝え方コーチ">
+<meta name="apple-mobile-web-app-title" content="TALK EDGE">
 <link rel="apple-touch-icon" href="/coach/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/coach/favicon-32.png">
 <link rel="manifest" href="/coach/manifest.webmanifest">
@@ -35,7 +35,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;bo
 // LINEの中で開かれたら ふつうのブラウザで開き直す（LINEの中ではマイクが使えないことがあるため）
 if (/ Line\//i.test(navigator.userAgent) && !/openExternalBrowser/.test(location.search)) location.replace('/coach/?openExternalBrowser=1');
 (() => {
-const API = window.COACH_API || 'https://script.google.com/macros/s/AKfycbwILS0H1n3Ek5-2KNQyR-LCRZj8KOFnSANH_xYSDpWX0eyqACOcW1h5DHxhhOJlRfCj/exec', V = 'ae205dd4f6', root = document.getElementById('root');
+const API = window.COACH_API || 'https://script.google.com/macros/s/AKfycbwILS0H1n3Ek5-2KNQyR-LCRZj8KOFnSANH_xYSDpWX0eyqACOcW1h5DHxhhOJlRfCj/exec', V = 'f6eeb9647a', root = document.getElementById('root');
 const ls = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem('coach_' + k) || 'null'); if (v === null) localStorage.removeItem('coach_' + k); else localStorage.setItem('coach_' + k, JSON.stringify(v)); } catch (e) { return null; } };
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const C = window.COACH = { st: ls('st'), esc };
@@ -57,7 +57,7 @@ async function start() {
   const o = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12) }, key, d.slice(12))));
   root.innerHTML = o.html; const s = document.createElement('script'); s.textContent = o.js; document.body.appendChild(s);
 }
-const top = '<div class="hi"><img src="/coach/icon-192.png" alt=""><h1>伝え方コーチ</h1><p>自分の言葉で 伝える 聞く 練習</p></div>';
+const top = '<div class="hi"><img src="/coach/icon-192.png" alt=""><h1 style="letter-spacing:.06em">TALK EDGE</h1><p style="font-weight:900;font-size:20px">伝え方コーチング</p><p>自分の言葉で 伝える 聞く 練習</p></div>';
 function login(m) {
   root.innerHTML = top + '<form id="in"><label><b>メールアドレス</b><input type="email" id="ml" autocomplete="email" required value="' + esc(ls('mail') || '') + '"></label><button class="main">はじめる</button><p class="err" id="er" role="alert">' + esc(m || '') + '</p><p class="sm">講師登録のメールアドレスを入れてください 入れるのは最初の1回だけです</p></form>';
   const f = document.getElementById('in');
