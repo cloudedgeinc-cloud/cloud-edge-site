@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>伝え方コーチ｜CLOUD EDGE</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#dff2fc">
+<meta name="apple-mobile-web-app-title" content="伝え方コーチ">
+<link rel="apple-touch-icon" href="/coach/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/coach/favicon-32.png">
+<link rel="manifest" href="/coach/manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--red:#0b6499;--deep:#083a62;--gold:#c9a24a;--gold2:#f0d48a;--ink:#14222d;--mute:#50606c;--line:#d8e1e7;--soft:#eaf0f4}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;color-scheme:light;background:#fff;color:var(--ink);font:18px/1.65 'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic',sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%;padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+h1,h2,h3,p{margin:0}h2{font-size:24px;font-weight:900;line-height:1.4}h3{font-size:18px;font-weight:700;line-height:1.5}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;padding:0;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.w{max-width:860px;margin:0 auto;padding-inline:20px}.sm{font-size:16px;color:var(--mute)}.top0{padding-top:26px}
+.main{min-height:60px;width:100%;border-radius:14px;background:linear-gradient(100deg,var(--gold2),#e1bd65 55%,var(--gold));color:#36270a;font-size:20px;font-weight:900;padding:6px 14px}
+.main:disabled{background:#d3dbe0;color:#46535c;cursor:default}
+.sub{min-height:50px;padding:6px 20px;border-radius:12px;border:2px solid var(--red);color:var(--red);font-weight:700;background:#fff}
+.ln{min-height:44px;color:var(--red);font-weight:700;text-decoration:underline;text-underline-offset:4px;text-align:left}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>#in{max-width:520px;margin:0 auto;padding:0 20px;display:grid;gap:16px}.hi{background:linear-gradient(165deg,#fff,#dff2fc 38%,#a9daf3);color:#083a62;padding:calc(40px + env(safe-area-inset-top)) 20px 34px;text-align:center;margin-bottom:26px}.hi img{width:104px;height:104px;border-radius:24px;box-shadow:0 12px 28px rgba(122,90,20,.28)}.hi h1{font-size:30px;font-weight:900;margin-top:16px}#in input{width:100%;min-height:58px;padding:8px 14px;border:1.5px solid #8299a8;border-radius:14px;font-size:18px}</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+'use strict';
+(() => {
+const API = window.COACH_API || 'https://script.google.com/macros/s/AKfycbwILS0H1n3Ek5-2KNQyR-LCRZj8KOFnSANH_xYSDpWX0eyqACOcW1h5DHxhhOJlRfCj/exec', V = '103b117da4', root = document.getElementById('root');
+const ls = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem('coach_' + k) || 'null'); if (v === null) localStorage.removeItem('coach_' + k); else localStorage.setItem('coach_' + k, JSON.stringify(v)); } catch (e) { return null; } };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const C = window.COACH = { st: ls('st'), esc };
+let tok = ls('tok'), q = ls('q') || [], busy = false;
+const call = async (fn, args) => { const r = await fetch(API, { method: 'POST', body: JSON.stringify({ fn, args }), credentials: 'omit', redirect: 'follow' }), o = await r.json(); if (o.ok) return o.v; throw Object.assign(new Error(o.e), { show: 1, code: o.c }); };
+C.api = async (fn, ...a) => { try { return await call(fn, [tok].concat(a)); } catch (e) { if (e.code === 'login') { wipe(); location.reload(); } throw e; } };
+C.keep = () => ls('st', C.st);
+// 記録は先に画面へ 電波が切れたら控えを残して あとで送る
+C.later = x => { q.push(x); ls('q', q); flush(); };
+async function flush() { if (busy || !tok) return; busy = true; try { while (q.length) { await C.api(...q[0]); q.shift(); ls('q', q); } } catch (e) { if (e.show && e.code !== 'login') { q.shift(); ls('q', q); } } busy = false; }
+addEventListener('online', flush); setInterval(() => q.length && flush(), 20000);
+C.load = async () => { await flush(); const s = await C.api('coInit'), w = q.filter(x => x[0] === 'coPut'); w.forEach(x => { if (!s.recs.some(r => r.id === x[2])) s.recs.push({ id: x[2], d: x[3] }); }); if (C.st) Object.assign(C.st, s); else C.st = s; C.keep(); return s; };
+function wipe() { ['tok', 'st', 'q'].forEach(k => ls(k, null)); try { localStorage.removeItem('coach-draft'); } catch (e) {} tok = null; }
+C.out = async () => { try { await call('logout', [tok]); } catch (e) {} wipe(); location.reload(); };
+const bin = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function start() {
+  const d = new Uint8Array(await (await fetch('/coach/app.dat?v=' + V)).arrayBuffer());
+  const key = await crypto.subtle.importKey('raw', bin(C.st.k), 'AES-GCM', false, ['decrypt']);
+  const o = JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: d.slice(0, 12) }, key, d.slice(12))));
+  root.innerHTML = o.html; const s = document.createElement('script'); s.textContent = o.js; document.body.appendChild(s);
+}
+const top = '<div class="hi"><img src="/coach/icon-192.png" alt=""><h1>伝え方コーチ</h1><p>よくある質問に 短く分かりやすく答える練習</p></div>';
+function login(m) {
+  root.innerHTML = top + '<form id="in"><label><b>メールアドレス</b><input type="email" id="ml" autocomplete="email" required value="' + esc(ls('mail') || '') + '"></label><button class="main">はじめる</button><p class="err" id="er" role="alert">' + esc(m || '') + '</p><p class="sm">講師登録のメールアドレスを入れてください 入れるのは最初の1回だけです</p></form>';
+  const f = document.getElementById('in');
+  f.onsubmit = async e => { e.preventDefault(); const b = f.querySelector('button'), m = document.getElementById('ml').value.trim(), er = document.getElementById('er'); b.disabled = true; b.textContent = '確かめています'; er.textContent = '';
+    try { const r = await call('coEnter', [m]); tok = r.tok; ls('tok', tok); ls('mail', m); b.textContent = '準備しています'; await C.load(); await start(); } catch (x) { er.textContent = x.show ? x.message : '通信を確かめて もう一度押してください'; b.disabled = false; b.textContent = 'はじめる'; } };
+}
+(async () => {
+  if (!tok) return login();
+  if (C.st && C.st.k) { try { await start(); C.load().then(() => C.fire && C.fire()).catch(() => {}); return; } catch (e) {} }
+  root.innerHTML = top + '<p style="text-align:center">準備しています</p>';
+  try { await C.load(); await start(); } catch (e) { root.innerHTML = top + '<div id="in"><p>開けませんでした 電波の良い所で もう一度お試しください</p><button class="main" onclick="location.reload()">もう一度ひらく</button></div>'; }
+})();
+})();
+</script>
+</body>
+</html>
