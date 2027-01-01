@@ -1699,7 +1699,7 @@ function u2Sheet(){
  $('oC').onclick=closeO;
 }
 /* 伝え方コーチ（別アプリ /coach/）への入口。押した時だけ開くので この画面は重くならない */
-function coachLink(){return `<a class="cvCoach" id="cvCoachA" href="/coach/?openExternalBrowser=1" target="_blank" rel="noopener"><img src="/coach/icon-192.png" alt="" width="52" height="52" loading="lazy"><span><b>TALK EDGE</b><small>伝え方コーチング 答える力と 聞く力の練習</small></span><em aria-hidden="true">›</em></a>`}
+function coachLink(){return `<a class="cvCoach" id="cvCoachA" href="/coach/?openExternalBrowser=1" target="_blank" rel="noopener"><img src="/coach/icon-192.png" alt="" width="52" height="52" loading="lazy"><span><b>TALK EDGE</b><small>伝え方コーチング 答える力と 聞く力</small></span><em aria-hidden="true">›</em></a>`}
 document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#cvCoachA'))return;try{const m=((S.prof||{}).mail||'').trim();if(m&&!localStorage.getItem('coach_mail'))localStorage.setItem('coach_mail',JSON.stringify(m))}catch(x){}},true);
 /* ホーム */
 function u2Ring(p){const r=32,c=2*Math.PI*r;return `<div class="u2ring" id="u2Ring"><svg viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="${r}" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="8"/><circle cx="38" cy="38" r="${r}" fill="none" stroke="url(#u2g)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(c*p/100).toFixed(1)} ${c.toFixed(1)}"/><defs><linearGradient id="u2g"><stop offset="0" stop-color="#c9a24a"/><stop offset="1" stop-color="#f0d48a"/></linearGradient></defs></svg><div><b>${p}<small style="font-size:12px;color:#fff">%</small></b><small>歩み</small></div></div>`}
