@@ -165,6 +165,12 @@ function studio(q) {
   const me = q.token && stDevs().find(x => x.h === stHash('dev:' + String(q.token))); if (!me) return stNo('auth');
   if (q.act === 'st_out') return stLock(() => { p.setProperty('ST_DEV', JSON.stringify(stDevs().filter(x => x.h !== me.h))); return { ok: true }; });
   if (q.act === 'st_list') return { ok: true, data: stRows().map(r => { try { return { id: r[0], data: JSON.parse(r.slice(3).join('')) }; } catch (e) { return null; } }).filter(Boolean) };
+  // LABのお試しで答えた人　新しい順に30人（匿名番号は返さない）
+  if (q.act === 'st_people') {
+    const t = sheet(), n = t.getLastRow(), seen = {}; if (n < 2) return { ok: true, data: [] };
+    const k = Math.min(n - 1, 400), r = t.getRange(n - k + 1, 1, k, HEAD.length).getDisplayValues().reverse().filter(x => x[1] && /^AI/.test(x[3]) && !seen[x[1]] && (seen[x[1]] = 1)).slice(0, 30);
+    return { ok: true, data: r.map(x => ({ at: x[0], job: x[4], pain: x[5], love: x[6], lost: x[7], past: x[8], trait: x[9], own: x[11] })) };
+  }
   if (q.act === 'st_put' || q.act === 'st_del') {
     const id = String(q.doc || ''); if (!/^i[a-z0-9]{6,20}$/.test(id)) return stNo('doc');
     return stLock(() => {
