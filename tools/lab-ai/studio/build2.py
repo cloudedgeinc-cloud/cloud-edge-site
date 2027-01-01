@@ -216,4 +216,12 @@ r("{id:uid(),a:x.a,alpha:x.alpha,","{id:uid(),a:x.a,alpha:x.alpha,who:x.who||nul
 r('<p class="fx">${esc(it.a)} × ${esc(it.alpha)} × AI</p>','<p class="fx">${it.who?.nm?esc(it.who.nm)+\'　\':\'\'}${esc(it.a)} × ${esc(it.alpha)} × AI</p>')
 r("\\nα：${x.alpha}\\nいまの案：","\\nα：${x.alpha}\\n${x.who?.t||''}いまの案：")
 r("αは 打ちこんでも ガチャで決めても大丈夫です　1つなら3案　並べると それぞれ1案出ます","相手と話しながら αを選んでください　1つなら3案　並べると それぞれ1案か 混ぜて3案を選べます")
+# 本業は 一覧にない仕事も書ける
+a=s.index('<div class="ff">');b=s.index('<div id="pan" hidden></div>',a)
+s=s[:a]+'''<label for="a" style="margin-top:10px">本業　<span class="fr">どんな仕事でも そのまま書けます</span></label><div class="jw"><input class="fi" id="a" maxlength="60" placeholder="ここに書く　例 弁護士" autocomplete="off" enterkeyhint="done"></div><button type="button" class="ln" data-pan="a" aria-expanded="false">一覧から選ぶ</button>'''+s[b:]
+r('<label for="c" style="margin-top:18px">','<label for="nm" style="margin-top:18px">呼び名　なくても大丈夫</label><input class="fi s" id="nm" maxlength="30" placeholder="例 工務店の田中さん" autocomplete="off"><label for="c" style="margin-top:18px">')
+r('.ut{display:flex','.fr{color:var(--rd);font-size:15px}.jw{margin:8px 0 4px;background:#F1F2F4;border-radius:10px 10px 0 0;padding:4px 14px 0}.jw #a::placeholder{color:#6B6250}#pan .ow{flex-wrap:nowrap;align-items:flex-end;gap:12px}#pan .ow .fi{flex:1;min-width:0;font-weight:700}#pan .ow .ch{flex:none;background:var(--rd);border-color:var(--rd);color:#fff;font-weight:700}.ut{display:flex')
+r("let h='',o=0;for(const x of JOBS","let h=`<p>一覧にない仕事は ここに書く</p><div class=\"ow\"><input class=\"fi s\" id=\"aw\" maxlength=\"60\" aria-label=\"一覧にない仕事\" placeholder=\"例 犬の訓練士\" autocomplete=\"off\" enterkeyhint=\"done\" value=\"${JOBS.split(' ').includes(S.a)?'':esc(S.a)}\"><button type=\"button\" class=\"ch\" data-do=\"aw\">決める</button></div>`,o=0;for(const x of JOBS")
+r("$('nm').addEventListener('input',","const awOk=()=>{const v=$('aw').value.trim();if(!v){$('aw').focus();return}S.a=$('a').value=v;pan('a');ALL()};$('pan').addEventListener('keydown',e=>{if(e.target.id=='aw'&&e.key=='Enter'&&!e.isComposing){e.preventDefault();awOk()}});\n$('nm').addEventListener('input',")
+r("else if(d.do=='lab')people();","else if(d.do=='aw')awOk();else if(d.do=='lab')people();")
 open(F,'w').write(s);print(len(s))
