@@ -913,7 +913,7 @@ async function elUrl(id,cb,sig){if(EL.b[id])return EL.b[id];await elKey();const 
 const elArc=(i,N,R,g)=>{const s=360/N,a=(i*s+g/2-90)*Math.PI/180,b=((i+1)*s-g/2-90)*Math.PI/180;return `M${(200+R*Math.cos(a)).toFixed(1)} ${(200+R*Math.sin(a)).toFixed(1)}A${R} ${R} 0 0 1 ${(200+R*Math.cos(b)).toFixed(1)} ${(200+R*Math.sin(b)).toFixed(1)}`};
 /* 円：k=講座 B=得点 o={px,nw,dk} */
 function elRing(k,B,o){o=o||{};B=B||S.best;const c=EL_CO[k],N=c.ch.length,R=150,ids=c.ch.map((_,i)=>`e${k+1}_${i+1}`),n=ids.filter(x=>elPass(x,B)).length,full=n===N,g='elg'+(elRing.n=(elRing.n||0)+1);
- return `<svg viewBox="20 20 360 360" width="${o.px||56}" height="${o.px||56}" style="flex:none;display:block" role="img" aria-label="${esc(c.n)} ${N}章のうち${n}章 修了"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dc8a"/><stop offset="1" stop-color="#b48a2a"/></linearGradient></defs>${ids.map((x,i)=>`<path d="${elArc(i,N,R,7)}" fill="none" stroke="${elPass(x,B)?`url(#${g})`:o.dk?'rgba(255,255,255,.2)':'#dfe7e6'}" stroke-width="46" ${o.nw===x?'class="elpop" pathLength="1" stroke-dasharray="1"':''}/>`).join('')}<text x="200" y="${o.sub?208:238}" text-anchor="middle" font-size="${o.sub?92:112}" font-weight="900" fill="${o.dk?'#fff':full?'#8a6a12':n?'#0b4f4c':'#8fa09e'}">${n}</text>${o.sub?`<text x="200" y="252" text-anchor="middle" font-size="27" font-weight="700" fill="${o.dk?'#dff0ed':'#6a7b79'}">${N}章のうち修了</text>`:''}</svg>`}
+ return `<svg viewBox="20 20 360 360" width="${o.px||56}" height="${o.px||56}" style="flex:none;display:block" role="img" aria-label="${esc(c.n)} ${N}章のうち${n}章 修了"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0dc92"/><stop offset=".5" stop-color="#cdb757"/><stop offset="1" stop-color="#a0842a"/></linearGradient></defs>${ids.map((x,i)=>`<path d="${elArc(i,N,R,7)}" fill="none" stroke="${elPass(x,B)?`url(#${g})`:o.dk?'rgba(255,255,255,.26)':'#d9dbdf'}" stroke-width="46" ${o.nw===x?'class="elpop" pathLength="1" stroke-dasharray="1"':''}/>`).join('')}<text x="200" y="${o.sub?208:238}" text-anchor="middle" font-size="${o.sub?92:112}" font-weight="900" fill="${o.dk?'#fff':full?'#8a6a12':n?'#a50f28':'#777b84'}">${n}</text>${o.sub?`<text x="200" y="252" text-anchor="middle" font-size="27" font-weight="700" fill="${o.dk?'#fff':'#5d5a5c'}">${N}章のうち修了</text>`:''}</svg>`}
 (function(){const st=document.createElement('style');st.textContent=`
 .elpop{animation:elpop 1.1s ease-out .25s both}@keyframes elpop{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.elpop{animation:none}}
@@ -927,12 +927,12 @@ function elRing(k,B,o){o=o||{};B=B||S.best;const c=EL_CO[k],N=c.ch.length,R=150,
 .elch{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:14px}.elch i{font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;background:#e6eceb;color:#70827f}.elch.d i{background:linear-gradient(180deg,#f3dc8a,#c39b35);color:#3a2b08}.elch.w i{background:#d6efe9;color:#0b6b66}.elch small{font-size:12px;color:var(--mute);white-space:nowrap}
 .over input[type=search]{width:100%;min-height:48px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;font-size:16px;background:#fff}
 @media(max-width:620px){.elps{grid-template-columns:minmax(0,1fr)}.elr5{grid-template-columns:repeat(5,1fr)}.elkp{grid-template-columns:1fr 1fr}}`;document.head.appendChild(st)})();
-function elOpen(id){const k=elK(id),c=EL_CO[k],i=+id[3],m=MEDIA[id],own=isOwner();if(EL.ab)EL.ab.abort();const ab=EL.ab=new AbortController();const ok=()=>own||elSeen(id)||isDone(id);
+function elOpen(id,fr){EL.fr=fr?1:0;const k=elK(id),c=EL_CO[k],i=+id[3],m=MEDIA[id],own=isOwner();if(EL.ab)EL.ab.abort();const ab=EL.ab=new AbortController();const ok=()=>own||elSeen(id)||isDone(id);
  over(`${c.n}`,`<div class="elhd">${elRing(k,null,{px:58})}<div><b>${esc(c.n)}　第${i}章</b><span>${m[3]}分ほどの動画を見て テスト5問のうち4問 正解すると 円が一つ埋まります</span></div></div>
  <h2>${esc(m[2])}</h2><div class="elv" id="elV" style="margin-top:12px"><img src="${ELP+id}.jpg" alt=""><div class="ell" id="elL" role="status">動画を準備しています<i><b id="elB"></b></i></div></div>
  <p class="small" id="elH" style="margin-top:12px">${ok()?'見終わっています もう一度見ても そのままテストに進んでも大丈夫です':'最後まで見ると テストに進めます'}</p><p class="er" id="elE"></p><button class="sub" id="elR" hidden>もう一度 読み込む</button>`,
  `<button class="main" id="elT" ${ok()?'':'disabled'}>テストへ進む</button>`);
- const x0=$('oX').onclick;$('oX').onclick=()=>{ab.abort();x0()};
+ const x0=$('oX').onclick;$('oX').onclick=()=>{ab.abort();fr?elHome(k):x0()};elX();
  $('elT').onclick=()=>{const v=O().querySelector('video');if(v)v.pause();ab.abort();elTest(id)};
  const load=()=>{$('elE').textContent='';$('elR').hidden=true;elUrl(id,p=>{const b=$('elB');if(b&&!ab.signal.aborted)b.style.width=Math.round(p*100)+'%'},ab.signal).then(u=>{const w=$('elV');if(!w||ab.signal.aborted)return;
   w.innerHTML=`<video controls playsinline preload="auto" poster="${ELP+id}.jpg" src="${u}"></video>`;const v=w.firstChild;
@@ -942,17 +942,52 @@ function elOpen(id){const k=elK(id),c=EL_CO[k],i=+id[3],m=MEDIA[id],own=isOwner(
   const ck=()=>{if(!told&&pl()>=.9){told=1;fin()}};v.addEventListener('timeupdate',ck);v.addEventListener('pause',ck);v.addEventListener('ended',()=>{ck();if(!told&&$('elH')&&!ok())$('elH').textContent='飛ばした所があります 見ていない所を見ると テストに進めます'});elQs().catch(()=>{})})
   .catch(e=>{if(ab.signal.aborted||!$('elE'))return;$('elL').firstChild.textContent='動画を開けませんでした';$('elE').textContent=e.message&&/[ぁ-ん]/.test(e.message)?e.message:'通信がうまくいきませんでした';$('elR').hidden=false})};
  $('elR').onclick=()=>{$('elL').firstChild.textContent='動画を準備しています';load()};load()}
-function elTest(id){if(EL.q){quiz(id);return}over('理解度テスト','<p class="small" style="margin-top:20px;text-align:center">問題を準備しています…</p>','');
+function elTest(id){if(EL.q){quiz(id);return}over('理解度テスト','<p class="small" style="margin-top:20px;text-align:center">問題を準備しています…</p>','');elX();
  elQs().then(()=>{if(O().innerHTML)quiz(id)}).catch(e=>{over('理解度テスト',`<p class="er">${esc(/[ぁ-ん]/.test(e.message||'')?e.message:'通信がうまくいきませんでした')}</p>`,'<button class="main" id="elR2">もう一度</button>');$('elR2').onclick=()=>elTest(id)})}
 /* 答え合わせのあと：動画のその場所を聞く */
 function elHear(id,sec,box){box.innerHTML='<p class="small" style="margin-top:10px">解説を準備しています…</p>';elUrl(id).then(u=>{if(!box.isConnected)return;box.innerHTML=`<div class="elv" style="margin-top:10px"><video controls playsinline src="${u}"></video></div>`;const v=box.querySelector('video');const s=()=>{v.currentTime=sec;v.play().catch(()=>{})};v.readyState?s():v.addEventListener('loadedmetadata',s,{once:true});box.scrollIntoView({block:'nearest',behavior:'smooth'})}).catch(()=>{if(box.isConnected)box.innerHTML='<p class="er">解説を開けませんでした 通信を確かめてください</p>'})}
 function elResult(id,score,prev){const k=elK(id),c=EL_CO[k],pass=score>=PASS,i=PATH.findIndex(p=>p[1]===id),nx=PATH[i+1]&&PATH[i+1][1],full=c.ch.every((_,j)=>elPass(`e${k+1}_${j+1}`)),first=pass&&prev<PASS;
  if(pass&&!S.done[id]&&!isOwner()){S.done[id]=today();save()}
  const nt=nx?(elIs(nx)&&elK(nx)===k?`第${nx[3]}章へ進む`:elIs(nx)?EL_CO[elK(nx)].n+'へ進む':'つぎへ進む'):'';
- over('結果',`<div class="up"><div style="display:grid;place-items:center">${elRing(k,null,{px:210,sub:1,nw:first?id:''})}</div><h1 style="margin-top:18px">${pass?(full&&first?esc(c.n)+' 修了':`第${id[3]}章 修了`):'もう一歩'}</h1>
- <p style="margin-top:8px;font-weight:700">5問のうち ${score}問 正解</p><p class="small" style="margin-top:6px">${pass?(full&&first?(elIs(nx||'')?`${c.ch.length}つの円が すべて埋まりました 「${esc(EL_CO[elK(nx)].n)}」がひらきました`:`5つの講座が すべて終わりました`):'円が一つ 埋まりました'):`あと${PASS-score}問で合格です 間違えた所の解説を聞いて もう一度 挑戦してください`}</p></div>`,
- pass?`${nt?'<button class="main" id="rN">'+esc(nt)+'</button>':''}<button class="sub" id="rH">ホームへ</button>`:'<button class="main" id="rA">もう一度 挑戦する</button><button class="sub" id="rV">動画を見直す</button>',100);
- if($('rN'))$('rN').onclick=()=>{closeO();TASKS[nx]?openTask(nx):QZ[nx]?quizIntro(nx):openMedia(nx)};if($('rH'))$('rH').onclick=()=>{closeO();goView('vHome')};if($('rA'))$('rA').onclick=()=>quiz(id);if($('rV'))$('rV').onclick=()=>elOpen(id)}
+ over('結果',`<section class="elhero c${k} eldone">${elRing(k,null,{px:250,sub:1,dk:1,nw:first?id:''})}<h1>${pass?(full&&first?esc(c.n)+' 修了':`第${id[3]}章 修了`):'もう一歩'}</h1>
+ <p style="font-weight:900;color:#ffe08a">5問のうち ${score}問 正解</p><p>${pass?(full&&first?(elIs(nx||'')?`${c.ch.length}つの円が すべて埋まりました<br>「${esc(EL_CO[elK(nx)].n)}」が 開きました`:'5つの講座が すべて終わりました'):'円が一つ 埋まりました'):`あと${PASS-score}問で 合格です<br>間違えた所の解説を聞いて もう一度 挑戦してください`}</p></section>`,
+ pass?`${nt?'<button class="main" id="rN">'+esc(nt)+'</button>':''}<button class="sub" id="rH">講座の画面へ</button>`:'<button class="main" id="rA">もう一度 挑戦する</button><button class="sub" id="rV">動画を見直す</button>',100);elX();render();
+ if($('rN'))$('rN').onclick=()=>{closeO();TASKS[nx]?openTask(nx):QZ[nx]?quizIntro(nx):openMedia(nx)};if($('rH'))$('rH').onclick=()=>elHome(k);if($('rA'))$('rA').onclick=()=>quiz(id);if($('rV'))$('rV').onclick=()=>elOpen(id)}
+
+/* eラーニングの見た目（赤い相場ボードと金の円）と 講座の画面 */
+(function(){const st=document.createElement('style');st.textContent=`
+.elhero{color:#fff;background:linear-gradient(115deg,rgba(74,0,12,.93),rgba(140,8,30,.8) 60%,rgba(178,20,44,.66)),url(/app/el/red.jpg) center/cover}
+.elhero.c1{background:linear-gradient(115deg,#131416,#34373e 58%,#70757f)}.elhero.c2{background:linear-gradient(115deg,#332504,#66500f 58%,#9a7d2a)}.elhero.c3{background:linear-gradient(115deg,#120104,#5e0010 46%,#a50f28)}.elhero.c4{background:linear-gradient(115deg,#0d0d0f,#26221a 46%,#8a6f18)}
+.elhero small{color:#ffe08a;font-size:13px;font-weight:700}.elhero h1{color:#fff;font-size:28px;line-height:1.3;margin:2px 0 6px;word-break:keep-all;overflow-wrap:anywhere}.elhero p{color:#fff;font-size:14px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+.elgo{display:block;width:100%;min-height:54px;padding:12px 20px;border-radius:10px;font-weight:900;font-size:17px;text-align:center;color:#3a0008;background:linear-gradient(180deg,#f0dc92,#cdb757 50%,#a48a2c)}
+.elbig{display:grid;gap:18px;padding:24px 20px 26px}.elbig>svg{width:min(250px,66vw);height:auto;margin:auto}
+.over.elx .scr{scrollbar-gutter:auto}.over.elx .elfull{margin:-10px -20px 0}
+.over.elx button.main{border-radius:10px;font-weight:900;background:linear-gradient(180deg,#dc2f48,#ab0c28 50%,#7a0014)}.over.elx button.main:disabled{background:#c5c9d0;opacity:1}
+.over.elx button.sub{color:#a50f28;border-color:#dcc3c8}.over.elx header .bar{background:#f0f1f3}.over.elx header .bar i{background:linear-gradient(90deg,#a50f28,#cdb757)}
+.over.elx .elhd b{color:#a50f28}.over.elx .elhd span{color:#5d5a5c}
+.over.elx .opt{display:grid;grid-template-columns:30px minmax(0,1fr);gap:14px;align-items:center;border:0;border-bottom:1px solid #d9dbdf;border-radius:0;margin:0;padding:15px 4px;font-weight:700;background:none;color:#231815;opacity:1}
+.over.elx .opt::before{content:"";width:28px;height:28px;border-radius:50%;border:2px solid #9a9ea7;display:grid;place-items:center;color:#fff;font-size:15px;font-weight:900;line-height:1}
+.over.elx .opt.sel{background:#f6f6f8}.over.elx .opt.sel::before{background:#a50f28;border-color:#a50f28}.over.elx .opt.ok{color:#6b5510}.over.elx .opt.ok::before{content:"✓";background:#b3942f;border-color:#b3942f}.over.elx .opt.ng{color:#5d5a5c}.over.elx .opt.ng::before{content:"×";background:#777b84;border-color:#777b84}.over.elx .opt.dim{color:#74777e}
+.over.elx .exp{background:#f3f4f6;color:#231815}.over.elx .exp>b{color:#a50f28}
+.ellv{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:-10px -20px 0;padding:0 8px}.ellv button{display:grid;justify-items:center;align-content:start;gap:5px;padding:8px 2px 10px;border-bottom:4px solid #d9dbdf;text-align:center}.ellv button[aria-current=true]{border-color:#a50f28}.ellv b{font-size:12px;font-weight:900;line-height:1.35;color:#231815}.ellv .lk b{color:#6d7078}
+.elpath{list-style:none;margin:0;padding:22px 0 8px}.elpath li{position:relative}.elpath li:not(:last-child)::after{content:"";position:absolute;left:22px;top:58px;bottom:-12px;width:4px;background:#d9dbdf}.elpath li.d:not(:last-child)::after{background:#b3942f}
+.elpath button{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;padding:12px 0}.elpath button:disabled{opacity:1}
+.elpath i{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:19px;background:#fff;border:4px solid #d9dbdf;color:#777b84;position:relative;z-index:1}.elpath .d i{background:linear-gradient(180deg,#e2c869,#b3942f 50%,#8a6f18);border:0;color:#fff}.elpath .n i{background:linear-gradient(180deg,#dc2f48,#ab0c28 50%,#7a0014);border:0;color:#fff}
+.elpath b{display:block;font-size:16.5px;font-weight:900;line-height:1.4;color:#231815}.elpath .l b{color:#6d7078}.elpath small{font-size:12.5px;color:#5d5a5c}.elpath em{font-style:normal;font-weight:900;color:#a50f28;font-size:14px}
+.eldone{min-height:100%;display:grid;place-content:center;justify-items:center;text-align:center;padding:30px 20px;gap:4px}.over.elx .scr:has(.eldone){padding:0}.eldone h1{margin-top:18px}
+.elban{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;width:100%;text-align:left;border-radius:14px;padding:16px;margin-top:12px}.elban b{display:block;font-size:18px;font-weight:900;line-height:1.4;color:#fff;word-break:keep-all;overflow-wrap:anywhere}.elban span span{display:block;font-size:12px;color:#fff}
+.u2next .main.elred{background:linear-gradient(180deg,#dc2f48,#ab0c28 50%,#7a0014);border-radius:10px}
+@media(min-width:900px){.elbig{grid-template-columns:minmax(0,1fr) 250px;align-items:center;padding:30px}.ellv b{font-size:13.5px}.elbig .elgo{width:auto;min-width:210px;display:inline-block}}`;document.head.appendChild(st)})();
+function elX(){const o=O().firstElementChild;if(o)o.classList.add('elx')}
+const EL_MS=['お金を殖やす目的を決め 中心の箱を持つまでを 学びます','揺れ 配分 続け方 出口まで 一段深く 学びます','講師としての立ち位置を 自分の言葉にします','聞き方 伝え方 面談を 実践の形にします','学びと挑戦を 長く続ける力をつけます'],EL_LV=['初級編','中級編','育成 セミナー','講師 実践編','講師 成長編'];
+/* 講座の画面：五つの円 大きな円 章の並び */
+function elHome(k){const c=EL_CO[k],own=isOwner(),n=nextIdx(),ids=c.ch.map((_,i)=>`e${k+1}_${i+1}`),at=id=>PATH.findIndex(p=>p[1]===id),op=id=>own||isDone(id)||isOpen(at(id)),nx=ids.find(x=>!isDone(x)&&op(x)),full=ids.every(x=>elPass(x));
+ over('eラーニング',`<div class="ellv">${EL_CO.map((x,j)=>`<button data-elc="${j}" aria-current="${j===k}" class="${op(`e${j+1}_1`)?'':'lk'}">${elRing(j,null,{px:52})}<b>${EL_LV[j].replace(' ','<br>')}</b></button>`).join('')}</div>
+ <section class="elhero c${k} elbig" style="margin:0 -20px"><div><small>${k<2?'投資信託教育':'講座'+(k+1)}</small><h1>${esc(c.n.replace('投資信託教育 ',''))}</h1><p>${full?'すべての章を 修了しました':EL_MS[k]+'<br>動画を見て テストで8割 正解すると 円が一つ 埋まります'}</p>${nx?`<button class="elgo" data-elo="${nx}" style="margin-top:16px">第${nx[3]}章を 始める</button>`:full?'':`<p style="margin-top:12px;font-weight:700;color:#ffe08a">${k&&!EL_CO[k-1].ch.every((_,i)=>elPass(`e${k}_${i+1}`))?esc(EL_CO[k-1].n)+'を 終えると 開きます':'道のりの 前の項目を 終えると 開きます'}</p>`}</div>${elRing(k,null,{px:250,sub:1,dk:1})}</section>
+ <ol class="elpath">${c.ch.map((x,i)=>{const id=ids[i],d=isDone(id),o=op(id);return `<li class="${d?'d':id===nx?'n':o?'':'l'}"><button data-elo="${id}" ${o?'':'disabled'}><i>${d?'✓':i+1}</i><span><b>${esc(x[0])}</b><small>${o?`動画 約${x[1]}分　テスト 5問${S.best[id]!=null?'　最高 '+S.best[id]+'問正解':''}`:'前の章を修了すると 開きます'}</small></span>${id===nx?'<em>始める</em>':d?'<em>見直す</em>':''}</button></li>`}).join('')}</ol>`,'');
+ elX();O().querySelectorAll('[data-elc]').forEach(b=>b.onclick=e=>{e.stopPropagation();elHome(+b.dataset.elc)});O().querySelectorAll('[data-elo]').forEach(b=>b.onclick=e=>{e.stopPropagation();elOpen(b.dataset.elo,1)})}
+const elBan=(k,t,s)=>`<button class="elhero c${k} elban" data-elh="${k}">${elRing(k,null,{px:72,dk:1})}<span><small>${esc(EL_CO[k].n)}</small><b>${esc(t)}</b><span>${esc(s)}</span></span></button>`;
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-elh]');if(b){e.preventDefault();e.stopPropagation();elHome(+b.dataset.elh)}},true);
 
 /* 教材 */
 const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
@@ -986,6 +1021,7 @@ function quiz(id){
   const [q,opts,exp]=qs[i],ord=shuffle(opts.map((o,k)=>[o,k]));let pick=null;
   over('理解度チェック',`<p class="small">${esc(lab)}  ${i+1} / ${qs.length}</p><h2 style="margin-top:6px">${esc(q)}</h2>${ord.map(([o,k])=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join('')}<div id="ex"></div>
   <p class="small" style="margin-top:16px;font-size:12px">4つの中から 一番正しいものを1つ選んでください</p>`,`<button class="main" id="qOk" disabled>答え合わせ</button>`,i/qs.length*100);
+  if(elIs(id))elX();
   const bs=[...O().querySelectorAll('.opt')];
   bs.forEach(b=>b.onclick=()=>{if($('qOk').dataset.done)return;pick=+b.dataset.k;bs.forEach(x=>x.classList.toggle('sel',x===b));$('qOk').disabled=false});
   $('qOk').onclick=()=>{
@@ -1883,7 +1919,7 @@ renderLearn=function(){
  if(tab==='learn'){
   body=`<div class="u2road" style="margin-top:12px">`+STAGES.map((g,s)=>{
    const its=stageItems(s),dn=its.filter(([id])=>isDone(id)).length,done=dn===its.length,on=s===cur,open=stageOpen(s),show=on||U2.open[s],cls=done?'d':on?'on':open?'':'l';
-   const bd=show?`<div class="u2card ${on?'':'d'}">${on?`<div style="font-size:12px;color:var(--gt);font-weight:700">${esc(g[0])}　いまここ</div><div style="font-size:19px;font-weight:900">${esc(g[1])}</div>`:''}${ELC(s)?`<div class="elhd" style="padding:8px 0 4px">${elRing(s-2,null,{px:84})}<div><b>${dn} / ${its.length}章 修了</b><span>${esc(g[2])}</span></div></div>`:`<p class="small" style="font-size:12px;margin:2px 0 6px">${esc(g[2])}</p>`}
+   const bd=show?`<div class="u2card ${on?'':'d'}">${on?`<div style="font-size:12px;color:var(--gt);font-weight:700">${esc(g[0])}　いまここ</div><div style="font-size:19px;font-weight:900">${esc(g[1])}</div>`:''}${ELC(s)?elBan(s-2,dn+' / '+its.length+'章 修了','講座の画面をひらく ›'):`<p class="small" style="font-size:12px;margin:2px 0 6px">${esc(g[2])}</p>`}
     ${its.map(([id,i])=>{const d=isDone(id),nx=i===n,o=isOpen(i);return `<div style="display:flex;align-items:center;gap:6px">${isOwner()?`<button data-u2="tg" data-id="${id}" class="small" style="min-height:40px;padding:0 6px;font-weight:700;color:${d?'var(--green)':'var(--gt)'}">${d?'✓':'□'}</button>`:''}<button class="u2it ${d?'d':nx?'n':''}" data-open="${id}" ${o||d?'':'disabled'} style="${isOwner()?'margin:0;width:100%':''}">${isOwner()?'':`<span class="bx">${d?'✓':''}</span>`}<span class="t">${esc(itemTitle(id))}</span><span class="k">${nx?'つぎ':u2Kind(id)}</span></button></div>`}).join('')}</div>`:'';
    return `<div class="u2st ${cls}"><div class="ln"><span class="u2dot">${done?'✓':''}</span><i></i></div><div>${on?'':`<button class="u2sh" data-u2ch="${s}" ${open?'':'disabled'}><span><b>${esc(g[0])}</b>　${esc(g[1])}</span><small>${done?'クリア':open?dn+'/'+its.length:its.length+'項目'}</small></button>`}${bd}</div></div>`}).join('')+`</div>${pOpen?`<button class="sub" data-u2rt="pract" style="margin:6px 16px 0;width:calc(100% - 32px)">実践も同時に進めましょう ›</button>`:''}`;
  }else body=`<div class="pad" style="padding-top:0" id="u2Pract">${u2PractHtml()}</div>`;
@@ -3005,8 +3041,14 @@ const _u2OwnPinNo=u2OwnPin;u2OwnPin=function(after){_u2OwnPinNo(after);const no=
 /* パソコン：数字のタイルを上の帯の横へ */
 const _renderHome23=renderHome;renderHome=function(){_renderHome23();if(!u2Wide()||u2OwnOn())return;const h=document.querySelector('#vHome .u2dkh'),t=$('u2Tiles');if(h&&t&&t.parentElement!==h)h.appendChild(t)};
 window.addEventListener('resize',(()=>{let w=u2Wide();return()=>{const n=u2Wide();if(n!==w){w=n;if($('vHome').classList.contains('on'))renderHome()}}})());
-/* 管理者は 開いてすぐ管理ホームに */
-if(u2OwnOn())render();
+/* ホームのつぎの一歩：講座の章のときは 赤い画面と円で出す */
+const _renderHomeEl=renderHome;renderHome=function(){_renderHomeEl();const nx=$('u2Next'),n=nextIdx();if(!nx||n<0||isOwner())return;const id=PATH[n][1];if(!elIs(id))return;
+ const h=nx.querySelector('h2'),g=nx.querySelector('.u2gold'),sg=nx.querySelector('.u2seg'),b=nx.querySelector('button.main');if(!h)return;const p=h.nextElementSibling;h.insertAdjacentHTML('beforebegin',elBan(elK(id),itemTitle(id),'動画 約'+MEDIA[id][3]+'分　テスト5問'));
+ if(p&&p.matches('p.small'))p.remove();h.remove();if(g)g.remove();if(sg)sg.remove();if(b)b.classList.add('elred')};
+/* 講座の段は 白地に 講座と同じはっきりした色 */
+(function(){const st=document.createElement('style');st.textContent=['#a50f28','#3f434b','#8a6d1c','#7a0014','#26221a'].map((c,i)=>`.u2c${i+2}.u2c${i+2}{--c:${c};--cb:#fff}`).join('')+[2,3,4,5,6].map(i=>`.u2next.u2c${i}.u2c${i}{background:#fff}`).join('');document.head.appendChild(st)})();
+/* 開いてすぐ 新しいホームに */
+render();
 }
 </script>
 </body>
