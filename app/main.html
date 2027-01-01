@@ -1140,13 +1140,13 @@ function openContract(){
   if(cur){const made=cur.st!=='依頼中';
    return `<div class="gcard" style="margin-top:14px;padding:16px"><span class="tag">${made?'契約書ができました':'竹田に依頼ずみ'}</span><p style="margin-top:8px;font-size:15px;line-height:1.8">${esc(cur.kind)}  ${esc(cur.form)}<br>${made?`適用開始日 <b>${esc(cur.date)}</b>`:'受付 '+esc(cur.at)}</p>
    <p style="margin-top:8px;font-size:14px;line-height:1.8">${made?'Adobe Acrobat Sign から 署名のお願いのメールが届きます 差出人は adobesign.com です 届かないときは 迷惑メールのフォルダも見てください 署名した日が締結日として自動で入ります':'竹田が 契約の効力が始まる日（適用開始日）を決めて あなた専用の契約書を作ります できあがると Adobe Acrobat Sign から 署名のお願いのメールが届きます'}</p>
-   <p class="small" style="margin-top:8px">適用開始日は 竹田が決めた日が契約書に印字されます あとから変えることはできません</p></div>${done}${flow}`}
-  return `${done}<div class="card"><h3>${last?'契約書の結び直しを依頼する':'竹田に契約書を依頼する'}</h3><p class="small" style="margin-top:4px">どの依頼かを選んでください</p>
-   <div style="display:grid;gap:6px;margin-top:8px">${['新しく契約する','個人から法人に切り替える','住所や会社名などの変更'].map(k=>`<button class="sub" aria-pressed="${ck===k}" data-ck="${k}" style="min-height:44px">${k}</button>`).join('')}</div>
+   <p class="small" style="margin-top:8px">適用開始日は 竹田が決めた日が契約書に印字されます あとから変えることはできません</p></div><button class="sub" data-sg="1" data-sgd="${esc(cur.date||'')}" style="margin-top:12px">署名のしかたを見る（記入する所を吹き出しで案内）</button>${done}${flow}`}
+  return `${done}<div class="card"><h3>${last?'契約書の結び直しを依頼する':'竹田に契約書を依頼する'}</h3><p class="small" style="margin-top:4px">どの依頼かを選んでください 前に結んだ契約がある方は 今の契約書に結び直すため「以前の契約を今の契約書に引き継ぐ」を選んでください</p>
+   <div style="display:grid;gap:6px;margin-top:8px">${['新しく契約する','以前の契約を今の契約書に引き継ぐ','個人から法人に切り替える','住所や会社名などの変更'].map(k=>`<button class="sub" aria-pressed="${ck===k}" data-ck="${k}" style="min-height:44px">${k}</button>`).join('')}</div>
    <p class="small" style="margin-top:12px">契約するのは</p><div class="seg">${['個人','法人'].map(k=>`<button aria-pressed="${cf===k}" data-cf="${k}">${k}</button>`).join('')}</div>
-   <textarea id="ctMemo" rows="3" maxlength="300" placeholder="竹田へのメモ（例 2026年10月に法人を設立しました 法人名は…）なくても可" style="width:100%;margin-top:12px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;font-size:15px">${esc(cmemo)}</textarea>
+   <textarea id="ctMemo" rows="3" maxlength="300" placeholder="${ck==='以前の契約を今の契約書に引き継ぐ'?'以前の契約を始めた日を書いてください（例 2023年9月1日から）':'竹田へのメモ（例 2026年10月に法人を設立しました 法人名は…）なくても可'}" style="width:100%;margin-top:12px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;font-size:15px">${esc(cmemo)}</textarea>
    <p class="small" style="margin-top:8px">契約の効力が始まる日（適用開始日）は 竹田が決めて 契約書に印字します 署名の連絡は 講師登録のメールアドレス（${esc(P.mail||'未入力')}）に届きます</p>
-   <p class="er" id="ctEr"></p><button class="main gold" id="ctReq" style="margin-top:8px">竹田に契約書を依頼する</button></div>${flow}`;
+   <p class="er" id="ctEr"></p><button class="main gold" id="ctReq" style="margin-top:8px">竹田に契約書を依頼する</button></div><button class="sub" data-sg="1" style="margin-top:12px">署名のしかたを見る（記入する所を吹き出しで案内）</button>${flow}`;
  };
  const draw=()=>{
   over(t.t,`<span class="tag">${esc(t.t)}</span><h2 style="margin-top:8px">${esc(t.t)}</h2>
@@ -3111,6 +3111,74 @@ function u2CtAdmin(){const k=u2Key(),g=GS();if(!k||!g){toast('管理の合言葉
  O().querySelectorAll('[data-ctx]').forEach(b=>b.onclick=()=>{const sr=b.dataset.ctx;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='本当に取り消す（もう一度押す）';return}b.disabled=true;
   g.withSuccessHandler(r=>{if(!r||!r.ok){toast((r&&r.msg)||'取り消せませんでした');b.disabled=false;return}toast('依頼を取り消しました');redo()}).withFailureHandler(()=>{toast('通信がうまくいきませんでした');b.disabled=false}).aqAdminCtCancel(k,sr)});
 }
+
+/* ===================== 署名のしかた（吹き出しで案内） ===================== */
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sg]');if(!b)return;e.preventDefault();e.stopPropagation();u2SignGuide(b.dataset.sgd||'')},true);
+function u2SignGuide(date){
+ const dd=date?date.replace(/^(\d{4})\/0?(\d+)\/0?(\d+)$/,'$1年$2月$3日'):'2026年10月1日';
+ const F=(id,w,txt)=>`<span class="sgf" data-f="${id}" style="width:${w}">${txt||''}</span>`;
+ const paper=`<div class="sgp">
+  <div class="sgbar" data-f="start"><b>業務委託基本契約書</b><span class="sgst">開始 ›</span></div>
+  <div class="sgdoc">
+   <p class="sgmu">（第1条〜第26条の本文）</p>
+   <p class="sgln" data-f="date">締結日：<i>署名した日が自動で入ります</i><br>適用開始日：<b>${esc(dd)}</b></p>
+   <p class="sgh">（乙）</p>
+   <p class="sgln">契約の形態</p><p class="sgln" data-f="kind"><span class="sgr"></span> 個人　<span class="sgr"></span> 法人</p>
+   <p class="sgln">住所（法人の場合は本店所在地）</p>${F('addr','92%')}
+   <p class="sgln">氏名（法人の場合は法人名）</p>${F('name','70%')}
+   <p class="sgln">電話番号</p>${F('tel','55%')}
+   <p class="sgln">メールアドレス</p>${F('mail','70%')}
+   <p class="sgln">署名</p><span class="sgf sgsig" data-f="sig">クリックして署名</span>
+   <p class="sgh" data-f="corp">【法人の場合は必ず記入】乙の代表者<br><span class="sgr sgq"></span> 第25条の義務を個人として負うことに同意します<br>役職・氏名 / 自宅住所 / 電話番号</p>
+  </div>
+  <div class="sgfoot" data-f="done">クリックして署名</div></div>`;
+ const mail=`<div class="sgmail"><p class="small">差出人 Adobe Acrobat Sign</p><p style="font-weight:800;margin-top:4px">業務委託基本契約書 への署名を依頼されました</p><p class="small" style="margin-top:6px">株式会社CLOUD EDGE から署名の依頼が届いています</p><span class="sgbtn" data-f="mailbtn">確認して署名</span></div>`;
+ const S=[
+  ['mail','mailbtn','1 メールを開く','Adobe Acrobat Sign から「署名を依頼されました」というメールが届きます 青いボタン（確認して署名）を押してください 見当たらないときは 迷惑メールやプロモーションのフォルダも見てください'],
+  ['paper','start','2 全文を読んでから「開始」','契約書が開きます 先に最後まで読んでください 画面の上か左の「開始」を押すと 記入する欄へ順番に案内されます 記入する欄は黄色で光ります'],
+  ['paper','date','3 日付は触らなくて大丈夫','適用開始日は 竹田が決めた日が印字ずみです 締結日は 署名した日が自動で入ります どちらも入力や変更はできません'],
+  ['paper','kind','4 個人か法人かを選ぶ','あなたが契約する形を 1つ選んでください 法人で結ぶ方は「法人」です'],
+  ['paper','addr','5 住所','個人の方はご自宅の住所 法人の方は 登記簿にある本店の住所を入れます'],
+  ['paper','name','6 氏名（法人は法人名）','個人の方はお名前 法人の方は 株式会社◯◯のように正式な法人名を入れます'],
+  ['paper','tel','7 電話番号','日中につながる電話番号を入れます'],
+  ['paper','mail','8 メールアドレス','講師登録と同じメールアドレスを入れてください アプリとの照合に使います'],
+  ['paper','sig','9 署名','「クリックして署名」を押し お名前を入力して「適用」を押します 指やマウスで手書きすることもできます'],
+  ['paper','corp','10 法人の方だけ 代表者の欄','同意のチェックを入れ 代表者の役職とお名前 ご自宅の住所 電話番号を入れます 個人で結ぶ方は 空欄のままで大丈夫です'],
+  ['paper','done','11 最後のボタンで完了','すべて入れたら 画面の下の「クリックして署名」を押して完了です このあと竹田が署名します'],
+  ['end','','12 これで終わりです','竹田の署名が終わると 署名ずみの契約書PDFが あなたと竹田の両方にメールで届きます アプリは自動で次へ進みます 途中でわからなくなったら 竹田に連絡してください']];
+ let i=0;const el=document.createElement('div');el.id='u2sg';document.body.appendChild(el);
+ const close=()=>{el.remove();document.removeEventListener('keydown',kd)};
+ const kd=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',kd);
+ const draw=()=>{const [v,f,t,x]=S[i];
+  el.innerHTML=`<div class="sgw"><div class="sgtop"><b>署名のしかた</b><span>${i+1} / ${S.length}</span><button id="sgX" aria-label="とじる">×</button></div>
+  <div class="sgstage">${v==='mail'?mail:v==='paper'?paper:`<div class="sgmail" style="text-align:center"><p style="font-size:40px">✓</p><p style="font-weight:800">署名が終わると 双方にPDFが届きます</p></div>`}</div>
+  <div class="sgtip"><b>${esc(t)}</b><p>${esc(x)}</p></div>
+  <div class="sgnav"><button class="sub" id="sgP" ${i?'':'disabled'}>戻る</button><button class="main gold" id="sgN">${i<S.length-1?'次へ':'とじる'}</button></div></div>`;
+  const tg=f&&el.querySelector(`[data-f="${f}"]`);
+  if(tg){tg.classList.add('sgon');setTimeout(()=>{try{tg.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}},30)}
+  el.querySelector('#sgX').onclick=close;el.querySelector('#sgP').onclick=()=>{if(i){i--;draw()}};el.querySelector('#sgN').onclick=()=>{if(i<S.length-1){i++;draw()}else close()}};
+ draw();
+}
+(()=>{const st=document.createElement('style');st.textContent=`
+#u2sg{position:fixed;inset:0;z-index:9999;background:rgba(18,28,27,.55);display:flex;align-items:flex-end;justify-content:center}
+#u2sg .sgw{width:100%;max-width:520px;height:96%;background:#fff;border-radius:20px 20px 0 0;display:flex;flex-direction:column;overflow:hidden}
+#u2sg .sgtop{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}#u2sg .sgtop b{flex:1;font-size:16px}#u2sg .sgtop span{font-size:13px;color:#6f8a87}#u2sg .sgtop button{font-size:22px;width:36px;height:36px;border-radius:18px;background:#f2f5f4}
+#u2sg .sgstage{flex:1;overflow:auto;padding:16px;background:linear-gradient(180deg,#f4f6f6,#e9eded)}
+#u2sg .sgp{background:#fff;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.08);overflow:hidden}
+#u2sg .sgbar{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#2c2c2c;color:#fff;font-size:13px}#u2sg .sgst{background:#ffd84d;color:#222;font-weight:800;padding:4px 12px;border-radius:14px}
+#u2sg .sgdoc{padding:12px 14px 16px;font-size:12.5px;line-height:1.6}#u2sg .sgmu{color:#9aa;text-align:center;padding:8px 0;border-bottom:1px dashed #dde}
+#u2sg .sgln{margin-top:6px}#u2sg .sgh{margin-top:10px;font-weight:700}
+#u2sg .sgf{display:block;height:24px;margin-top:2px;border:1px solid #e6c84a;background:#fff7cf;border-radius:3px;font-size:11px;color:#8a6d00;padding:3px 6px}
+#u2sg .sgsig{width:60%;height:30px;display:flex;align-items:center}
+#u2sg .sgr{display:inline-block;width:13px;height:13px;border:1px solid #c9a93a;background:#fff7cf;border-radius:50%;vertical-align:-2px}#u2sg .sgq{border-radius:2px}
+#u2sg .sgfoot{margin:0 12px 12px;padding:10px;text-align:center;background:#1473e6;color:#fff;font-weight:800;border-radius:18px;font-size:13px}
+#u2sg .sgmail{background:#fff;border-radius:12px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.08)}#u2sg .sgbtn{display:inline-block;margin-top:14px;background:#1473e6;color:#fff;font-weight:800;padding:10px 22px;border-radius:20px}
+#u2sg .sgon{position:relative;outline:3px solid #b0413a;outline-offset:3px;border-radius:6px;animation:sgpul 1.2s ease-in-out infinite}
+@keyframes sgpul{0%,100%{outline-color:#b0413a}50%{outline-color:#e8b84a}}
+#u2sg .sgtip{position:relative;margin:0 14px;padding:14px 16px;border-radius:14px;background:linear-gradient(135deg,#fff8e6,#fdf0cc);border:1px solid #ecd9a0;transform:translateY(-12px);box-shadow:0 6px 18px rgba(0,0,0,.12)}
+#u2sg .sgtip:before{content:'';position:absolute;top:-9px;left:40px;border:9px solid transparent;border-top:0;border-bottom-color:#ecd9a0}
+#u2sg .sgtip b{font-size:16px;color:#3a2b08}#u2sg .sgtip p{margin-top:6px;font-size:14px;line-height:1.75;color:#3a2b08}
+#u2sg .sgnav{display:flex;gap:10px;padding:0 14px 18px}#u2sg .sgnav button{flex:1;margin:0}`;document.head.appendChild(st)})();
 /* ホームのつぎの一歩：講座の章のときは 赤い画面と円で出す */
 const _renderHomeEl=renderHome;renderHome=function(){_renderHomeEl();const nx=$('u2Next'),n=nextIdx();if(!nx||n<0||isOwner())return;const id=PATH[n][1];if(!elIs(id))return;
  const h=nx.querySelector('h2'),g=nx.querySelector('.u2gold'),sg=nx.querySelector('.u2seg'),b=nx.querySelector('button.main');if(!h)return;const p=h.nextElementSibling;h.insertAdjacentHTML('beforebegin',elBan(elK(id),itemTitle(id),elFin(id)?'16問 正解で この講座が修了します':'動画 約'+MEDIA[id][3]+'分　テスト3問'));
