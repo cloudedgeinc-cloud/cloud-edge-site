@@ -1725,7 +1725,7 @@ renderHome=function(){
  const t2=(own||!GS()||!(S.prof||{}).mail||scErr)?'<b>—</b>':SC?`<b>${(SC.now||{}).cnt||0}<small>件</small></b>`:'<b>…</b>';
  $('vHome').innerHTML=`<div class="u2band">${u2Ring(P.pct)}<div style="flex:1"><div class="nm">${esc(who())}さん</div><div class="st">いまは ${esc(stg[0])}</div><h1>${esc(stg[1])}</h1></div>${isAdm()?'<button class="tag" data-adm="1" style="border:0;align-self:flex-start">管理</button>':''}</div>
  <div class="u2next" id="u2Next">${q}</div>
- <div class="u2tiles" id="u2Tiles"><button data-u2="score"><span>チーム順位</span>${t1}</button><button data-u2="score"><span>今月の契約</span>${t2}</button><button data-u2="road"><span>クリア</span><b>${P.d}<small>/${P.t}</small></b></button></div>${elReview()}${coachLink()}${karteLink()}
+ <div class="u2tiles" id="u2Tiles"><button data-u2="score"><span>チーム順位</span>${t1}</button><button data-u2="score"><span>今月の契約</span>${t2}</button><button data-u2="road"><span>クリア</span><b>${P.d}<small>/${P.t}</small></b></button></div>${elReview()}${coachLink()}${karteLink()}${vidLink()}
  ${cur===0?applyCard():''}${calCard()}<div style="height:24px"></div>`;
  if(!SC&&!scBusy&&!scErr&&GS()&&(S.prof||{}).mail&&S.name.trim()&&!isOwner())scLoad(()=>{if($('vHome').classList.contains('on'))renderHome()});
 };
@@ -1793,7 +1793,7 @@ function u2IdDraw(){
   go.onclick=()=>{const t=ta.value.trim();if(!t)return;go.disabled=true;if(own)u2IdCall('aqAdminIdea',[u2Key(),id,null,t],u2IdDraw);else u2IdCall('aqIdeaAdd',[S.name,(S.prof||{}).mail,t,id],u2IdDraw)}});
 }
 /* わたし：ガイドをもう一度 */
-const _renderMe=renderMe;renderMe=function(){_renderMe();const v=$('vMe');const pad=v&&v.querySelector('.pad');if(pad&&!v.querySelector('[data-u2="tour"]')){const c=pad.querySelector('.gcard');(c||pad.firstElementChild).insertAdjacentHTML('afterend',`<div class="card"><h3>使い方ガイド</h3><p class="small">アプリの使い方を 吹き出しで順番にご案内します</p><button class="sub" data-u2="tour" style="margin-top:10px">アプリ全体の使い方</button><button class="sub" data-u2="scguide" style="margin-top:8px">契約の報告のしかた</button><button class="sub" data-u2="svguide" style="margin-top:8px">成績の見方</button></div>`)}};
+const _renderMe=renderMe;renderMe=function(){_renderMe();const v=$('vMe');const pad=v&&v.querySelector('.pad');if(pad&&!v.querySelector('[data-u2="tour"]')){const c=pad.querySelector('.gcard');(c||pad.firstElementChild).insertAdjacentHTML('afterend',`<div class="card"><h3>使い方ガイド</h3><button class="main gold" data-u2="vid" style="margin-top:10px">▶ 使い方動画を見る</button><p class="small" style="margin-top:14px">吹き出しで順番にご案内することもできます</p><button class="sub" data-u2="tour" style="margin-top:10px">アプリ全体の使い方</button><button class="sub" data-u2="scguide" style="margin-top:8px">契約の報告のしかた</button><button class="sub" data-u2="svguide" style="margin-top:8px">成績の見方</button></div>`)}};
 /* 使い方ガイド（吹き出し） */
 const U2T=[
  ['#u2Next','つぎの一歩','いまやることが ここに1つだけ出ます 迷ったら「はじめる」を押すだけで大丈夫です'],
@@ -2270,35 +2270,52 @@ const _u2Goal2=u2Goal;u2Goal=function(){let h=_u2Goal2();if(!h||!U2F||!U2F.elig|
 /* 本人の一覧では 見ずに終わったものを「見逃し」に */
 const _u2FdChip=u2FdChip;u2FdChip=function(x){return !x.open&&!x.done?`<span style="font-size:11px;font-weight:700;padding:3px 8px;border-radius:8px;background:#fdecea;color:#b0413a">見逃し</span>`:_u2FdChip(x)};
 
-/* ===== はじめに：使い方動画を見たか ===== */
-var U2VID='TAcPZCoYp8U';
-function u2VidAns(){try{return localStorage.getItem('aqVidChk')||''}catch(e){return ''}}
-function u2VidSet(v){try{localStorage.setItem('aqVidChk',v)}catch(e){}}
-function u2VidGate(){if(isOwner()||u2VidAns()||document.getElementById('u2VG'))return;const d=document.createElement('div');d.id='u2VG';
- d.style.cssText='position:fixed;inset:0;z-index:600;background:rgba(9,32,30,.72);display:grid;place-items:center;padding:20px';
- d.innerHTML=`<div style="background:#fff;border-radius:22px;max-width:420px;width:100%;padding:24px 20px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.3)">
-  <div style="width:64px;height:64px;margin:0 auto;border-radius:50%;background:linear-gradient(135deg,#0e3f3c,#14605a);display:grid;place-items:center;color:#f0d48a;font-size:26px">▶</div>
-  <span class="tag" style="margin-top:14px;display:inline-block">はじめに</span>
-  <h2 style="margin-top:8px">アプリの使い方動画は もう見ましたか</h2>
-  <p class="small" style="margin-top:6px">約12分の動画で 画面に沿って使い方を紹介しています はじめての方は 動画から見ていきましょう</p>
-  <button class="main gold" id="u2VGno" style="margin-top:16px">いいえ まだです（動画を見る）</button>
-  <button class="sub" id="u2VGyes" style="margin-top:8px">はい 見ました</button></div>`;
+/* ===== はじめに：使い方動画を見たか（初めて開いた時に1回 「見ました」で中に入る） ===== */
+var U2VSRC='/app/howto.mp4',U2VMIN=20;
+var U2VCH=[[0,'はじめから'],[121,'契約'],[249,'ホーム'],[502,'eラーニング'],[558,'TALK EDGE'],[638,'報告'],[746,'成績'],[958,'顧客カルテ']];
+function u2VidAns(){try{return localStorage.getItem('aqVidChk2')||''}catch(e){return ''}}
+function u2VidSet(v){try{localStorage.setItem('aqVidChk2',v)}catch(e){}}
+function u2VidGate(){if(isOwner()||u2VidAns()||document.getElementById('u2VG'))return;const d=document.createElement('div');d.id='u2VG';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','使い方動画の確認');
+ d.innerHTML=`<div class="vgw"><p class="vgk">はじめに</p><h2>使い方動画を<br>見ましたか</h2>
+  <p class="vgl">講師育成アプリと顧客カルテの使い方を 約${U2VMIN}分で紹介しています まだの方は 動画から始めましょう</p>
+  <button class="vgp" id="u2VGno"><i aria-hidden="true">▶</i><span>動画を見る</span></button>
+  <label class="vgc"><input type="checkbox" id="u2VGck"><span>使い方動画を見ました</span></label>
+  <button class="main gold" id="u2VGyes" disabled>アプリに入る</button>
+  <p class="vgn">動画は あとからホームと「わたし」の画面で いつでも見直せます</p></div>`;
  document.body.appendChild(d);
- $('u2VGyes').onclick=()=>{u2VidSet('yes');d.remove();render()};
- $('u2VGno').onclick=()=>{d.remove();u2VidPlay(true)}}
+ const c=$('u2VGck'),y=$('u2VGyes');c.onchange=()=>{y.disabled=!c.checked};
+ y.onclick=()=>{if(!c.checked)return;u2VidSet('yes');d.remove();render()};
+ $('u2VGno').onclick=()=>u2VidPlay(true)}
 function u2VidPlay(first){if(document.getElementById('u2VP'))return;const d=document.createElement('div');d.id='u2VP';
- d.style.cssText='position:fixed;inset:0;z-index:600;background:#0b1f1e;display:flex;flex-direction:column;justify-content:center;padding:16px';
- d.innerHTML=`<div style="color:#f0d48a;font-size:12px;font-weight:700;letter-spacing:.08em">はじめに</div><b style="color:#fff;font-size:18px;margin:4px 0 12px">講師育成アプリの使い方（約12分）</b>
-  <div style="position:relative;width:100%;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#123c3a"><iframe src="https://www.youtube-nocookie.com/embed/${U2VID}?rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>
-  <p style="color:#b9cfcc;font-size:12px;margin-top:10px">画面を横にすると大きく見られます</p>
-  <button class="main gold" id="u2VPdone" style="margin-top:16px">見終わりました</button>
-  <button class="sub" id="u2VPlater" style="margin-top:8px;background:transparent;color:#fff;border-color:#4b6d6a">あとで見る</button>`;
+ d.innerHTML=`<div class="vpw"><div class="vpk">${first?'はじめに':'いつでも見直せます'}</div><b class="vpt">アプリの使い方（約${U2VMIN}分）</b>
+  <div class="vpf"><video id="u2VPv" src="${U2VSRC}" controls playsinline preload="metadata" controlslist="nodownload"></video></div>
+  <p class="vpn">見たい所から 始められます</p>
+  <div class="vpc">${U2VCH.map(c=>`<button data-vt="${c[0]}">${c[1]}</button>`).join('')}</div>
+  ${first?'<button class="main gold" id="u2VPdone">見終わりました アプリに入る</button><button class="vpb" id="u2VPx">前の画面に戻る</button>':'<button class="main gold" id="u2VPx">とじる</button>'}</div>`;
  document.body.appendChild(d);
- $('u2VPdone').onclick=()=>{u2VidSet('watched');d.remove();toast('ありがとうございます さあ はじめましょう');render()};
- $('u2VPlater').onclick=()=>{u2VidSet(u2VidAns()||'later');d.remove();render()}}
-/* ホーム：まだ見ていない人には つぎの一歩の上に */
-const _renderHome6=renderHome;renderHome=function(){_renderHome6();if(isOwner())return;const a=u2VidAns();if(a==='yes'||a==='watched')return;const nx=$('u2Next');if(!nx||document.querySelector('[data-u2="vid"]'))return;
- nx.insertAdjacentHTML('afterbegin',`<button data-u2="vid" style="display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#fff;border:2px solid #c9a24a;text-align:left;position:relative;z-index:2"><span style="width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#0e3f3c,#14605a);color:#f0d48a;display:grid;place-items:center;flex:none">▶</span><span style="flex:1"><b style="display:block;font-size:15px">まずは使い方動画を見る</b><span class="small" style="font-size:12px">約12分 見終わったら「見終わりました」を押してください</span></span></button>`)};
+ d.querySelectorAll('[data-vt]').forEach(b=>b.onclick=()=>{const v=$('u2VPv'),s=+b.dataset.vt,go=()=>{v.currentTime=s;v.play().catch(()=>{})};v.readyState?go():(v.onloadedmetadata=()=>{v.onloadedmetadata=null;go()},v.load());d.querySelectorAll('[data-vt]').forEach(x=>x.classList.toggle('on',x===b))});
+ const dn=$('u2VPdone');if(dn)dn.onclick=()=>{u2VidSet('watched');d.remove();const g=$('u2VG');if(g)g.remove();toast('ありがとうございます さあ はじめましょう');render()};
+ $('u2VPx').onclick=()=>d.remove()}
+(()=>{const st=document.createElement('style');st.textContent=`
+#u2VG{position:fixed;inset:0;z-index:9000;background:#fff;overflow:auto;-webkit-overflow-scrolling:touch}
+#u2VG .vgw{max-width:460px;min-height:100%;margin:0 auto;padding:36px 24px;display:flex;flex-direction:column;justify-content:center}
+#u2VG .vgk{font-size:14px;letter-spacing:.2em;color:#a2701a;font-weight:800}
+#u2VG h2{font-size:30px;line-height:1.4;margin-top:6px}
+#u2VG .vgl{margin-top:12px;font-size:16px;line-height:1.85}
+#u2VG .vgp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:100%;aspect-ratio:16/9;margin-top:22px;border:0;border-radius:18px;background:linear-gradient(135deg,#0a2f2d,#14776f);color:#fff;font-size:18px;font-weight:800}
+#u2VG .vgp i{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,#c9a24a,#f0d48a);color:#3a2b08;display:grid;place-items:center;font-style:normal;font-size:24px;padding-left:4px}
+#u2VG .vgc{display:flex;align-items:center;gap:12px;margin-top:22px;padding:6px 0;font-size:17px;font-weight:700;cursor:pointer}#u2VG .vgc input{width:26px;height:26px;flex:none;accent-color:#0b6b66}
+#u2VG #u2VGyes{margin-top:12px}#u2VG #u2VGyes:disabled{opacity:.4}
+#u2VG .vgn{margin-top:14px;font-size:13px;color:#5b6f6d;line-height:1.7}
+#u2VP{position:fixed;inset:0;z-index:9001;background:#0b1f1e;overflow:auto}
+#u2VP .vpw{max-width:760px;min-height:100%;margin:0 auto;padding:20px 16px;display:flex;flex-direction:column;justify-content:center}
+#u2VP .vpk{color:#f0d48a;font-size:13px;font-weight:700;letter-spacing:.08em}#u2VP .vpt{color:#fff;font-size:20px;margin:4px 0 12px}
+#u2VP .vpf{position:relative;width:100%;padding-top:56.25%;border-radius:12px;overflow:hidden;background:#123c3a;flex:none}#u2VP video{background:#000;position:absolute;inset:0;width:100%;height:100%;border:0}
+#u2VP .vpn{color:#cfe0dd;font-size:14px;margin-top:16px}
+#u2VP .vpc{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 20px}#u2VP .vpc button{min-height:44px;padding:0 14px;border-radius:22px;border:0;background:#1b4441;color:#fff;font-size:14px;font-weight:700}#u2VP .vpc .on{background:linear-gradient(135deg,#c9a24a,#f0d48a);color:#3a2b08}
+#u2VP .vpb{min-height:48px;margin-top:6px;border:0;background:none;color:#cfe0dd;font-size:15px}
+.cvVid>i{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#0e3f3c,#14776f);color:#f0d48a;display:grid;place-items:center;font-style:normal;font-size:20px;flex:none;padding-left:3px}`;document.head.appendChild(st)})();
+function vidLink(){return `<button class="cvRev cvVid" data-u2="vid"><i aria-hidden="true">▶</i><span><b>使い方動画を見る</b><small>2つのアプリの使い方 約${U2VMIN}分</small></span><em aria-hidden="true">›</em></button>`}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-u2="vid"]');if(!t)return;e.stopPropagation();e.preventDefault();u2VidPlay(false)},true);
 setTimeout(u2VidGate,300);
 
