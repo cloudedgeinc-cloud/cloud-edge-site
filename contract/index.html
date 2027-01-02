@@ -1,6 +1,137 @@
 <!DOCTYPE html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>業務委託基本契約書｜株式会社CLOUD EDGE</title><meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="4;url=/app/">
-<style>body{font-family:-apple-system,"Hiragino Sans",sans-serif;color:#0B4F4C;display:grid;place-items:center;min-height:90vh;margin:0;padding:24px;text-align:center;font-size:18px;line-height:1.8}a{display:inline-block;margin-top:18px;padding:14px 22px;border-radius:12px;background:linear-gradient(150deg,#0FA8A3,#0B4F4C);color:#fff;text-decoration:none;font-weight:700}</style></head>
-<body><div><p>業務委託契約書は 講師育成アプリから依頼する形になりました<br>アプリの「業務委託契約を結ぶ」へお進みください</p><a href="/app/">講師育成アプリをひらく</a></div></body></html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>業務委託契約書のお手続き｜株式会社CLOUD EDGE</title><meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/png" sizes="32x32" href="/app/favicon-32.png">
+<style>
+:root{--red:#B3121C;--red2:#D4343D;--gold:#B8924A;--ink:#1D1D1F;--sub:#5F6368;--line:#E6E2DA}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;line-height:1.8;-webkit-font-smoothing:antialiased}
+.top{background:linear-gradient(135deg,#8E0D15 0%,#B3121C 55%,#D4343D 100%);color:#fff;padding:34px 22px 30px}
+.top .co{font-size:12px;letter-spacing:.18em;opacity:.85}
+.top h1{margin:6px 0 4px;font-size:26px;letter-spacing:.06em;line-height:1.45}
+.top p{margin:0;font-size:15px;opacity:.95}
+.top .bar{width:54px;height:3px;margin-top:14px;background:linear-gradient(90deg,#E9D3A4,#B8924A)}
+main{max-width:620px;margin:0 auto;padding:10px 22px 60px}
+h2{font-size:20px;margin:34px 0 10px;letter-spacing:.04em;display:flex;align-items:center;gap:10px}
+h2::before{content:"";width:6px;height:22px;border-radius:3px;background:linear-gradient(180deg,#D4343D,#8E0D15)}
+.flow{counter-reset:s;margin:0;padding:0;list-style:none}
+.flow li{counter-increment:s;position:relative;padding:10px 0 10px 50px;font-size:16px;border-bottom:1px solid var(--line)}
+.flow li:last-child{border-bottom:0}
+.flow li::before{content:counter(s);position:absolute;left:0;top:10px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:linear-gradient(150deg,#D4343D,#8E0D15)}
+.flow b{display:block;font-size:17px}
+.flow span{color:var(--sub);font-size:14px}
+.note{margin-top:14px;padding:14px 16px;border-left:4px solid var(--gold);background:linear-gradient(90deg,#FBF7EF,#fff);font-size:15px}
+.sum{margin:0;padding:0 0 0 1.1em;font-size:15px}
+.sum li{margin:4px 0}
+label.f{display:block;margin:18px 0 6px;font-weight:700;font-size:15px}
+label.f small{font-weight:400;color:var(--sub);margin-left:6px}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;font:inherit;font-size:17px;padding:12px 14px;border:1px solid #CFCAC0;border-radius:10px;background:#fff}
+input:focus,textarea:focus{outline:2px solid var(--red2);border-color:transparent}
+textarea{min-height:96px;resize:vertical}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid #CFCAC0;border-radius:10px;font-size:16px;cursor:pointer}
+.opt input{margin-top:6px;accent-color:var(--red)}
+.opt.on{border-color:var(--red);background:linear-gradient(90deg,#FFF5F5,#fff)}
+.opt small{display:block;color:var(--sub);font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:22px;font-size:15px}
+.chk input{margin-top:6px;width:20px;height:20px;accent-color:var(--red)}
+button.go{margin-top:22px;width:100%;padding:17px;border:0;border-radius:12px;font:inherit;font-size:18px;font-weight:700;letter-spacing:.06em;color:#fff;background:linear-gradient(150deg,#D4343D,#8E0D15);cursor:pointer}
+button.go:disabled{opacity:.45;cursor:default}
+.err{color:var(--red);font-size:15px;margin-top:10px;min-height:1em}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.done{display:none;text-align:center;padding:30px 0}
+.done .ok{font-size:22px;font-weight:700;color:var(--red);margin-bottom:8px}
+.sign{margin:0;padding:0;list-style:none;counter-reset:g}
+.sign li{counter-increment:g;padding:8px 0 8px 36px;position:relative;font-size:15px}
+.sign li::before{content:counter(g);position:absolute;left:0;top:8px;width:26px;height:26px;border-radius:50%;border:2px solid var(--gold);color:var(--gold);font-weight:700;font-size:13px;display:grid;place-items:center}
+footer{text-align:center;color:var(--sub);font-size:12px;padding:20px 0 30px}
+</style></head>
+<body>
+<div class="top"><div class="co">CLOUD EDGE</div><h1>業務委託契約書の<br>お手続き</h1><p>このページから依頼すると 電子署名で契約を結べます</p><div class="bar"></div></div>
+<main>
+<h2>手続きの流れ</h2>
+<ol class="flow">
+<li><b>このページで依頼する</b><span>お名前 メールアドレス 手続きの種類を入れて送ります</span></li>
+<li><b>竹田が契約書を用意する</b><span>適用開始日を決めて あなた専用の契約書を作ります</span></li>
+<li><b>Adobeからメールが届く</b><span>件名に「署名を依頼」とある Adobe Acrobat Sign のメールです</span></li>
+<li><b>内容を確かめて署名する</b><span>竹田も署名すると 締結ずみの契約書PDFが メールで届きます</span></li>
+</ol>
+<div class="note">これまでのお取引を 今の契約書に引き継ぐ方は 適用開始日を これまでのお取引が始まった日に さかのぼって 竹田が設定します 日付は 契約書に印字された状態で届きます</div>
+
+<h2>契約書の主な内容</h2>
+<ul class="sum">
+<li>教材 資料 動画は 契約した活動の中だけで使い 外へ出さない（違反1件につき違約金30万円）</li>
+<li>お客様や講師の引き抜きはしない（契約終了後2年まで）</li>
+<li>契約中と終了後1年は 同業の他社で講師や代理店をしない（他社との取引が分かったときは 以後の報酬を止め 違約金の対象）</li>
+<li>報酬は 毎月の支払明細のとおり 継続報酬は お客様の管理を続けることが前提</li>
+<li>自分が育てた下の講師や代理店にも 同じ約束の書面を結んでもらい その違反にも責任を持つ</li>
+<li>法人で結ぶ場合は 代表者も同じ約束を負う</li>
+</ul>
+<p style="font-size:14px;color:var(--sub);margin:8px 0 0">契約書の全文は 署名の前に Adobeの画面で 確かめられます</p>
+
+<h2 id="f">依頼する</h2>
+<form id="form" autocomplete="on" novalidate>
+<label class="f" for="n">お名前<small>契約書に載るお名前</small></label>
+<input type="text" id="n" autocomplete="name" maxlength="40">
+<label class="f" for="m">メールアドレス<small>Adobeからの署名依頼が届きます</small></label>
+<input type="email" id="m" autocomplete="email" maxlength="80" inputmode="email">
+<label class="f" for="tel">電話番号</label>
+<input type="tel" id="tel" autocomplete="tel" maxlength="20" inputmode="tel">
+<label class="f">手続きの種類</label>
+<div class="opts" id="kinds"></div>
+<label class="f">契約の形態</label>
+<div class="two" id="forms"></div>
+<div id="coBox" style="display:none"><label class="f" for="co">法人名</label><input type="text" id="co" autocomplete="organization" maxlength="60"></div>
+<label class="f" for="memo">竹田へのメモ<small>任意</small></label>
+<textarea id="memo" maxlength="300" placeholder="例 2024年4月ごろから 個人で講師をしています"></textarea>
+<div class="hp" aria-hidden="true"><input type="text" id="hp" tabindex="-1" autocomplete="off"></div>
+<label class="chk"><input type="checkbox" id="agree"><span>契約書の主な内容を確かめ 竹田から届く契約書に 電子署名で契約することに同意します</span></label>
+<button type="submit" class="go" id="go" disabled>依頼を送る</button>
+<div class="err" id="err"></div>
+</form>
+<div class="done" id="done"><div class="ok">依頼を受け付けました</div><p>竹田が契約書を用意すると<br>Adobe Acrobat Sign から 署名のお願いのメールが届きます<br>下の「署名のしかた」を見ながら進めてください</p></div>
+
+<h2>署名のしかた</h2>
+<ol class="sign">
+<li>Adobe Acrobat Sign からのメールを開き「確認して署名」を押します（アカウントの登録はいりません）</li>
+<li>契約書が開きます 上から順に 全文を確かめてください</li>
+<li>最後のページで 個人か法人かを選び 住所 氏名 電話番号 メールアドレスを入れます</li>
+<li>法人の方は 代表者の欄にチェックを入れ 役職 氏名 自宅住所 電話番号も入れます</li>
+<li>署名の欄を押し お名前を入れるか 指で書いて「適用」を押します</li>
+<li>「クリックして署名」を押せば あなたの署名は完了です</li>
+<li>Adobeから メールアドレスの確認のメールが届いたときは 確認のボタンを押してください</li>
+<li>竹田が署名すると 締結ずみの契約書PDFが メールで届きます 大切に保管してください</li>
+</ol>
+<p style="font-size:14px;color:var(--sub)">分からないときは 竹田までご連絡ください</p>
+</main>
+<footer>株式会社CLOUD EDGE</footer>
+<script>
+(function(){
+var API='https://script.google.com/macros/s/AKfycbzbVl6QBRXrl2jCe7OFRMOZPpFPAEx2pI9RWK5BUimCbhkD6p5Yr1pe1o1V-UrHA5Bd/exec';
+var KINDS=[['新しく契約する','初めて 竹田と業務委託契約を結ぶ方'],['以前の契約を今の契約書に引き継ぐ','これまでの契約やお取引を 今の契約書で結び直す方'],['個人から法人に切り替える','個人で結んでいた契約を 法人で結び直す方'],['住所や会社名などの変更','契約の中身はそのままで 登録の内容が変わった方']];
+var $=function(id){return document.getElementById(id)},st={kind:'',form:''},q=new URLSearchParams(location.search);
+function radio(box,name,list,key){box.innerHTML=list.map(function(x,i){var v=Array.isArray(x)?x[0]:x,s=Array.isArray(x)?x[1]:'';return '<label class="opt" data-v="'+v+'"><input type="radio" name="'+name+'" value="'+v+'"><span>'+v+(s?'<small>'+s+'</small>':'')+'</span></label>'}).join('');
+ box.addEventListener('change',function(e){st[key]=e.target.value;[].forEach.call(box.children,function(l){l.classList.toggle('on',l.dataset.v===st[key])});if(key==='form')$('coBox').style.display=st.form==='法人'?'block':'none';chk()})}
+radio($('kinds'),'kind',KINDS,'kind');radio($('forms'),'form',['個人','法人'],'form');
+var t=+q.get('t');if(t>=1&&t<=4){var r=$('kinds').querySelectorAll('input')[t-1];r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}
+if(q.get('n'))$('n').value=q.get('n').slice(0,40);
+function chk(){$('go').disabled=!$('agree').checked}
+$('agree').addEventListener('change',chk);
+$('form').addEventListener('submit',function(e){e.preventDefault();var b=$('go'),er=$('err');er.textContent='';
+ var p={n:$('n').value.trim(),m:$('m').value.trim(),tel:$('tel').value.trim(),kind:st.kind,form:st.form,co:$('co').value.trim(),memo:$('memo').value.trim(),hp:$('hp').value};
+ if(!p.n)return er.textContent='お名前を入れてください';
+ if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.m))return er.textContent='メールアドレスを確かめてください';
+ if(p.tel.replace(/\D/g,'').length<9)return er.textContent='電話番号を入れてください';
+ if(!p.kind)return er.textContent='手続きの種類を選んでください';
+ if(!p.form)return er.textContent='個人か法人かを選んでください';
+ if(p.form==='法人'&&!p.co)return er.textContent='法人名を入れてください';
+ b.disabled=true;b.textContent='送っています…';
+ fetch(API,{method:'POST',body:JSON.stringify({fn:'aqCtReqExt',args:[p]}),credentials:'omit',redirect:'follow'}).then(function(r){return r.json()}).then(function(o){
+  var v=o&&o.ok&&o.v;if(v&&v.ok){$('form').style.display='none';$('done').style.display='block';$('done').scrollIntoView({behavior:'smooth'});return}
+  er.textContent=(v&&v.msg)||'うまく送れませんでした もう一度お試しください';b.disabled=false;b.textContent='依頼を送る'})
+ .catch(function(){er.textContent='通信がうまくいきませんでした もう一度お試しください';b.disabled=false;b.textContent='依頼を送る'})});
+})();
+</script>
+</body></html>
