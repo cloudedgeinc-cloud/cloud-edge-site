@@ -1624,7 +1624,7 @@ nav#nav .u2plus{color:#3a2b08;font-weight:700}
 .u2seg{display:flex;gap:5px;margin-top:14px}.u2seg i{flex:1;height:8px;border-radius:4px;background:#e3eaea}.u2seg i.d{background:var(--green)}.u2seg i.n{background:linear-gradient(90deg,var(--gold),var(--gold2))}
 .u2tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 16px 0}
 .u2tiles button{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 4px;text-align:center}
-[data-ck][aria-pressed=true]{background:linear-gradient(100deg,var(--green),var(--teal))!important;border-color:var(--green)!important;color:#fff!important}[data-ck][aria-pressed=true]::before{content:'✓ '}
+[data-ck][aria-pressed=true],[data-cpk][aria-pressed="true"].sub{background:linear-gradient(100deg,var(--green),var(--teal))!important;border-color:var(--green)!important;color:#fff!important}[data-ck][aria-pressed=true]::before{content:'✓ '}
 .cvCoach{display:flex;align-items:center;gap:14px;margin:14px 16px 0;padding:12px 14px;border-radius:18px;text-decoration:none;color:#083a62;background:linear-gradient(120deg,#fff,#dff2fc 45%,#b4def4)}.cvCoach img{border-radius:13px;flex:none}.cvCoach span{flex:1}.cvCoach b{display:block;font-size:18px;line-height:1.4}.cvCoach small{display:block;font-size:13px;color:#33566f}.cvCoach em{font-style:normal;font-size:26px}.u2ad .cvCoach{margin:8px 0 0}@media(min-width:1000px){#vHome .cvCoach{margin:0}}
 .u2tiles span{display:block;font-size:11px;color:var(--mute)}.u2tiles b{font-size:22px;color:var(--green);line-height:1.3}.u2tiles b small{font-size:12px}
 .u2road{padding:4px 16px 0}
@@ -1793,7 +1793,7 @@ const U2T=[
  ['#u2Ring','講師としての歩み','項目をクリアするたびに 金色のリングが伸びていきます 100%で認定講師です'],
  ['#u2Tiles','あなたの数字','チームの順位 今月の契約 クリアした項目の数です タップすると くわしく見られます'],
  ['#nav [data-v="vLearn"]','道のり','学びの章と実践が タブで分かれています 初級編の完コピのあとは 2つを同時に進めます リアルセミナーの開催もここで記録します'],
- ['#u2Plus','報告と申し込み','契約の報告 予定の申請 動画の申し込み 週の報告は ぜんぶこの「＋」からできます'],
+ ['#u2Plus','報告と申し込み','日報 契約の報告 法人アポイントの報告 予定の申請 動画の申し込みは ぜんぶこの「＋」からできます'],
  ['#nav [data-v="vScore"]','成績','チームの順位と 一つ上まで あと何件かが分かります Statesman は仲間の推移も比べられます'],
  ['#nav [data-v="vMe"]','わたし','プロフィールや資格の記録です このガイドも ここから何度でも見られます']
 ];
@@ -2898,7 +2898,7 @@ function u2ElPerson(p){const B=p.b||{},D=p.d||{},sd=v=>{const m=String(v||'').ma
  ${EL_CO.map((c,k)=>{const ids=c.ch.map((_,i)=>`e${k+1}_${i+1}`),any=ids.some(x=>elPass(x,B)||D['w:'+x]);return `<details ${any&&!elDone(k,B)?'open':''} style="margin-top:16px"><summary style="display:flex;align-items:center;gap:14px;cursor:pointer;list-style:none">${elRing(k,B,{px:64})}<span><b style="font-size:17px;display:block">${esc(c.n)}</b><span class="small">${ids.filter(x=>elPass(x,B)).length} / ${ids.length}章 修了${B[`e${k+1}_9`]!=null?'　まとめテスト '+B[`e${k+1}_9`]+'/20':''}　押すと章ごとに見られます</span></span></summary><div style="margin-top:8px">${ids.map((x,i)=>{const d=elPass(x,B),w=!!D['w:'+x];return `<div class="elch ${d?'d':w?'w':''}"><i>${d?'✓':i+1}</i><span>${esc(c.ch[i][0])}</span><small>${d?`テスト ${B[x]}/3　${sd(D[x])}`:B[x]!=null?`テスト ${B[x]}/3 まだ合格していません`:w?'動画は '+sd(D['w:'+x])+' に見終わり':'まだ'}</small></div>`}).join('')}${(()=>{const f=`e${k+1}_9`,v=B[f],d=elPass(f,B);return `<div class="elch ${d?'d':''}"><i>${d?'✓':'20'}</i><span><b>まとめテスト</b></span><small>${v==null?'まだ':`${v}/20　${d?sd(D[f]):'まだ合格していません'}`}</small></div>`})()}</div></details>`}).join('')}`,`<button class="sub" id="elBk">一覧にもどる</button>`,null,true);$('elBk').onclick=u2ElDraw}
 
 function u2AdmTool(t){const k=u2Key(),g=GS();
- if(t==='el')return u2ElAdmin(); if(t==='elo')return elHome(0); if(t==='inq')return u2InqAdmin(); if(t==='mt')return u2MtAdmin(); if(t==='ct')return u2CtAdmin(); if(t==='tl')return u2TlOpen(); if(t==='perm')return u2PermAdmin(); if(t==='lib')return u2Lib(); if(t==='score'){goView('vScore');return}
+ if(t==='el')return u2ElAdmin(); if(t==='elo')return elHome(0); if(t==='inq')return u2InqAdmin(); if(t==='mt')return u2MtAdmin(); if(t==='ct')return u2CtAdmin(); if(t==='cp')return u2CpAdmin(); if(t==='tl')return u2TlOpen(); if(t==='perm')return u2PermAdmin(); if(t==='lib')return u2Lib(); if(t==='score'){goView('vScore');return}
  if(t==='lect'){S.ownView='lect';save();render();goView('vHome');toast('講師と同じ画面にしました 上の「管理ホームに戻る」で戻れます');return}
  if(!g||!k){toast('管理の合言葉を確かめてください');return}
  const run=d=>{const tabs={ppl:1,req:1,cal:1,voice:1,sum:1,sc:1};if(tabs[t]){adminView(k,d,t);return}adminView(k,d,'sum');setTimeout(()=>{const b=$(t);if(b)b.click();else toast('ひらけませんでした')},120)};
@@ -2906,7 +2906,7 @@ function u2AdmTool(t){const k=u2Key(),g=GS();
  over('管理','<p class="small" style="margin-top:20px;text-align:center">読み込んでいます…</p>','',null,true);
  g.withSuccessHandler(d=>{U2ADD=d;U2ADDT=Date.now();run(d)}).withFailureHandler(()=>{closeO();toast('読み込めませんでした')}).aqAdmin(k)}
 const U2AM=[
- ['el','eラーニングの進み','全員の円のたまり方と 止まっている人','◔'],['elo','eラーニングをひらく','全部の動画とテスト 発表にも','▷'],['inq','お問い合わせ','外から届いた連絡と返信の進み','✉'],['ppl','講師の進み具合','一人ずつの段階と止まっている人','👥'],['req','確認待ち・認定','面談済み 完コピ認定 契約の確認','✔'],['mt','面談の予約','講師からの予約に日時を返す','📅'],['ct','契約書の依頼','適用開始日を決めて契約書を作る','✍'],
+ ['el','eラーニングの進み','全員の円のたまり方と 止まっている人','◔'],['elo','eラーニングをひらく','全部の動画とテスト 発表にも','▷'],['inq','お問い合わせ','外から届いた連絡と返信の進み','✉'],['ppl','講師の進み具合','一人ずつの段階と止まっている人','👥'],['req','確認待ち・認定','面談済み 完コピ認定 契約の確認','✔'],['mt','面談の予約','講師からの予約に日時を返す','📅'],['ct','契約書の依頼','適用開始日を決めて契約書を作る','✍'],['cp','法人アポイント','会社との商談に担当と返事を入れる','🏢'],
  ['u2VsBtn','完コピ動画のチェック','提出された動画を見て認定','🎬'],['u2AtBtn','出欠管理','予定を入れる 出欠を見る','✋'],['cal','予定の承認','申請された予定とカレンダー','🗓'],
  ['u2NtBtn','講師への連絡','お知らせを出す','📣'],['u2FdBtn','継続配信','動画とボイスを届ける','🎧'],['u2DrBtn','今日の日報','全員の日報とコメント','📝'],
  ['score','成績','チームと全員の実績','📊'],['u2AnBtn','成績分析','全員の月別の数字','📈'],['u2GdBtn','ガーディアンの手続き','入社手続きの進み','🛡'],
@@ -2914,7 +2914,7 @@ const U2AM=[
  ['lib','教材をひらく','5つの講座と 元の動画 ボイス','▶'],['lect','講師の画面で見る','講師と同じ画面を確かめる','📱']];
 function u2OwnHome(){const v=$('vHome');if(!v)return;const k=u2Key(),D=(U2DASH&&U2DASH.d)||{},q=x=>x==null?'—':x;
  const now=new Date(),dt=`${now.getMonth()+1}月${now.getDate()}日（${WD[now.getDay()]}）`;
- const todo=[['ct',D.cq,'契約書の依頼が 届いています'],['ct',D.cs,'契約書を Acrobatで まだ送っていません'],['inq',D.inq,'お問い合わせに 対応が残っています'],['mt',D.mt,'面談の予約に 返事をしていません'],['u2VsBtn',D.vs,'完コピ動画が 確認を待っています'],['cal',D.ev,'予定の申請が 届いています'],['voice',D.voice,'みんなの声が 届いています']].filter(x=>x[1]>0);
+ const todo=[['cp',D.cp,'法人アポイントの報告が 届いています'],['ct',D.cq,'契約書の依頼が 届いています'],['ct',D.cs,'契約書を Acrobatで まだ送っていません'],['inq',D.inq,'お問い合わせに 対応が残っています'],['mt',D.mt,'面談の予約に 返事をしていません'],['u2VsBtn',D.vs,'完コピ動画が 確認を待っています'],['cal',D.ev,'予定の申請が 届いています'],['voice',D.voice,'みんなの声が 届いています']].filter(x=>x[1]>0);
  const lib=STAGES.map((st,ci)=>{const ids=PATH.filter(p=>p[0]===ci).map(p=>p[1]).filter(id=>MEDIA[id]||QZ[id]);if(!ids.length)return '';
   return `<div class="u2libc u2c${ci%10}"><div class="u2libh"><span>${esc(st[0])}</span><b>${esc(st[1])}</b></div>${ids.map(id=>{const m=MEDIA[id];return `<button class="u2libi" data-lib="${id}" data-open="${id}"><i>${m?(m[0]!=='ボイス'?'▶':'♪'):'問'}</i><span><b>${esc(m?m[2]:QZ[id].t)}</b><small>${esc(m?(m[0]?m[0]+' ':'')+m[1]+(m[3]?'  約'+m[3]+'分':''):QZ[id].n+'問')}</small></span></button>`}).join('')}</div>`}).join('');
  v.innerHTML=`<div class="u2ad">
@@ -3110,6 +3110,76 @@ function u2CtAdmin(){const k=u2Key(),g=GS();if(!k||!g){toast('管理の合言葉
   g.withSuccessHandler(r=>{if(!r||!r.ok){er.textContent=(r&&r.msg)||'記録できませんでした';b.disabled=false;return}toast('送付を記録しました');redo()}).withFailureHandler(()=>{er.textContent='通信がうまくいきませんでした';b.disabled=false}).aqAdminCtSent(k,sr)});
  O().querySelectorAll('[data-ctx]').forEach(b=>b.onclick=()=>{const sr=b.dataset.ctx;if(!b.dataset.ok){b.dataset.ok=1;b.textContent='本当に取り消す（もう一度押す）';return}b.disabled=true;
   g.withSuccessHandler(r=>{if(!r||!r.ok){toast((r&&r.msg)||'取り消せませんでした');b.disabled=false;return}toast('依頼を取り消しました');redo()}).withFailureHandler(()=>{toast('通信がうまくいきませんでした');b.disabled=false}).aqAdminCtCancel(k,sr)});
+}
+
+/* ===================== 法人アポイントの報告（中心メンバーで対応する） 2027/1/2 ===================== */
+let U2CP=null,U2CPA=null,U2CPD=null,U2CPTO=[];
+const CP_KIND=[['アポイントが入った','会う日時が決まっている'],['契約の話が出ている','日時はまだ決まっていない']],CP_SIZE=['19名まで','20〜50名','51〜100名','101名以上','まだ分からない'],CP_TALK=['社員への金融教育','法人での積立や運用','まだ決まっていない'],CP_FORM=['会って','オンライン','未定'];
+const cpIc='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5l9-2v18M13 9h7v12M2 21h20M7.5 8h2M7.5 12h2M7.5 16h2M16.5 13h.01M16.5 17h.01"/></svg>';
+const cpTag=s=>`<span class="tag" style="${s==='新着'?'background:#b0413a;color:#fff':s==='対応中'?'background:linear-gradient(90deg,#f0d48a,#e3c06a);color:#3a2b08':'background:var(--mint);color:var(--green)'}">${esc(s)}</span>`;
+const cpInfo=x=>`<p class="small" style="margin-top:8px;line-height:1.9">${[['状況',x.kind],['お相手',x.who],['従業員',x.size],['話の内容',x.talk],['形式',x.fm]].filter(a=>a[1]).map(a=>`${a[0]}  <b style="color:#12302e">${esc(a[1])}</b>`).join('<br>')}</p>${x.memo?`<p class="small" style="margin-top:4px;white-space:pre-wrap">メモ  ${esc(x.memo)}</p>`:''}`;
+const cpIn='width:100%;min-height:48px;margin-top:6px;padding:8px 14px;border:2px solid var(--line);border-radius:12px;font-size:16px;background:#fff';
+const cpH=(t,o)=>`<h3 style="margin-top:18px">${t}${o?'<span class="small" style="font-weight:500;margin-left:8px">なくても可</span>':''}</h3>`;
+const _u2SheetCp=u2Sheet;u2Sheet=function(){_u2SheetCp();const a=O().querySelector('.u2sheet [data-u2="deal"]');if(a)a.insertAdjacentHTML('afterend',`<button data-u2="cp"><span class="ic">${cpIc}</span><span style="flex:1"><b>法人アポイントを報告する</b><small>会社との商談や契約の話 中心メンバーで対応</small></span></button>`)};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-u2="cp"]');if(!b)return;e.preventDefault();e.stopPropagation();closeO();if(isOwner()&&u2OwnOn())u2CpAdmin();else{U2CP=null;U2CPD={kind:'',co:'',who:'',size:'',talk:[],dv:'',tv:'',fm:'',memo:''};u2CpOpen()}},true);
+function u2CpLoad(){const g=GS(),P=S.prof||{};if(!g||!P.mail){U2CP=[];return}
+ const put=L=>{U2CP=L;const b=$('cpMine');if(b)b.innerHTML=u2CpMine()};
+ g.withSuccessHandler(r=>put(r&&r.ok?r.list:[])).withFailureHandler(()=>put([])).aqCpMine({n:S.name,m:P.mail})}
+function u2CpMine(){const L=U2CP||[];if(!L.length)return '';
+ return `<h3 style="margin-top:22px">これまでの報告</h3>${L.map(x=>`<div class="card" style="margin-top:10px;padding:16px"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${cpTag(x.st==='新着'?'竹田に届いています':x.st)}<span class="small">${esc(x.at)} に報告</span></div><p style="margin-top:8px;font-size:18px;font-weight:900;color:var(--gt)">${esc(x.co)}</p>${x.d?`<p style="font-weight:700">${esc(mtShow(x.d))}  ${esc(x.fm)}</p>`:`<p class="small">${esc(x.kind)}</p>`}${x.tan?`<p class="small" style="margin-top:6px">担当  <b style="color:#12302e">${esc(x.tan)}</b></p>`:''}${x.msg?`<div style="margin-top:8px;padding-left:12px;border-left:4px solid #d3a94c"><span class="small" style="font-size:12px">竹田から</span><p style="font-size:15px;white-space:pre-wrap;margin-top:2px">${esc(x.msg)}</p></div>`:''}</div>`).join('')}`}
+function u2CpOpen(){const D=U2CPD,P=S.prof||{},t0=new Date(),mn=`${t0.getFullYear()}-${String(t0.getMonth()+1).padStart(2,'0')}-${String(t0.getDate()).padStart(2,'0')}`;
+ const seg=(k,L,c)=>`<div class="seg" style="grid-template-columns:repeat(${c},1fr);margin-top:6px">${L.map(v=>`<button aria-pressed="${Array.isArray(D[k])?D[k].includes(v):D[k]===v}" data-cpk="${k}" data-v="${v}" style="font-size:14px;min-height:46px">${v}</button>`).join('')}</div>`;
+ over('法人アポイント',`<span class="tag">法人アポイント</span><h2 style="margin-top:8px">法人アポイントを報告する</h2><p style="margin-top:8px;font-size:15px;line-height:1.8">会社とのアポイントや 法人契約の話が出たら ここから知らせてください 竹田と中心メンバーが 一緒に対応します</p>
+ <div class="card" style="margin-top:14px">
+ <h3>どちらの報告ですか</h3><div style="display:grid;gap:6px;margin-top:6px">${CP_KIND.map(([v,s])=>`<button class="sub" aria-pressed="${D.kind===v}" data-cpk="kind" data-v="${v}" style="min-height:54px;line-height:1.4">${v}<small style="display:block;font-weight:500;font-size:13px;opacity:.85">${s}</small></button>`).join('')}</div>
+ ${cpH('会社名')}<input type="text" id="cpCo" maxlength="60" value="${esc(D.co)}" placeholder="例 株式会社〇〇" style="${cpIn}">
+ <h3 style="margin-top:18px">アポイントの日時<span class="small" id="cpOp" ${D.kind==='契約の話が出ている'?'':'hidden'} style="font-weight:500;margin-left:8px">なくても可</span></h3><div style="display:grid;grid-template-columns:1.3fr 1fr;gap:8px"><input type="date" id="cpDv" min="${mn}" value="${esc(D.dv)}" aria-label="日付" style="${cpIn}"><select id="cpTv" aria-label="時間" style="${cpIn}"><option value="">時間</option>${MT_TIMES.map(t=>`<option ${t===D.tv?'selected':''}>${t}</option>`).join('')}</select></div>
+ ${seg('fm',CP_FORM,3)}
+ ${cpH('お相手のお名前と役職',1)}<input type="text" id="cpWho" maxlength="60" value="${esc(D.who)}" placeholder="例 代表取締役 〇〇様" style="${cpIn}">
+ ${cpH('従業員の人数',1)}${seg('size',CP_SIZE,2)}
+ ${cpH('話の内容',1)}<div style="display:grid;gap:6px;margin-top:6px">${CP_TALK.map(v=>`<button class="sub" aria-pressed="${D.talk.includes(v)}" data-cpk="talk" data-v="${v}" style="min-height:46px">${v}</button>`).join('')}</div>
+ ${cpH('竹田に伝えたいこと',1)}<textarea id="cpMe" rows="3" maxlength="500" placeholder="例 知人の紹介です 社員の定着に悩んでいるそうです" style="${cpIn}">${esc(D.memo)}</textarea>
+ <p class="small" style="margin-top:10px">この報告は タイムラインには流れません 竹田と 法人対応の中心メンバーだけに届きます</p>
+ <p class="er" id="cpE" role="alert"></p><button class="main gold" id="cpGo" style="margin-top:8px">竹田に報告する</button></div><div id="cpMine">${u2CpMine()}</div>`,`<button class="sub" id="oC">とじる</button>`,null,true);
+ $('oC').onclick=closeO;
+ const keep=()=>{D.co=$('cpCo').value;D.who=$('cpWho').value;D.memo=$('cpMe').value;D.dv=$('cpDv').value;D.tv=$('cpTv').value};
+ O().querySelectorAll('[data-cpk]').forEach(b=>b.onclick=()=>{keep();const k=b.dataset.cpk,v=b.dataset.v;if(k==='talk'){const U='まだ決まっていない';D.talk=D.talk.includes(v)?D.talk.filter(x=>x!==v):v===U?[U]:D.talk.filter(x=>x!==U).concat(v)}else D[k]=D[k]===v?'':v;O().querySelectorAll(`[data-cpk="${k}"]`).forEach(z=>z.setAttribute('aria-pressed',k==='talk'?D.talk.includes(z.dataset.v):D[k]===z.dataset.v));$('cpOp').hidden=D.kind!=='契約の話が出ている'});
+ if(U2CP===null)u2CpLoad();
+ $('cpGo').onclick=()=>{keep();const er=$('cpE'),b=$('cpGo'),T='竹田に報告する';er.textContent='';
+  if(!D.kind){er.textContent='どちらの報告かを選んでください';return}
+  if(!D.co.trim()){er.textContent='会社名を入れてください';return}
+  if(!!D.dv!==!!D.tv){er.textContent='日付と時間を両方選んでください';return}
+  if(D.kind==='アポイントが入った'&&!D.dv){er.textContent='アポイントの日時を選んでください';return}
+  const g=GS();if(!g){er.textContent='ウェブアプリ版から報告してください';return}
+  if(!P.mail){er.textContent='先に講師登録を済ませてください';return}
+  b.disabled=true;b.textContent='送っています…';
+  g.withSuccessHandler(r=>{if(!r||!r.ok){er.textContent=(r&&r.msg)||'送れませんでした';b.disabled=false;b.textContent=T;return}
+   over('法人アポイント',`<div style="text-align:center;padding:40px 6px 10px"><div style="width:76px;height:76px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f0d48a,#c9a24a);color:#12302e;font-size:36px;font-weight:900">✓</div><h2 style="margin-top:18px">竹田に届きました</h2><p style="margin-top:12px;line-height:1.9">${esc(D.co.trim())} の件は 竹田と中心メンバーで対応します 担当や進め方が決まると メールとこの画面でお知らせします</p></div>`,`<button class="main" id="cpL">報告した内容を見る</button><button class="sub" id="oC" style="margin-top:8px">とじる</button>`,null,true);
+   U2CPD={kind:'',co:'',who:'',size:'',talk:[],dv:'',tv:'',fm:'',memo:''};U2CP=null;$('oC').onclick=closeO;
+   $('cpL').onclick=()=>{const g2=GS();$('cpL').disabled=true;g2.withSuccessHandler(q=>{U2CP=q&&q.ok?q.list:[];u2CpOpen();$('cpMine').scrollIntoView({block:'start'})}).withFailureHandler(()=>{toast('読み込めませんでした');$('cpL').disabled=false}).aqCpMine({n:S.name,m:P.mail})}})
+   .withFailureHandler(()=>{er.textContent='通信がうまくいきませんでした もう一度押してください';b.disabled=false;b.textContent=T}).aqCpReq({n:S.name,m:P.mail,kind:D.kind,co:D.co.trim(),who:D.who.trim(),size:D.size,talk:D.talk,d:mtFmt(D.dv,D.tv),fm:D.fm,memo:D.memo.trim()})};
+}
+/* 竹田さん用：法人アポイントの一覧と対応 */
+function u2CpAdmin(){const k=u2Key(),g=GS();if(!k||!g){toast('管理の合言葉を確かめてください');return}
+ if(!U2CPA){over('法人アポイント','<p class="small" style="margin-top:20px;text-align:center">読み込んでいます…</p>','',null,true);
+  g.withSuccessHandler(r=>{if(!r||!r.ok){toast('読み込めませんでした');closeO();return}U2CPA=r.list;U2CPTO=r.to||[];u2CpAdmin()}).withFailureHandler(()=>{toast('読み込めませんでした');closeO()}).aqAdminCp(k);return}
+ const op=U2CPA.filter(x=>x.st==='新着'||x.st==='対応中'),fin=U2CPA.filter(x=>x.st!=='新着'&&x.st!=='対応中');
+ const card=x=>`<div class="card" data-cpc="${esc(x.id)}" style="margin-top:12px;padding:16px;${x.st==='新着'?'border:2px solid #e2c06a':''}"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${cpTag(x.st)}<b>${esc(x.n)}</b><span class="small">${esc(x.at)} 受付</span></div>
+  <p style="margin-top:8px;font-size:20px;font-weight:900;color:var(--gt)">${esc(x.co)}</p>${x.d?`<p style="font-size:17px;font-weight:800">${esc(mtShow(x.d))}</p>`:''}${cpInfo(x)}<p class="small" style="margin-top:4px">${esc(x.m)}</p>
+  <p style="margin-top:14px;font-weight:800">対応の状況</p><div class="seg" style="grid-template-columns:repeat(4,1fr);margin-top:6px">${['新着','対応中','完了','見送り'].map(v=>`<button aria-pressed="${x.st===v}" data-cps="${v}" style="font-size:14px">${v}</button>`).join('')}</div>
+  <p style="margin-top:12px;font-weight:800">担当</p><input type="text" data-cpt maxlength="40" value="${esc(x.tan)}" placeholder="例 竹田と〇〇" style="${cpIn}">
+  <p style="margin-top:12px;font-weight:800">${esc(x.n)}さんへの返事</p><textarea data-cpm rows="3" maxlength="400" placeholder="例 当日は私も同席します 事前に資料を送ります" style="${cpIn}">${esc(x.msg)}</textarea>
+  <p class="small" style="margin-top:6px">担当か返事を入れて保存すると ${esc(x.n)}さんにメールで届きます</p><p class="er" data-cpe role="alert"></p><button class="main gold" data-cpg style="margin-top:6px">保存する</button></div>`;
+ over('法人アポイント',`<span class="tag">管理</span><h2 style="margin-top:8px">法人アポイント</h2><p class="small" style="margin-top:6px;line-height:1.7">講師から届いた 会社とのアポイントと 法人契約の話です</p>
+ ${op.length?op.map(card).join(''):'<div class="card" style="margin-top:14px"><p>対応中の報告はありません</p></div>'}
+ <div class="card" style="margin-top:18px"><h3>届いたときに メールで知らせる中心メンバー</h3><p class="small" style="margin-top:4px;line-height:1.7">竹田さんには いつも届きます ほかの方にも知らせるときは 講師登録のお名前を 1行に1人ずつ入れてください</p><textarea id="cpTo" rows="3" placeholder="例 山田 太郎" style="${cpIn}">${esc(U2CPTO.join('\n'))}</textarea><p class="er" id="cpToE" role="alert"></p><button class="sub" id="cpToG" style="margin-top:6px">メンバーを保存する</button></div>
+ ${fin.length?`<h3 style="margin-top:18px">これまで</h3>${fin.map(x=>`<details class="card" style="margin-top:8px;padding:12px 16px"><summary style="cursor:pointer"><b>${esc(x.co)}</b>  <span class="small">${esc(x.st)}  ${esc(x.n)}  ${esc(x.at.slice(0,10))}</span></summary>${x.d?`<p style="margin-top:6px;font-weight:700">${esc(mtShow(x.d))}</p>`:''}${cpInfo(x)}${x.tan?`<p class="small">担当  ${esc(x.tan)}</p>`:''}<button class="sub" data-cpr="${esc(x.id)}" style="margin-top:8px;min-height:40px;font-size:13px">対応中に戻す</button></details>`).join('')}`:''}`,`<button class="sub" id="oC">とじる</button>`,null,true);
+ $('oC').onclick=()=>{U2CPA=null;U2DASHT=0;closeO();if($('vHome').classList.contains('on'))renderHome()};
+ const send=(p,er,b,T)=>{b.disabled=true;g.withSuccessHandler(r=>{if(!r||!r.ok){if(er)er.textContent=(r&&r.msg)||'保存できませんでした';b.disabled=false;return}toast(r.sent?'保存して 本人にメールで知らせました':'保存しました');const x=U2CPA.find(z=>z.id===p.id);Object.assign(x,{st:p.st,tan:p.tan,msg:p.msg});U2DASHT=0;const c=O().querySelector('.scr'),y=c?c.scrollTop:0;u2CpAdmin();const c2=O().querySelector('.scr');if(c2)c2.scrollTop=y}).withFailureHandler(()=>{if(er)er.textContent='通信がうまくいきませんでした';b.disabled=false}).aqAdminCpSet(k,p)};
+ O().querySelectorAll('[data-cpc]').forEach(c=>{let st=U2CPA.find(x=>x.id===c.dataset.cpc).st;c.querySelectorAll('[data-cps]').forEach(b=>b.onclick=()=>{st=b.dataset.cps;c.querySelectorAll('[data-cps]').forEach(z=>z.setAttribute('aria-pressed',z===b))});
+  c.querySelector('[data-cpg]').onclick=e=>{const t=c.querySelector('[data-cpt]').value.trim(),m=c.querySelector('[data-cpm]').value.trim();send({id:c.dataset.cpc,st:st==='新着'&&(t||m)?'対応中':st,tan:t,msg:m},c.querySelector('[data-cpe]'),e.target)}});
+ O().querySelectorAll('[data-cpr]').forEach(b=>b.onclick=()=>{const x=U2CPA.find(z=>z.id===b.dataset.cpr);send({id:x.id,st:'対応中',tan:x.tan,msg:x.msg},null,b)});
+ $('cpToG').onclick=()=>{const b=$('cpToG'),er=$('cpToE');er.textContent='';b.disabled=true;g.withSuccessHandler(r=>{b.disabled=false;if(!r||!r.ok){er.textContent=(r&&r.msg)||'保存できませんでした';return}U2CPTO=r.to;$('cpTo').value=r.to.join('\n');toast('メンバーを保存しました')}).withFailureHandler(()=>{b.disabled=false;er.textContent='通信がうまくいきませんでした'}).aqAdminCpTo(k,$('cpTo').value.split('\n'))};
 }
 
 /* ===================== 署名のしかた（吹き出しで案内） ===================== */
