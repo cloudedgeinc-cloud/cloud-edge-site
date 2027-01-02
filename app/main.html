@@ -1134,7 +1134,7 @@ function openContract(){
   if(ctm===null)return `<p class="small" style="margin-top:14px">契約書の状況を確かめています…</p>`;
   const cur=ctm.find(x=>x.st!=='締結ずみ'),last=ctm.find(x=>x.st==='締結ずみ');
   const flow=`<div class="card"><h3>契約の流れ</h3><p class="small" style="margin-top:6px;line-height:1.9">1 このアプリから 竹田に契約書を依頼します<br>2 竹田が 契約の効力が始まる日（適用開始日）を決めて あなた専用の契約書を作ります<br>3 Adobe Acrobat Sign から 署名のお願いのメールが届きます 内容を確かめて電子署名してください 署名した日が 締結日として自動で入ります<br>4 竹田が署名すると 署名ずみの契約書PDFが双方にメールで届き このアプリが自動で先へ進みます</p></div>
-  <div class="card"><h3>主な内容</h3><p class="small" style="margin-top:6px;line-height:1.9">・教材 資料 動画は 契約した活動の中だけで使い 外へ出さない<br>・お客様や講師の引き抜きはしない（契約終了後2年まで）<br>・報酬は 毎月の支払明細のとおり<br>・継続報酬は お客様の管理を続けることが前提<br>・法人で結ぶ場合は 代表者も同じ約束を負う</p></div>`;
+  <div class="card"><h3>主な内容</h3><p class="small" style="margin-top:6px;line-height:1.9">・教材 資料 動画は 契約した活動の中だけで使い 外へ出さない<br>・お客様や講師の引き抜きはしない（契約終了後2年まで）<br>・報酬は 毎月の支払明細のとおり<br>・継続報酬は お客様の管理を続けることが前提<br>・法人で結ぶ場合は 代表者も同じ約束を負う<br>・自分が育てた下の講師や代理店にも 同じ約束の書面を結んでもらい その違反にも責任を持つ</p></div>`;
   const done=last?`<div class="gcard" style="margin-top:14px;padding:16px"><span class="tag">締結ずみ</span><p style="margin-top:8px;font-size:15px;line-height:1.8">締結日 ${esc(last.signed||'—')}<br>適用開始日 ${esc(last.date||'—')}</p></div>`:'';
   if(cur){const made=cur.st!=='依頼中';
    return `<div class="gcard" style="margin-top:14px;padding:16px"><span class="tag">${made?'契約書ができました':'竹田に依頼ずみ'}</span><p style="margin-top:8px;font-size:15px;line-height:1.8">${esc(cur.kind)}  ${esc(cur.form)}<br>${made?`適用開始日 <b>${esc(cur.date)}</b>`:'受付 '+esc(cur.at)}</p>
