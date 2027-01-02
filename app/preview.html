@@ -2602,7 +2602,7 @@ function u2UpAuto(){const P=S.prof||{};if(S.done.contract||S.direct!=null||S.dir
 function u2UpNote(){if(S.upNote!==1||!S.upline||O().querySelector('.over'))return;
  over('業務委託契約について',`<span class="tag">竹田との契約は不要です</span><h2 style="margin-top:8px">${esc(S.upline)}さんと 契約を結んでください</h2>
  <p style="margin-top:10px;line-height:1.8">講師登録で 直の上位代理店を ${esc(S.upline)}さん と登録しました 上位代理店の下で活動する方は 竹田との業務委託契約は不要です このアプリの契約ステップは 自動で済みになります</p>
- <div class="gcard" style="margin-top:14px;padding:16px"><p style="font-size:15px;line-height:1.8">${esc(S.upline)}さんにご連絡のうえ おふたりの間で業務委託契約を結んでください</p></div>
+ <div class="gcard" style="margin-top:14px;padding:16px"><p style="font-size:15px;line-height:1.8">${esc(S.upline)}さんにご連絡のうえ おふたりの間で業務委託契約を結んでください<br>契約書は 本部が用意した ひな形をお使いください</p></div>
  <p class="small" style="margin-top:12px">上位代理店の登録がまちがっていたときや 竹田と直接お取引する場合は ホームの道のりの「業務委託契約」から変えられます</p>`,`<button class="main" id="upOk">わかりました</button>`,null,true);
  $('upOk').onclick=()=>{S.upNote=2;save1();closeO()}}
 const _render14=render;render=function(){u2UpAuto();const r=_render14.apply(this,arguments);setTimeout(u2UpNote,600);return r};
