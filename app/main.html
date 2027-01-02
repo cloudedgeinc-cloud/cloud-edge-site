@@ -3389,7 +3389,7 @@ const _renderHomeEl=renderHome;renderHome=function(){_renderHomeEl();const nx=$(
 (function(){const st=document.createElement('style');st.textContent=['#a50f28','#3f434b','#8a6d1c','#7a0014','#26221a'].map((c,i)=>`.u2c${i+2}.u2c${i+2}{--c:${c};--cb:#fff}`).join('')+[2,3,4,5,6].map(i=>`.u2next.u2c${i}.u2c${i}{background:#fff}`).join('');document.head.appendChild(st)})();
 
 /* ===================== 竹田と直接契約する方へ：業務委託契約のお願い（台帳の「直の代理店」に印があり 契約がまだの方だけ） ===================== */
-if(/^FALSE/i.test(String(S.done.contract||''))){delete S.done.contract;save1()}
+{let c=0;for(const k in S.done)if(/^FALSE/i.test(String(S.done[k]))){delete S.done[k];c=1}if(c)save1()}
 let U2CTM=null,u2CtBusy=0;
 function u2CtSet(r){const v=String((r.st||{}).contract||'').trim(),need=r.direct&&(!v||/^(false|0|-|ー)$/i.test(v))?1:0;if((S.ctNeed||0)!==need){S.ctNeed=need;save1()}if(need)u2CtLoad();else if($('u2CtCard'))$('u2CtCard').remove()}
 function u2CtLoad(){const g=GS(),P=S.prof||{};if(!g||!S.name||!P.mail||u2CtBusy)return;u2CtBusy=1;const end=L=>{u2CtBusy=0;U2CTM=L;u2CtCard();setTimeout(u2CtPop,800)};
