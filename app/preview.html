@@ -538,13 +538,14 @@ const xpOf=()=>{let x=0;
  for(const k in QZ){const b=S.best[k]||0;x+=b*PERQ;if(b>=QZ[k].pass)x+=QZ[k].xp}
  if(S.lic)x+=LIC;x+=((S.study||[]).length+(+S.studyInit||0))*STUDY;x+=(+S.scXp||0);if(typeof isOwner==='function'&&isOwner())x=Math.max(x,need(99));return x};
 const isDone=id=>id==='contract'?(!!S.done.contract||(S.direct===0&&!!S.upline)):TASKS[id]?!!S.done[id]:QZ[id]?(S.best[id]||0)>=QZ[id].pass:(S.best[id]||0)>=(elIs(id)?elNeed(id):PASS);
-const GATE=()=>{if(typeof isOwner==='function'&&isOwner())return -1;const g=PATH.findIndex(p=>p[1]==='contract');return g>=0&&!isDone('contract')?g:-1};
+const ctPass=()=>S.direct===1&&!S.done.contract&&PATH.slice(PATH.findIndex(p=>p[1]==='contract')+1).some(p=>isDone(p[1]));
+const GATE=()=>{if((typeof isOwner==='function'&&isOwner())||ctPass())return -1;const g=PATH.findIndex(p=>p[1]==='contract');return g>=0&&!isDone('contract')?g:-1};
 var OWNER='竹田陽一';var OWNER_ALIAS=['竹田陽一','武田陽一','竹田洋一','武田洋一','たけだよういち','タケダヨウイチ'];var isOwnerName=n=>OWNER_ALIAS.includes(String(n||'').normalize('NFKC').replace(/[\s　]/g,''));var isOwner=()=>{try{return String(S.name||'').replace(/[\s　]/g,'')===OWNER&&!!S.owner}catch(e){return false}};
-const isOpen=i=>{if(isOwner())return true;const g=GATE();if(g>=0&&i>g)return false;return i===0||isDone(PATH[i-1][1])};
+const isOpen=i=>{if(isOwner())return true;const g=GATE();if(g>=0&&i>g)return false;return i===0||isDone(PATH[i-1][1])||(PATH[i-1][1]==='contract'&&ctPass())};
 const stageItems=s=>PATH.map((p,i)=>[p[1],i]).filter((_,i)=>PATH[i][0]===s);
 const stageOpen=s=>isOpen(PATH.findIndex(p=>p[0]===s));
 const stageDone=s=>stageItems(s).every(([id])=>isDone(id));
-const nextIdx=()=>PATH.findIndex(p=>!isDone(p[1]));
+const nextIdx=()=>{const s=ctPass();return PATH.findIndex(p=>!isDone(p[1])&&!(s&&p[1]==='contract'))};
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>{const d=new Date();return `${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()}`};
@@ -1134,7 +1135,7 @@ function openContract(){
   if(ctm===null)return `<p class="small" style="margin-top:14px">契約書の状況を確かめています…</p>`;
   const cur=ctm.find(x=>x.st!=='締結ずみ'),last=ctm.find(x=>x.st==='締結ずみ');
   const flow=`<div class="card"><h3>契約の流れ</h3><p class="small" style="margin-top:6px;line-height:1.9">1 このアプリから 竹田に契約書を依頼します<br>2 竹田が 契約の効力が始まる日（適用開始日）を決めて あなた専用の契約書を作ります<br>3 Adobe Acrobat Sign から 署名のお願いのメールが届きます 内容を確かめて電子署名してください 署名した日が 締結日として自動で入ります<br>4 竹田が署名すると 署名ずみの契約書PDFが双方にメールで届き このアプリが自動で先へ進みます</p></div>
-  <div class="card"><h3>主な内容</h3><p class="small" style="margin-top:6px;line-height:1.9">・教材 資料 動画は 契約した活動の中だけで使い 外へ出さない<br>・お客様や講師の引き抜きはしない（契約終了後2年まで）<br>・報酬は 毎月の支払明細のとおり<br>・継続報酬は お客様の管理を続けることが前提<br>・法人で結ぶ場合は 代表者も同じ約束を負う<br>・自分が育てた下の講師や代理店にも 同じ約束の書面を結んでもらい その違反にも責任を持つ</p></div>`;
+  <div class="card"><h3>主な内容</h3><p class="small" style="margin-top:6px;line-height:1.9">・教材 資料 動画は 契約した活動の中だけで使い 外へ出さない<br>・お客様や講師の引き抜きはしない（契約終了後2年まで）<br>・報酬は 毎月の支払明細のとおり<br>・継続報酬は お客様の管理を続けることが前提<br>・法人で結ぶ場合は 代表者も同じ約束を負う<br>・自分が育てた下の講師や代理店にも 同じ約束の書面を結んでもらい その違反にも責任を持つ<br>・契約中と終了後1年は 同業の他社で講師や代理店をしない（他社との取引が分かったときは 以後の報酬を止め 違約金の対象）</p></div>`;
   const done=last?`<div class="gcard" style="margin-top:14px;padding:16px"><span class="tag">締結ずみ</span><p style="margin-top:8px;font-size:15px;line-height:1.8">締結日 ${esc(last.signed||'—')}<br>適用開始日 ${esc(last.date||'—')}</p></div>`:'';
   if(cur){const made=cur.st!=='依頼中';
    return `<div class="gcard" style="margin-top:14px;padding:16px"><span class="tag">${made?'契約書ができました':'竹田に依頼ずみ'}</span><p style="margin-top:8px;font-size:15px;line-height:1.8">${esc(cur.kind)}  ${esc(cur.form)}<br>${made?`適用開始日 <b>${esc(cur.date)}</b>`:'受付 '+esc(cur.at)}</p>
@@ -1149,7 +1150,7 @@ function openContract(){
  };
  const draw=()=>{
   over(t.t,`<span class="tag">${esc(t.t)}</span><h2 style="margin-top:8px">${esc(t.t)}</h2>
-  <p style="margin-top:10px;line-height:1.8">竹田陽一（株式会社CLOUD EDGE）と直接お取引をする代理店の方は 先へ進む前に 竹田との業務委託基本契約を結びます この場合は「はい 直接」を選んでください</p><p style="margin-top:8px;line-height:1.8">上位の代理店がいらっしゃる方は 竹田との契約は不要です その上位代理店の方と 別途 業務委託契約を結んでいただきます 上位代理店の方にご連絡のうえ 契約を進めてください この場合は「いいえ 上位経由」を選んでください</p>
+  ${S.dirLock?'<p style="margin-top:10px;line-height:1.8">竹田陽一（株式会社CLOUD EDGE）と直接お取引をする代理店の方に 業務委託基本契約の締結をお願いしています 下の欄から 契約書を依頼してください</p>':`<p style="margin-top:10px;line-height:1.8">竹田陽一（株式会社CLOUD EDGE）と直接お取引をする代理店の方は 先へ進む前に 竹田との業務委託基本契約を結びます この場合は「はい 直接」を選んでください</p><p style="margin-top:8px;line-height:1.8">上位の代理店がいらっしゃる方は 竹田との契約は不要です その上位代理店の方と 別途 業務委託契約を結んでいただきます 上位代理店の方にご連絡のうえ 契約を進めてください この場合は「いいえ 上位経由」を選んでください</p>`}
   <div class="card"><h3>竹田と直接契約する代理店ですか</h3>${S.dirLock?`<p style="margin-top:8px;font-weight:700;color:var(--green)">直接契約の代理店として 登録されています</p>`:`<div class="seg">${[[1,'はい 直接'],[0,'いいえ 上位経由']].map(([v,l])=>`<button aria-pressed="${dir===v}" data-dir="${v}">${l}</button>`).join('')}</div><p class="small" style="margin-top:8px">個人から法人に切り替えた方も 法人として結び直します</p>`}</div>
   <div id="ctBox">${box()}</div><div id="ctTpl"></div>`,
   dir===1?`<button class="sub" id="ctDone">とじる</button>`:dir===0?`<button class="main" id="ctNext" ${up?'':'disabled'}>この上位代理店で 先へ進む</button>`:`<button class="sub" id="oC">とじる</button>`,null,true);
@@ -1324,11 +1325,12 @@ function sync(){
    else if(S.dirLock||(S.dirSent&&S.direct===1&&!sentDir)){S.dirLock=0;if(S.dirSent){S.direct=0;S.dirSent=0}save1();render()}
   }
   if(r&&Array.isArray(r.int)&&!S.intAt){const P2=S.prof||{};if(JSON.stringify(P2.int||[])!==JSON.stringify(r.int)){S.prof=Object.assign(P2,{int:r.int});save1()}}
-  if(r&&r.snap){let ch=0;const z=r.snap;for(const k in (z.done||{}))if(z.done[k]&&!S.done[k]){S.done[k]=z.done[k];ch=1}for(const k in (z.best||{})){const v=+z.best[k];if(!(S.best[k]>=v)){S.best[k]=v;ch=1}}(z.sems||[]).forEach(d=>{S.sems=S.sems||[];if(!S.sems.includes(d)){S.sems.push(d);ch=1}});for(const k in (z.gd||{}))if(z.gd[k]&&!(S.gd||{})[k]){S.gd=S.gd||{};S.gd[k]=z.gd[k];ch=1}if(ch){save1();render();toast('前の記録を取り込みました')}}
+  if(r&&r.snap){let ch=0;const z=r.snap;for(const k in (z.done||{}))if(z.done[k]&&!S.done[k]&&!/^FALSE/i.test(z.done[k])){S.done[k]=z.done[k];ch=1}for(const k in (z.best||{})){const v=+z.best[k];if(!(S.best[k]>=v)){S.best[k]=v;ch=1}}(z.sems||[]).forEach(d=>{S.sems=S.sems||[];if(!S.sems.includes(d)){S.sems.push(d);ch=1}});for(const k in (z.gd||{}))if(z.gd[k]&&!(S.gd||{})[k]){S.gd=S.gd||{};S.gd[k]=z.gd[k];ch=1}if(ch){save1();render();toast('前の記録を取り込みました')}}
   if(r&&r.md&&r.md!==S.mdt){S.mdt=r.md;save1();toast('竹田との面談日時が決まりました '+r.md)}
+  if(r&&r.found&&typeof u2CtSet==='function')u2CtSet(r);
   if(!r||!r.st)return;let ch=[];
   if(r.st.buy&&!S.done.beg_buy){['beg_buy','mid_buy'].forEach(k=>{if(!S.done[k])S.done[k]=today()+' 購入確認'});ch.push('資料の購入')}
-  CERT.forEach(id=>{if(r.st[id]&&!S.done[id]){S.done[id]=r.st[id]+(CSUF[id]||' 認定');ch.push(TASKS[id].t)}});
+  CERT.forEach(id=>{if(r.st[id]&&!/^FALSE/i.test(r.st[id])&&!S.done[id]){S.done[id]=r.st[id]+(CSUF[id]||' 認定');ch.push(TASKS[id].t)}});
   if(ch.length){save1();render();toast(ch.join(' と ')+' が記録されました')}
  }).withFailureHandler(()=>{}).aqSync({n:S.name,m:P.mail,xp:x,lv:levelOf(x),now:nowStep(),done,tests,si:20+stageIdx(),dir:sentDir,up:sentUp,snap:JSON.stringify({done:S.done,best:S.best,sems:S.sems||[],gd:S.gd||{}}),sum:(()=>{try{return typeof u2Sum==='function'?JSON.stringify(u2Sum()):''}catch(e){return ''}})()});
 }
@@ -3385,6 +3387,35 @@ const _renderHomeEl=renderHome;renderHome=function(){_renderHomeEl();const nx=$(
  if(p&&p.matches('p.small'))p.remove();h.remove();if(g)g.remove();if(sg)sg.remove();if(b)b.classList.add('elred')};
 /* 講座の段は 白地に 講座と同じはっきりした色 */
 (function(){const st=document.createElement('style');st.textContent=['#a50f28','#3f434b','#8a6d1c','#7a0014','#26221a'].map((c,i)=>`.u2c${i+2}.u2c${i+2}{--c:${c};--cb:#fff}`).join('')+[2,3,4,5,6].map(i=>`.u2next.u2c${i}.u2c${i}{background:#fff}`).join('');document.head.appendChild(st)})();
+
+/* ===================== 竹田と直接契約する方へ：業務委託契約のお願い（台帳の「直の代理店」に印があり 契約がまだの方だけ） ===================== */
+if(/^FALSE/i.test(String(S.done.contract||''))){delete S.done.contract;save1()}
+let U2CTM=null,u2CtBusy=0;
+function u2CtSet(r){const v=String((r.st||{}).contract||'').trim(),need=r.direct&&(!v||/^(false|0|-|ー)$/i.test(v))?1:0;if((S.ctNeed||0)!==need){S.ctNeed=need;save1()}if(need)u2CtLoad();else if($('u2CtCard'))$('u2CtCard').remove()}
+function u2CtLoad(){const g=GS(),P=S.prof||{};if(!g||!S.name||!P.mail||u2CtBusy)return;u2CtBusy=1;const end=L=>{u2CtBusy=0;U2CTM=L;u2CtCard();setTimeout(u2CtPop,800)};
+ g.withSuccessHandler(r=>end(r&&r.ok?r.list||[]:[])).withFailureHandler(()=>{u2CtBusy=0}).aqCtMine({n:S.name,m:P.mail})}
+function u2CtState(){if(isOwner()||!S.ctNeed||!U2CTM)return '';const c=U2CTM.find(x=>x.st!=='締結ずみ');if(c)return c.st==='送付ずみ'?'sign':'wait';return U2CTM.length?'':'ask'}
+const U2CTT={ask:['業務委託契約書の<br>締結をお願いします','竹田と直接お取引をする方にお願いしています アプリから依頼すると 契約書が届きます','契約書を依頼する'],
+ wait:['業務委託契約書を準備しています','ご依頼を受け付けました できあがると 署名のお願いのメールが届きます','依頼の状況を見る'],
+ sign:['業務委託契約書に<br>署名をお願いします','Adobe Acrobat Sign のメールを開いて 電子署名をしてください','署名のしかたを見る']};
+function u2CtCard(){const o=$('u2CtCard');if(o)o.remove();const s=u2CtState(),nx=$('u2Next');if(!s||!nx)return;const x=U2CTT[s];
+ nx.insertAdjacentHTML('beforebegin',`<button id="u2CtCard" class="u2ct ${s}" data-ctgo="1"><small>${s==='wait'?'お手続き中':'竹田からのお願い'}</small><b>${x[0]}</b><span>${x[1]}</span><em>${x[2]} ›</em></button>`)}
+function u2CtPop(){const s=u2CtState();if(s!=='ask'&&s!=='sign')return;let seen='';try{seen=localStorage.getItem('aqCtPop')||''}catch(e){}
+ if(seen===s||document.hidden)return;if(O().innerHTML||document.getElementById('u2ag')||document.getElementById('u2VG')||document.getElementById('u2VP')||document.querySelector('.u2tour')){setTimeout(u2CtPop,2500);return}
+ try{localStorage.setItem('aqCtPop',s)}catch(e){}const x=U2CTT[s];
+ over('業務委託契約',`<span class="tag">竹田からのお願い</span><h2 style="margin-top:10px;font-size:25px;line-height:1.5">${s==='ask'?'業務委託契約書の<br>締結をお願いします':'業務委託契約書に<br>署名をお願いします'}</h2>
+ <p style="margin-top:14px;font-size:16px;line-height:1.9">${s==='ask'?'竹田と直接お取引をする方に 新しい業務委託契約書の締結をお願いしています 以前に契約を結んだ方も 今の契約書に結び直していただきます':'契約書の準備ができました Adobe Acrobat Sign から届いたメールを開いて 電子署名をしてください'}</p>
+ ${s==='ask'?`<ol class="u2ctl"><li>アプリから 竹田に契約書を依頼する</li><li>届いたメールから 電子署名をする</li><li>竹田が署名すると 契約書のPDFが届く</li></ol>`:''}`,
+ `<button class="main gold" id="u2CtGo">${x[2]}</button><button class="sub" id="oC">あとで</button>`,null,true);
+ $('u2CtGo').onclick=()=>{closeO();openContract()};$('oC').onclick=closeO}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-ctgo]'))openContract()});
+const _renderHomeCt=renderHome;renderHome=function(){_renderHomeCt();u2CtCard()};
+(()=>{const st=document.createElement('style');st.textContent=`
+.u2ct{position:relative;z-index:2;display:block;width:calc(100% - 32px);margin:0 16px 14px;padding:16px 18px;border-radius:18px;text-align:left;color:#fff;background:linear-gradient(135deg,#7d1626,#b3263c);box-shadow:0 8px 20px rgba(125,22,38,.22)}
+.u2ct small{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;color:#f6dca0}.u2ct b{display:block;margin-top:4px;font-size:19px;line-height:1.45}.u2ct span{display:block;margin-top:6px;font-size:14px;line-height:1.7}.u2ct em{display:block;margin-top:10px;font-style:normal;font-size:15px;font-weight:800;color:#f6dca0}
+.u2ct.wait{color:#163c39;background:linear-gradient(120deg,#fff,#eef1f3 50%,#d9dee2);box-shadow:none}.u2ct.wait small,.u2ct.wait em{color:#0b6b66}
+.u2ctl{margin:18px 0 0;padding:0;list-style:none;counter-reset:c}.u2ctl li{counter-increment:c;display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line);font-size:16px;font-weight:700}.u2ctl li::before{content:counter(c);flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f0d48a,#c9a24a);color:#3a2b08;font-weight:900}`;document.head.appendChild(st)})();
+if(S.ctNeed)setTimeout(u2CtLoad,1500);
 /* 開いてすぐ 新しいホームに */
 render();
 }
