@@ -224,4 +224,9 @@ r('.ut{display:flex','.fr{color:var(--rd);font-size:15px}.jw{margin:8px 0 4px;ba
 r("let h='',o=0;for(const x of JOBS","let h=`<p>一覧にない仕事は ここに書く</p><div class=\"ow\"><input class=\"fi s\" id=\"aw\" maxlength=\"60\" aria-label=\"一覧にない仕事\" placeholder=\"例 犬の訓練士\" autocomplete=\"off\" enterkeyhint=\"done\" value=\"${JOBS.split(' ').includes(S.a)?'':esc(S.a)}\"><button type=\"button\" class=\"ch\" data-do=\"aw\">決める</button></div>`,o=0;for(const x of JOBS")
 r("$('nm').addEventListener('input',","const awOk=()=>{const v=$('aw').value.trim();if(!v){$('aw').focus();return}S.a=$('a').value=v;pan('a');ALL()};$('pan').addEventListener('keydown',e=>{if(e.target.id=='aw'&&e.key=='Enter'&&!e.isComposing){e.preventDefault();awOk()}});\n$('nm').addEventListener('input',")
 r("else if(d.do=='lab')people();","else if(d.do=='aw')awOk();else if(d.do=='lab')people();")
+# 名前は IDEA BOX（2027-01-02 竹田さんが決定 前の名前は 掛け合わせ台）
+s=s.replace('掛け合わせ台','IDEA BOX')
+i=s.index('</svg>',s.index('<div class="br en">'));k=s.index('</div>',i);assert 'SANDBOX LAB' in s[i:k],s[i:k];s=s[:i]+s[i:k].replace('SANDBOX LAB','IDEA BOX')+s[k:]
+import json
+M=F.replace('index.html','app.webmanifest');m=json.load(open(M));m.update(name='IDEA BOX',short_name='IDEA BOX');open(M,'w').write(json.dumps(m,ensure_ascii=False))
 open(F,'w').write(s);print(len(s))
