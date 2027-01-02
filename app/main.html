@@ -3249,6 +3249,90 @@ function u2SignGuide(date){
 #u2sg .sgtip:before{content:'';position:absolute;top:-9px;left:40px;border:9px solid transparent;border-top:0;border-bottom-color:#ecd9a0}
 #u2sg .sgtip b{font-size:16px;color:#3a2b08}#u2sg .sgtip p{margin-top:6px;font-size:14px;line-height:1.75;color:#3a2b08}
 #u2sg .sgnav{display:flex;gap:10px;padding:0 14px 18px}#u2sg .sgnav button{flex:1;margin:0}`;document.head.appendChild(st)})();
+
+/* ===================== アプリ利用規約（教材等の取り扱い）への同意 ===================== */
+const AG_V='2027年1月2日版';
+const AG_FULL=`講師育成アプリ 利用規約（教材等の取り扱い） ${AG_V}
+
+第1条（適用）
+この規約は 株式会社CLOUD EDGE（以下「当社」）が提供する講師育成アプリ（以下「本アプリ」）を利用するすべての方（以下「利用者」）に適用されます。当社と業務委託契約を結んでいない方にも適用されます。
+
+第2条（教材等と権利）
+本アプリで提供する動画 音声 資料 スライド 台本 テスト 画面 ノウハウその他一切の内容（以下「教材等」）の著作権その他の権利は 当社又は当社に利用を許した権利者に帰属します。利用者は 講師として学び活動する目的の範囲で 教材等を利用することだけが認められます。
+
+第3条（禁止事項）
+利用者は 当社の事前の書面による承諾なく 次の行為をしてはなりません。
+1 教材等を複製し 改変し 又は翻案すること
+2 教材等を第三者に提供 貸与 譲渡 販売 又は送信すること（メッセージアプリ クラウドの共有設定等による共有を含みます）
+3 教材等をSNS 動画配信サイト ウェブサイトその他の媒体に掲載し 公開し 又は配信すること
+4 本アプリの画面 動画 音声を録画 録音 撮影すること
+5 教材等を生成AIその他の外部サービスに入力し 又は学習させること
+6 教材等を基に これと同一又は類似の教材 セミナーその他を作成し 当社以外のために使用すること
+7 本アプリに入るための情報を第三者に使わせ 又は他人になりすまして利用すること
+8 本アプリで知った当社 講師 受講者 提携先に関する情報を 目的外に使用し 又は第三者に開示すること
+
+第4条（違約金と損害賠償）
+利用者が前条に違反した場合 利用者は当社に対し 違約金として違反行為1件につき金30万円を支払います。当社に生じた損害がこれを超える場合 当社はその超える部分の賠償を請求できます。
+
+第5条（利用の停止）
+当社は 利用者が本規約に違反し 又はそのおそれがあると判断した場合 事前の通知なく本アプリの利用を停止し 講師の認定を取り消すことができます。
+
+第6条（業務委託契約との関係）
+当社と業務委託契約を結んでいる利用者については 業務委託契約の定めが本規約に優先し 本規約は業務委託契約に定めのない事項について適用されます。
+
+第7条（直の上位の講師の責任）
+利用者の違反については 当社と業務委託契約を結んでいる利用者の直の上位の講師も その契約の定めにより 当社に対して責任を負います。
+
+第8条（規約の変更）
+当社は 必要に応じて本規約を変更できます。変更後は 本アプリ上で改めて同意をいただきます。
+
+第9条（準拠法と管轄）
+本規約は日本法に従い 本規約に関する紛争は 東京地方裁判所を第一審の専属的合意管轄裁判所とします。`;
+function u2AgreeSend(){try{const a=S.agree;if(!a||a.v!==AG_V||a.sent)return;const m=(S.prof||{}).mail,g=GS();if(!g||!S.name||!m)return;
+ g.withSuccessHandler(r=>{if(r&&r.ok){S.agree.sent=1;save()}}).withFailureHandler(()=>{}).aqAgree({n:S.name,m:m,v:AG_V,at:a.at})}catch(e){}}
+function u2AgreeGate(){
+ if(S.agree&&S.agree.v===AG_V){u2AgreeSend();return}
+ if(document.getElementById('u2ag'))return;
+ const el=document.createElement('div');el.id='u2ag';
+ el.innerHTML=`<div class="agw"><p class="agk">講師育成アプリ</p><h2>ご利用の前に</h2>
+ <p class="agl">このアプリの動画 資料 テスト 画面などの内容は すべて株式会社CLOUD EDGEの大切な財産です 講師として学び 活動するためだけにお使いください</p>
+ <div class="agpt"><b>してはいけないこと</b><p>複製や改変 LINEやクラウドでの共有 SNSや動画サイトへの掲載 画面の録画や撮影 生成AIへの入力 内容をまねた教材やセミナーづくり</p></div>
+ <div class="agpt agred"><b>流用が分かった場合</b><p>1件につき30万円の違約金と それを超える損害の賠償を請求し アプリの利用を止めます 業務委託契約を結んでいない方にも適用され あなたの直の上位の講師も契約上の責任を負います</p></div>
+ <details class="agfull"><summary>利用規約の全文を読む</summary><pre>${esc(AG_FULL)}</pre></details>
+ <label class="agc"><input type="checkbox" data-ag>教材等を 講師としての学びと活動以外に使わず 外に出さないことに同意します</label>
+ <label class="agc"><input type="checkbox" data-ag>違反した場合 1件30万円の違約金と損害賠償 アプリの利用停止があることに同意します</label>
+ <label class="agc"><input type="checkbox" data-ag>利用規約（${AG_V}）の全文を読み 同意します</label>
+ <button class="main gold" id="agGo" disabled>同意してはじめる</button></div>`;
+ document.body.appendChild(el);
+ const bs=[...el.querySelectorAll('[data-ag]')],go=el.querySelector('#agGo');
+ bs.forEach(b=>b.onchange=()=>{go.disabled=!bs.every(x=>x.checked)});
+ go.onclick=()=>{if(!bs.every(x=>x.checked))return;const d=new Date();S.agree={v:AG_V,at:`${d.getFullYear()}/${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`};save();el.remove();u2AgreeSend()};
+}
+(()=>{const st=document.createElement('style');st.textContent=`
+#u2ag{position:fixed;inset:0;z-index:10000;background:#fff;overflow:auto;-webkit-overflow-scrolling:touch}
+#u2ag .agw{max-width:520px;margin:0 auto;padding:36px 22px 40px}
+#u2ag .agk{font-size:13px;letter-spacing:.2em;color:#a2701a;font-weight:800}
+#u2ag h2{font-size:26px;margin-top:6px}
+#u2ag .agl{margin-top:12px;font-size:15px;line-height:1.85}
+#u2ag .agpt{margin-top:16px;padding-left:14px;border-left:4px solid #d8b25a}#u2ag .agpt b{font-size:15px}#u2ag .agpt p{margin-top:4px;font-size:14px;line-height:1.8}
+#u2ag .agred{border-left-color:#b0413a}#u2ag .agred b{color:#b0413a}
+#u2ag .agfull{margin-top:18px;border:1px solid var(--line);border-radius:12px;padding:10px 14px}#u2ag .agfull summary{font-weight:800;font-size:14px;cursor:pointer}
+#u2ag .agfull pre{white-space:pre-wrap;font-family:inherit;font-size:13px;line-height:1.8;margin-top:10px;max-height:46vh;overflow:auto}
+#u2ag .agc{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;line-height:1.7}#u2ag .agc input{width:22px;height:22px;flex:none;margin-top:2px}
+#u2ag #agGo{margin-top:22px}#u2ag #agGo:disabled{opacity:.45}`;document.head.appendChild(st)})();
+setTimeout(u2AgreeGate,0);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)u2AgreeSend()});
+setInterval(u2AgreeSend,60000);
+
+/* 動画や資料を開いているときだけ 画面に本人の名前を薄く重ねる（流出元が分かるように） */
+(()=>{let wm=null,busy=0;
+ const mk=()=>{const n=(S.name||'').trim();if(!n)return null;const m=((S.prof||{}).mail||'');const t=(n+'  '+m).replace(/[<&>"]/g,'');
+  const svg=`<svg xmlns='http://www.w3.org/2000/svg' width='360' height='200'><text x='10' y='110' transform='rotate(-24 180 100)' font-size='15' font-family='sans-serif' fill='%23000'>${t}</text></svg>`;
+  const d=document.createElement('div');d.id='u2wm';d.style.cssText=`position:fixed;inset:0;z-index:9990;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml;utf8,${encodeURIComponent(svg).replace(/%2523/g,'%23')}");background-repeat:repeat`;return d};
+ const chk=()=>{busy=0;let on=false;try{const o=O();on=!!(o&&o.innerHTML&&o.querySelector('iframe,video,audio,embed,object,img[src*="drive.google"]'))}catch(e){}
+  if(on&&!wm){wm=mk();if(wm)document.body.appendChild(wm)}else if(!on&&wm){wm.remove();wm=null}};
+ new MutationObserver(()=>{if(!busy){busy=1;setTimeout(chk,120)}}).observe(document.body,{childList:true,subtree:true});
+})();
 /* ホームのつぎの一歩：講座の章のときは 赤い画面と円で出す */
 const _renderHomeEl=renderHome;renderHome=function(){_renderHomeEl();const nx=$('u2Next'),n=nextIdx();if(!nx||n<0||isOwner())return;const id=PATH[n][1];if(!elIs(id))return;
  const h=nx.querySelector('h2'),g=nx.querySelector('.u2gold'),sg=nx.querySelector('.u2seg'),b=nx.querySelector('button.main');if(!h)return;const p=h.nextElementSibling;h.insertAdjacentHTML('beforebegin',elBan(elK(id),itemTitle(id),elFin(id)?'16問 正解で この講座が修了します':'動画 約'+MEDIA[id][3]+'分　テスト3問'));
