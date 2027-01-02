@@ -1129,7 +1129,7 @@ function openContract(){
   if(dir===0)return `<div class="card"><h3>上位代理店はどなたですか</h3><p class="small" style="margin-top:4px">登録ずみの講師の中から あなたの直の上位代理店を選んでください</p>
    ${upNames?`<select id="upSel" style="width:100%;min-height:52px;margin-top:10px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;font-size:16px;background:#fff"><option value="">選んでください</option>${(up&&!upNames.includes(up)?[up].concat(upNames):upNames).map(x=>`<option ${x===up?'selected':''}>${esc(x)}</option>`).join('')}</select><p class="small" style="margin-top:8px">一覧にいないときは 上位代理店の講師登録がまだかもしれません 竹田にお知らせください</p>`
    :upErr?`<p class="er" style="margin-top:8px">${esc(upErr)}</p><button class="sub" id="upRe" style="margin-top:8px">もう一度 確かめる</button>`:`<p class="small" style="margin-top:10px">一覧を読み込んでいます…</p>`}</div>
-   <div class="gcard" style="margin-top:14px;padding:16px"><span class="tag">竹田との契約は不要です</span><p style="margin-top:8px;font-size:15px;line-height:1.8">上位代理店の下で活動する方は 竹田ではなく その上位代理店の方と 別途 業務委託契約を結んでいただきます お手数ですが 上位代理店の方にご連絡のうえ おふたりの間で契約を進めてください 上位代理店を選ぶと このアプリでは先へ進めます</p></div>`;
+   <div class="gcard" style="margin-top:14px;padding:16px"><span class="tag">竹田との契約は不要です</span><p style="margin-top:8px;font-size:15px;line-height:1.8">上位代理店の下で活動する方は 竹田ではなく その上位代理店の方と 別途 業務委託契約を結んでいただきます お手数ですが 上位代理店の方にご連絡のうえ おふたりの間で契約を進めてください 契約書のひな形は 竹田と直接契約を結んだ代理店の方が このアプリから受け取れます 上位代理店を選ぶと このアプリでは先へ進めます</p></div>`;
   if(dir!==1)return '';
   if(ctm===null)return `<p class="small" style="margin-top:14px">契約書の状況を確かめています…</p>`;
   const cur=ctm.find(x=>x.st!=='締結ずみ'),last=ctm.find(x=>x.st==='締結ずみ');
@@ -1151,8 +1151,9 @@ function openContract(){
   over(t.t,`<span class="tag">${esc(t.t)}</span><h2 style="margin-top:8px">${esc(t.t)}</h2>
   <p style="margin-top:10px;line-height:1.8">竹田陽一（株式会社CLOUD EDGE）と直接お取引をする代理店の方は 先へ進む前に 竹田との業務委託基本契約を結びます この場合は「はい 直接」を選んでください</p><p style="margin-top:8px;line-height:1.8">上位の代理店がいらっしゃる方は 竹田との契約は不要です その上位代理店の方と 別途 業務委託契約を結んでいただきます 上位代理店の方にご連絡のうえ 契約を進めてください この場合は「いいえ 上位経由」を選んでください</p>
   <div class="card"><h3>竹田と直接契約する代理店ですか</h3>${S.dirLock?`<p style="margin-top:8px;font-weight:700;color:var(--green)">直接契約の代理店として 登録されています</p>`:`<div class="seg">${[[1,'はい 直接'],[0,'いいえ 上位経由']].map(([v,l])=>`<button aria-pressed="${dir===v}" data-dir="${v}">${l}</button>`).join('')}</div><p class="small" style="margin-top:8px">個人から法人に切り替えた方も 法人として結び直します</p>`}</div>
-  <div id="ctBox">${box()}</div>`,
+  <div id="ctBox">${box()}</div><div id="ctTpl"></div>`,
   dir===1?`<button class="sub" id="ctDone">とじる</button>`:dir===0?`<button class="main" id="ctNext" ${up?'':'disabled'}>この上位代理店で 先へ進む</button>`:`<button class="sub" id="oC">とじる</button>`,null,true);
+  u2TplDraw(dir);
   if($('upRe'))$('upRe').onclick=()=>{upErr='';upNames=null;draw();loadUp()};
   O().querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>{dir=+b.dataset.dir;S.direct=dir;if(dir===1)S.dirSent=0;save();draw();if(dir===0&&!upNames&&!upErr)loadUp();if(dir===1&&ctm===null)loadCt()});
   if($('upSel'))$('upSel').onchange=e=>{up=e.target.value;$('ctNext').disabled=!up};
@@ -1168,7 +1169,7 @@ function openContract(){
   if($('ctNext'))$('ctNext').onclick=()=>{if(!up)return;S.direct=0;S.upline=up;S.upSent=0;save();toast('上位代理店 '+up+' さんを記録しました');closeO()};
   if($('oC'))$('oC').onclick=closeO;
  };
- draw();if(dir===0)loadUp();if(dir===1)loadCt();
+ U2TPL=null;draw();if(dir===0)loadUp();if(dir===1)loadCt();
 }
 
 /* ===== みんなのカレンダー ===== */
@@ -1691,7 +1692,7 @@ function u2Sheet(){
  ${it('deal','deal','契約を報告する','成績表に入り チームの実績にも反映されます')}
  ${it('tl','line','タイムライン','みんなの日報 契約 ひとこと アプリへの声')}
  ${it('mt','me','竹田との面談を予約する','日時を3つまで選んで リアルかオンラインか')}
- ${it('ct','me','業務委託契約書を依頼する','新しく契約 法人への切り替え 変更のとき')}
+ ${it('ct','me','業務委託契約書を依頼する','新しく契約 変更のとき 下の方と結ぶひな形も')}
  ${it('req','req','予定を申請する','勉強会やセミナーの予定をカレンダーに')}
  ${it('cal','cal','みんなのカレンダーを見る','これからの予定')}
  ${it('video','video','動画の視聴を申し込む','初級編 中級編 育成セミナー')}
@@ -2602,7 +2603,7 @@ function u2UpAuto(){const P=S.prof||{};if(S.done.contract||S.direct!=null||S.dir
 function u2UpNote(){if(S.upNote!==1||!S.upline||O().querySelector('.over'))return;
  over('業務委託契約について',`<span class="tag">竹田との契約は不要です</span><h2 style="margin-top:8px">${esc(S.upline)}さんと 契約を結んでください</h2>
  <p style="margin-top:10px;line-height:1.8">講師登録で 直の上位代理店を ${esc(S.upline)}さん と登録しました 上位代理店の下で活動する方は 竹田との業務委託契約は不要です このアプリの契約ステップは 自動で済みになります</p>
- <div class="gcard" style="margin-top:14px;padding:16px"><p style="font-size:15px;line-height:1.8">${esc(S.upline)}さんにご連絡のうえ おふたりの間で業務委託契約を結んでください<br>契約書は 本部が用意した ひな形をお使いください</p></div>
+ <div class="gcard" style="margin-top:14px;padding:16px"><p style="font-size:15px;line-height:1.8">${esc(S.upline)}さんにご連絡のうえ おふたりの間で業務委託契約を結んでください<br>契約書のひな形は 竹田と直接契約を結んだ代理店の方が このアプリから受け取れます</p></div>
  <p class="small" style="margin-top:12px">上位代理店の登録がまちがっていたときや 竹田と直接お取引する場合は ホームの道のりの「業務委託契約」から変えられます</p>`,`<button class="main" id="upOk">わかりました</button>`,null,true);
  $('upOk').onclick=()=>{S.upNote=2;save1();closeO()}}
 const _render14=render;render=function(){u2UpAuto();const r=_render14.apply(this,arguments);setTimeout(u2UpNote,600);return r};
@@ -3181,6 +3182,28 @@ function u2CpAdmin(){const k=u2Key(),g=GS();if(!k||!g){toast('管理の合言葉
  O().querySelectorAll('[data-cpr]').forEach(b=>b.onclick=()=>{const x=U2CPA.find(z=>z.id===b.dataset.cpr);send({id:x.id,st:'対応中',tan:x.tan,msg:x.msg},null,b)});
  $('cpToG').onclick=()=>{const b=$('cpToG'),er=$('cpToE');er.textContent='';b.disabled=true;g.withSuccessHandler(r=>{b.disabled=false;if(!r||!r.ok){er.textContent=(r&&r.msg)||'保存できませんでした';return}U2CPTO=r.to;$('cpTo').value=r.to.join('\n');toast('メンバーを保存しました')}).withFailureHandler(()=>{b.disabled=false;er.textContent='通信がうまくいきませんでした'}).aqAdminCpTo(k,$('cpTo').value.split('\n'))};
 }
+
+/* ===================== 下の方と結ぶ契約書のひな形（竹田と直接契約を結んだ方だけ） 2027/1/2 ===================== */
+let U2TPL=null;
+function u2TplDraw(dir){const b=$('ctTpl');if(!b)return;if(dir!==1&&!isOwner()){b.innerHTML='';return}
+ const H='<h3>下の講師や代理店の方と 契約を結ぶとき</h3>',W=t=>`<div class="card" style="margin-top:14px">${H}${t}</div>`;
+ if(U2TPL===null){b.innerHTML=W('<p class="small" style="margin-top:6px">ひな形を使えるか 確かめています…</p>');const g=GS(),P=S.prof||{};
+  if(!g||(!P.mail&&!isOwner())){b.innerHTML='';return}
+  const set=v=>{U2TPL=v;u2TplDraw(dir)};g.withSuccessHandler(r=>set(r&&r.ok?{ok:1}:{msg:(r&&r.msg)||'いまは確かめられませんでした'})).withFailureHandler(()=>{b.innerHTML=W('<p class="small" style="margin-top:6px">通信がうまくいかず 確かめられませんでした 画面を開き直してください</p>')}).aqTpl({n:S.name,m:P.mail||'',k:isOwner()?u2Key():'',chk:1});return}
+ if(!U2TPL.ok){b.innerHTML=W(`<p class="small" style="margin-top:6px;line-height:1.8">${esc(U2TPL.msg)}</p>`);return}
+ b.innerHTML=W(`<p class="small" style="margin-top:6px;line-height:1.8">本部が用意した 業務委託契約書のひな形です 教材や資料を使ってもらう前に おふたりで結んでください 報酬は 最後の別紙に書き入れます 結んだら 写しを cloudedge.inc@gmail.com に送ってください</p>
+ <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px"><button class="sub" data-tpl="docx">Wordで保存</button><button class="sub" data-tpl="pdf">PDFで保存</button></div><p class="er" id="tplE" role="alert" style="min-height:0"></p>`);
+ b.querySelectorAll('[data-tpl]').forEach(x=>x.onclick=()=>u2TplGet(x))}
+function u2TplGet(x){const e=x.dataset.tpl,T=x.textContent,er=$('tplE'),g=GS(),P=S.prof||{};er.textContent='';x.disabled=true;x.textContent='準備しています…';
+ const ng=m=>{er.textContent=m;x.disabled=false;x.textContent=T};
+ g.withSuccessHandler(async r=>{if(!r||!r.ok){ng((r&&r.msg)||'受け取れませんでした');return}
+  try{const q=await fetch('/app/tpl/keiyaku_'+e+'.bin');if(!q.ok)throw 0;const d=await q.arrayBuffer(),k=await crypto.subtle.importKey('raw',b64(r.k),'AES-GCM',false,['decrypt']),o=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(d,0,12)},k,new Uint8Array(d,12));
+   const f=new File([o],'業務委託契約書_講師代理店間ひな形.'+e,{type:e==='pdf'?'application/pdf':'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+   const save=()=>{const a=document.createElement('a'),u=URL.createObjectURL(f);a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)};
+   x.disabled=false;
+   if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[f]})){x.textContent='保存する・送る';x.onclick=()=>navigator.share({files:[f]}).catch(z=>{if(z&&z.name!=='AbortError')save()})}
+   else{save();x.textContent=T;toast('ひな形を保存しました')}}
+  catch(z){ng('受け取れませんでした もう一度押してください')}}).withFailureHandler(()=>ng('通信がうまくいきませんでした もう一度押してください')).aqTpl({n:S.name,m:P.mail||'',k:isOwner()?u2Key():'',f:e})}
 
 /* ===================== 署名のしかた（吹き出しで案内） ===================== */
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-sg]');if(!b)return;e.preventDefault();e.stopPropagation();u2SignGuide(b.dataset.sgd||'')},true);
